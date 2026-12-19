@@ -6,9 +6,13 @@ WORKDIR /workspace
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY apps/design-system/package.json apps/design-system/package.json
-RUN pnpm install --frozen-lockfile --filter @plataforma/design-system...
+COPY packages/shared/package.json packages/shared/package.json
+# O contrato editorial canônico vive em packages/shared e é importado pelo
+# caminho relativo a partir do Design, por isso o pacote precisa existir na imagem.
+RUN pnpm install --frozen-lockfile --filter @plataforma/design-system... --filter @plataforma/shared...
 
 COPY apps/design-system apps/design-system
+COPY packages/shared/src packages/shared/src
 WORKDIR /workspace/apps/design-system
 ENV NODE_ENV=production
 EXPOSE 3001

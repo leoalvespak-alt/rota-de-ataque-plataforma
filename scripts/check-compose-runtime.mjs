@@ -2,8 +2,80 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
+const validateRendered = process.argv.includes('--validate-rendered')
+
+if (validateRendered) {
+  const renderedText = readFileSync(0, 'utf8')
+  const rendered = JSON.parse(renderedText)
+  const services = rendered.services ?? {}
+  const dbServices = ['prospector-migrate', 'prospector-web', 'design-migrate', 'design-api']
+  const issues = []
+
+  const extractDbName = (value) => {
+    if (typeof value !== 'string' || !value) return null
+    try {
+      return new URL(value).pathname.replace(/^\//, '') || null
+    } catch {
+      const match = value.match(/\/([a-zA-Z0-9_-]+)(?:\?|$)/)
+      return match?.[1] ?? null
+    }
+  }
+
+  for (const name of dbServices) {
+    const env = services[name]?.environment ?? {}
+    const dbName = extractDbName(env.DATABASE_URL)
+    if (dbName !== 'prospector') {
+      issues.push(`${name}: database=${dbName ?? 'unset'} (expected=prospector)`)
+    }
+  }
+
+  const designApiEnv = services['design-api']?.environment ?? {}
+  if (designApiEnv.DESIGN_SCHEMA !== 'design') issues.push(`design-api: DESIGN_SCHEMA=${designApiEnv.DESIGN_SCHEMA ?? 'unset'} (expected=design)`)
+  if (designApiEnv.EDITORIAL_SCHEMA !== 'editorial') issues.push(`design-api: EDITORIAL_SCHEMA=${designApiEnv.EDITORIAL_SCHEMA ?? 'unset'} (expected=editorial)`)
+  if (designApiEnv.EDITORIAL_THESIS_TABLE !== 'theses') issues.push(`design-api: EDITORIAL_THESIS_TABLE=${designApiEnv.EDITORIAL_THESIS_TABLE ?? 'unset'} (expected=theses)`)
+  if (designApiEnv.PROSPECTOR_DATABASE_URL) issues.push('design-api: PROSPECTOR_DATABASE_URL must be empty in shared-database mode')
+
+  const designMigrateEnv = services['design-migrate']?.environment ?? {}
+  if (designMigrateEnv.DESIGN_MIGRATION_SCHEMA !== 'design') {
+    issues.push(`design-migrate: DESIGN_MIGRATION_SCHEMA=${designMigrateEnv.DESIGN_MIGRATION_SCHEMA ?? 'unset'} (expected=design)`)
+  }
+
+  const prospectorWebEnv = services['prospector-web']?.environment ?? {}
+  if (prospectorWebEnv.EDITORIAL_SCHEMA !== 'editorial') {
+    issues.push(`prospector-web: EDITORIAL_SCHEMA=${prospectorWebEnv.EDITORIAL_SCHEMA ?? 'unset'} (expected=editorial)`)
+  }
+  if (prospectorWebEnv.EXPECTED_DB_MIGRATION !== '0059_publication_attempts') {
+    issues.push(`prospector-web: EXPECTED_DB_MIGRATION=${prospectorWebEnv.EXPECTED_DB_MIGRATION ?? 'unset'} (expected=0059_publication_attempts)`)
+  }
+
+  const prospectorMigrateEnv = services['prospector-migrate']?.environment ?? {}
+  if (prospectorMigrateEnv.MIGRATIONS_TO !== '0059_publication_attempts') {
+    issues.push(`prospector-migrate: MIGRATIONS_TO=${prospectorMigrateEnv.MIGRATIONS_TO ?? 'unset'} (expected=0059_publication_attempts)`)
+  }
+
+  const executorEnv = services['editorial-executor']?.environment ?? {}
+  if (executorEnv.EDITORIAL_SCHEMA !== 'editorial') {
+    issues.push(`editorial-executor: EDITORIAL_SCHEMA=${executorEnv.EDITORIAL_SCHEMA ?? 'unset'} (expected=editorial)`)
+  }
+  if (executorEnv.EXPECTED_DB_MIGRATION !== '0059_publication_attempts') {
+    issues.push(`editorial-executor: EXPECTED_DB_MIGRATION=${executorEnv.EXPECTED_DB_MIGRATION ?? 'unset'} (expected=0059_publication_attempts)`)
+  }
+
+  if (issues.length > 0) {
+    throw new Error(
+      `Configuração incompatível para banco compartilhado (database=prospector, schemas=design/editorial, role=prospector_app, migration=0059_publication_attempts): ${issues.join('; ')}`,
+    )
+  }
+
+  console.log('Rendered Compose verified: database=prospector, schemas=design/editorial, migration=0059_publication_attempts.')
+  process.exit(0)
+}
+
 const compose = readFileSync(path.join(root, 'docker', 'docker-compose.phase7.yml'), 'utf8')
 const productionCompose = readFileSync(path.join(root, 'docker', 'docker-compose.production.yml'), 'utf8')
+const sharedCompose = readFileSync(path.join(root, 'docker', 'docker-compose.editorial-shared.yml'), 'utf8')
+const deployScript = readFileSync(path.join(root, 'deploy', 'deploy-editorial-production-local.sh'), 'utf8')
+const workflowFile = readFileSync(path.join(root, '.github', 'workflows', 'deploy.yml'), 'utf8')
 const caddy = readFileSync(path.join(root, 'docker', 'Caddyfile.phase7'), 'utf8')
 
 const requiredServices = ['prospector-migrate', 'prospector-web', 'design-migrate', 'design-api', 'design-web', 'editorial-caddy']
@@ -23,10 +95,19 @@ for (const marker of ['ghcr.io/leoalvespak-alt/prospector-platform-web:${IMAGE_T
 }
 for (const [name, content] of [['phase7', compose], ['production', productionCompose]]) {
   if (!content.includes('EXPECTED_DB_MIGRATION: "0045_task_runtime"')) {
-    throw new Error(`${name} compose must require the latest Prospector migration 0045_task_runtime`)
+    throw new Error(`${name} compose must require baseline migration 0045_task_runtime before shared overlay`)
   }
+}
+for (const marker of ['DESIGN_SCHEMA: design', 'EDITORIAL_SCHEMA: editorial', 'EDITORIAL_THESIS_TABLE: theses', 'MIGRATIONS_TO: 0059_publication_attempts', 'EXPECTED_DB_MIGRATION: 0059_publication_attempts', 'EXPECTED_DB_NAME: prospector']) {
+  if (!sharedCompose.includes(marker)) throw new Error(`Shared editorial overlay is missing ${marker}`)
+}
+if (!deployScript.includes('docker-compose.editorial-shared.yml')) {
+  throw new Error('deploy-editorial-production-local.sh must default to docker-compose.editorial-shared.yml')
+}
+if (!workflowFile.includes('docker-compose.editorial-shared.yml')) {
+  throw new Error('.github/workflows/deploy.yml must specify docker-compose.editorial-shared.yml')
 }
 for (const forbidden of ['prospector-platform-worker', 'redis:', 'qdrant:', 'dokploy']) {
   if (productionCompose.includes(forbidden)) throw new Error(`Legacy production runtime marker remains: ${forbidden}`)
 }
-console.log('Editorial compose covers Prospector, Design and Caddy with PostgreSQL/PgBouncer endpoints and no resident queue service.')
+console.log('Editorial compose covers Prospector, Design, shared editorial overlay and Caddy with PostgreSQL/PgBouncer endpoints.')

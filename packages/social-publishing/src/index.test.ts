@@ -65,4 +65,41 @@ describe('official social publishing', () => {
     })
     expect(requester).toHaveBeenCalledTimes(2)
   })
+
+  it('publishes an ordered Instagram carousel (child containers + carousel container + media_publish)', async () => {
+    const requester = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'child-1' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'child-2' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'carousel-1' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'published-carousel-1' }), { status: 200 }))
+    const publisher = new MetaSocialPublisher({ accessToken: 'secret', apiVersion: 'v26.0', baseUrl: 'https://graph.example', instagramAccountId: 'ig-1', threadsEnabled: false }, requester)
+
+    await expect(publisher.publish({
+      channel: 'instagram',
+      caption: 'Carrossel aprovado',
+      imageUrls: ['https://cdn.example/01.jpg', 'https://cdn.example/02.jpg'],
+      approvedBy: 'operator@example.com',
+    })).resolves.toMatchObject({
+      status: 'published',
+      externalId: 'published-carousel-1',
+      attempts: 4,
+    })
+    expect(requester).toHaveBeenCalledTimes(4)
+  })
+
+  it('rejects unsupported channels without falling back to Instagram', async () => {
+    const requester = vi.fn()
+    const publisher = new MetaSocialPublisher({ accessToken: 'secret', apiVersion: 'v26.0', baseUrl: 'https://graph.example', instagramAccountId: 'ig-1', threadsEnabled: false }, requester)
+
+    await expect(publisher.publish({
+      channel: 'tiktok' as never,
+      caption: 'Texto',
+      approvedBy: 'operator@example.com',
+    })).resolves.toMatchObject({
+      status: 'failed',
+      error: 'Unsupported channel: tiktok',
+      attempts: 0,
+    })
+    expect(requester).not.toHaveBeenCalled()
+  })
 })

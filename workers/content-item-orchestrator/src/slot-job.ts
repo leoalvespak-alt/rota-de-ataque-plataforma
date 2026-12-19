@@ -4,6 +4,8 @@ import {
   defaultPriorityFor,
   normalizeHashtag,
   slotDecisionRawSchema,
+  verifyCopyAgainstPacket,
+  type FactualPacket,
   type SlotBrief,
   type SlotDecision,
 } from '@plataforma/shared'
@@ -14,6 +16,8 @@ export interface SlotJobDeps {
   chat?: typeof chatSlotCompletion
   now?: () => Date
   signal?: AbortSignal
+  /** Pacote factual versionado do achado: alimenta o prompt e é o gate da copy gerada. */
+  factualPacket?: FactualPacket | null
 }
 
 export interface SlotJobResult {
@@ -21,6 +25,9 @@ export interface SlotJobResult {
   decision?: SlotDecision
   provider?: 'primary' | 'fallback'
   error?: string
+  /** Verdadeiro quando a copy foi gerada mas barrada pelo gate factual. */
+  blocked?: boolean
+  issues?: string[]
 }
 
 function schedulingFor(reviewMode: SlotDecision['reviewMode'], now: Date): string {
@@ -31,24 +38,25 @@ function schedulingFor(reviewMode: SlotDecision['reviewMode'], now: Date): strin
   return at.toISOString()
 }
 
-export function buildSlotPrompt(brief: SlotBrief): Array<{ role: 'system' | 'user'; content: string }> {
+export function buildSlotPrompt(brief: SlotBrief, factualPacket?: FactualPacket | null): Array<{ role: 'system' | 'user'; content: string }> {
   const matrix = JSON.stringify(COPY_MATRIX_V1)
   return [
     {
       role: 'system',
       content: [
-        'Você é o compositor de slots editoriais da Rota de Ataque.',
+        'Você é o compositor editorial da Rota de Ataque.',
+        'Siga a doutrina versionada (ROTA_COPY_DOCTRINE_V2) e o pacote factual fornecido.',
         'Responda EXCLUSIVAMENTE com um objeto JSON válido com EXATAMENTE estas chaves: contentType, postType, templateIds, slides, caption, hashtags, cta, rationale.',
         'Valores permitidos (use APENAS estes, sem variação):',
         '- contentType: noticia | prova_social | feature | educativo',
         '- postType: estatico | carrossel | story',
         '- slides[].role: cover | content | cta',
-        '- templateIds: SqCover (estatico); CrCover, CrSlide, CrFact, CrList, CrCta (carrossel); PtCover, PtContent, PtCta (story)',
+        '- templateIds: SqCover, fd-headline (estatico); CrCover, CrSlide, CrFact, CrList, CrCta (carrossel); PtCover, PtContent, PtCta, st-headline (story)',
         '- hashtags: array de strings curtas SEM # (ex: ["pmmg", "concursos"]); o sistema adiciona # e normaliza.',
         'Limites: slides 1-10; title até 180 caracteres; body até 900; caption até 2200.',
-        'Regras inegociáveis: nunca use o caractere de travessão (—); use vírgula ou dois-pontos.',
-        'A legenda fecha sempre com o CTA da BIO presente na matriz.',
-        'MATRIZ:',
+        'Regras inegociáveis: nunca use o caractere de travessão (—); não numere cards; não invente datas, vagas, valores ou depoimentos fora do texto-fonte.',
+        'Escolha um CTA proporcional e coerente com a pauta (não force link da BIO em toda notícia).',
+        'DOUTRINA:',
         matrix,
       ].join('\n'),
     },
@@ -58,8 +66,9 @@ export function buildSlotPrompt(brief: SlotBrief): Array<{ role: 'system' | 'use
         findingId: brief.findingId,
         title: brief.title,
         summary: brief.summary,
-        content: (brief.content ?? '').slice(0, 3000),
+        content: (brief.content ?? '').slice(0, 8000),
         source: brief.sourceName,
+        sourceUrl: brief.sourceUrl,
         categoria: brief.categoria,
         estado: brief.estado,
         scores: {
@@ -69,6 +78,32 @@ export function buildSlotPrompt(brief: SlotBrief): Array<{ role: 'system' | 'use
           jevPreserved: brief.jevPreserved,
         },
         channel: brief.channel,
+        // Sem pacote factual o modelo é instruído a não afirmar número, data ou valor.
+        factualPacket: factualPacket
+          ? {
+              fase: factualPacket.fase,
+              isRectification: factualPacket.isRectification,
+              uf: factualPacket.uf,
+              orgao: factualPacket.orgao,
+              banca: factualPacket.banca,
+              cargo: factualPacket.cargo,
+              vagasImediatas: factualPacket.vagasImediatas,
+              cadastroReserva: factualPacket.cadastroReserva,
+              remuneracao: factualPacket.remuneracao,
+              taxa: factualPacket.taxa,
+              prazos: factualPacket.prazos,
+              claims: factualPacket.claims.map((claim) => ({
+                field: claim.field,
+                value: claim.value,
+                excerpt: claim.excerpt,
+                pageRef: claim.pageRef ?? null,
+              })),
+              unknownFields: factualPacket.unknownFields,
+              conflicts: factualPacket.conflicts,
+              requiresHumanReview: factualPacket.requiresHumanReview,
+              schemaVersion: factualPacket.schemaVersion,
+            }
+          : null,
       }),
     },
   ]
@@ -121,9 +156,9 @@ const SLIDE_ROLE_ALIASES: Record<string, 'cover' | 'content' | 'cta'> = {
 }
 
 const TEMPLATES_BY_POST_TYPE: Record<SlotDecision['postType'], string[]> = {
-  estatico: ['SqCover'],
-  carrossel: ['CrCover', 'CrSlide', 'CrCta'],
-  story: ['PtCover', 'PtCta'],
+  estatico: ['SqCover', 'fd-headline'],
+  carrossel: ['CrCover', 'CrSlide', 'CrFact', 'CrList', 'CrCta'],
+  story: ['PtCover', 'PtContent', 'PtCta', 'st-headline'],
 }
 
 function aliasOf<T extends string>(value: unknown, aliases: Record<string, T>): T | null {
@@ -193,8 +228,9 @@ export async function composeSlotDecision(
   if (!config) return { ok: false, error: 'slot_llm_unconfigured' }
   const chat = deps.chat ?? chatSlotCompletion
   const now = (deps.now ?? (() => new Date()))()
+  const packet = deps.factualPacket ?? null
   try {
-    const messages = buildSlotPrompt(brief)
+    const messages = buildSlotPrompt(brief, packet)
     const attempts: Array<{ content: string; provider: 'primary' | 'fallback' }> = [await chat(config, messages, deps.signal)]
     let normalized = normalizeRawDecision(safeJsonParse(attempts[0]?.content))
     if (!normalized.ok) {
@@ -231,6 +267,27 @@ export async function composeSlotDecision(
       scheduledFor: schedulingFor(reviewMode, now),
       matrixVersion: COPY_MATRIX_VERSION,
     }
+
+    // Gate determinístico: a copy não pode afirmar número, data ou valor fora do pacote.
+    if (packet) {
+      const copyText = [
+        decision.caption,
+        decision.cta,
+        ...decision.slides.map((slide) => `${slide.title}\n${slide.body}`),
+      ].join('\n')
+      const verdict = verifyCopyAgainstPacket(copyText, packet)
+      if (!verdict.ok) {
+        console.warn(JSON.stringify({ event: 'slot.factual_gate_blocked', findingId: brief.findingId, issues: verdict.issues }))
+        return {
+          ok: false,
+          error: 'factual_gate_blocked',
+          blocked: true,
+          issues: verdict.issues,
+          provider: attempts[attempts.length - 1]?.provider ?? 'primary',
+        }
+      }
+    }
+
     return { ok: true, decision, provider: attempts[attempts.length - 1]?.provider ?? 'primary' }
   } catch {
     return { ok: false, error: 'slot_llm_failed' }

@@ -35,7 +35,7 @@ describe('slot-job', () => {
     const [system, user] = prompt
     expect(system?.content).toContain('travessão')
     expect(user?.content).not.toContain('—')
-    expect(system?.content).toContain('copy-matrix.v1')
+    expect(system?.content).toContain('copy-doctrine.v2')
     expect(user?.content).toContain('PMMG abre concurso')
   })
 
@@ -67,6 +67,92 @@ describe('slot-job', () => {
       },
     })
     expect(result).toEqual({ ok: false, error: 'slot_decision_invalid' })
+  })
+
+  it('bloqueia copy que afirma número fora do pacote factual', async () => {
+    const packet = {
+      schemaVersion: 'factual-packet.v1' as const,
+      sourceUrl: 'https://www.pm.mg.gov.br/edital',
+      sourceName: 'PM MG',
+      publishedAt: '2026-12-18T10:00:00.000Z',
+      collectedAt: '2026-12-19T10:00:00.000Z',
+      contentHash: null,
+      uf: 'MG',
+      orgao: null,
+      banca: null,
+      cargo: null,
+      vagasImediatas: 90,
+      cadastroReserva: null,
+      fase: 'edital_publicado' as const,
+      isRectification: false,
+      remuneracao: null,
+      taxa: null,
+      prazos: ['20/01/2027'],
+      claims: [],
+      unknownFields: [],
+      conflicts: [],
+      requiresHumanReview: false,
+    }
+    const chat = vi.fn().mockResolvedValue({
+      content: JSON.stringify({ ...llmDecision, caption: 'A PMMG abriu 500 vagas e inscrições até 20/01/2027.' }),
+      provider: 'primary' as const,
+    })
+    const result = await composeSlotDecision(brief, {
+      chat: chat as never,
+      factualPacket: packet,
+      config: {
+        primaryEndpoint: 'https://x', primaryModel: 'm', primaryApiKey: 'k',
+        fallbackEndpoint: 'https://y', fallbackModel: 'n', fallbackApiKey: '',
+        maxTokens: 10, timeoutMs: 1000,
+      },
+    })
+    expect(result.ok).toBe(false)
+    expect(result.blocked).toBe(true)
+    expect(result.error).toBe('factual_gate_blocked')
+    expect(result.issues?.join(' ')).toContain('vacancy_mismatch')
+  })
+
+  it('aceita copy aderente ao pacote factual e embute o pacote no prompt', async () => {
+    const packet = {
+      schemaVersion: 'factual-packet.v1' as const,
+      sourceUrl: 'https://www.pm.mg.gov.br/edital',
+      sourceName: 'PM MG',
+      publishedAt: '2026-12-18T10:00:00.000Z',
+      collectedAt: '2026-12-19T10:00:00.000Z',
+      contentHash: null,
+      uf: 'MG',
+      orgao: null,
+      banca: null,
+      cargo: null,
+      vagasImediatas: 90,
+      cadastroReserva: null,
+      fase: 'edital_publicado' as const,
+      isRectification: false,
+      remuneracao: null,
+      taxa: null,
+      prazos: ['20/01/2027'],
+      claims: [],
+      unknownFields: [],
+      conflicts: [],
+      requiresHumanReview: false,
+    }
+    const [_, userMessage] = buildSlotPrompt(brief, packet)
+    expect(userMessage?.content).toContain('"vagasImediatas":90')
+    const chat = vi.fn().mockResolvedValue({
+      content: JSON.stringify({ ...llmDecision, caption: 'A PMMG abriu 90 vagas, inscrições até 20/01/2027.' }),
+      provider: 'primary' as const,
+    })
+    const result = await composeSlotDecision(brief, {
+      chat: chat as never,
+      factualPacket: packet,
+      config: {
+        primaryEndpoint: 'https://x', primaryModel: 'm', primaryApiKey: 'k',
+        fallbackEndpoint: 'https://y', fallbackModel: 'n', fallbackApiKey: '',
+        maxTokens: 10, timeoutMs: 1000,
+      },
+    })
+    expect(result.ok).toBe(true)
+    expect(result.decision?.caption).toContain('90 vagas')
   })
 
   it('fails closed without LLM configuration', async () => {

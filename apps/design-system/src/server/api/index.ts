@@ -17,10 +17,12 @@ import { projectRoutes } from './routes/projects'
 import { tokenLogRoutes } from './routes/token-logs'
 import { profileRoutes } from './routes/profiles'
 import { publicationRoutes } from './routes/publications'
+import { creativeUploadRoutes } from './routes/creative-uploads'
 import { aiRoutes } from './routes/ai'
 import { authRoutes } from './routes/auth'
 import { requireAuth } from './auth'
 import { db, pool } from './db'
+import { checkDesignApiReadiness } from './readiness'
 import { designTable } from '@/db/schema-names'
 import { getEditorialMetrics } from '@/server/editorial/metrics'
 
@@ -42,10 +44,8 @@ app.use('*', cors({
 app.get('/health', (c) => c.json({ status: 'ok', release: process.env.RELEASE_ID ?? 'development' }))
 app.get('/api/health', (c) => c.json({ status: 'ok', release: process.env.RELEASE_ID ?? 'development' }))
 app.get('/api/ready', async (c) => {
-  const checks: Record<string, string> = {}
-  try { await db.execute(sql`select 1`); checks.database = 'ok' } catch { checks.database = 'unavailable' }
-  const ready = checks.database === 'ok'
-  return c.json({ status: ready ? 'ready' : 'not_ready', ...checks }, ready ? 200 : 503)
+  const result = await checkDesignApiReadiness(db)
+  return c.json(result, result.status === 'ready' ? 200 : 503)
 })
 app.route('/api/auth', authRoutes)
 app.use('/api/*', requireAuth)
@@ -53,6 +53,7 @@ app.route('/api/theses', thesesRoutes).route('/api/theses', thesisArgumentsRoute
 app.route('/api/knowledge', knowledgeRoutes).route('/api/campaigns', campaignRoutes).route('/api/plans', planRoutes).route('/api/batch', batchRoutes).route('/api/reviews', reviewRoutes).route('/api/prompts', promptRoutes).route('/api/taxonomy', taxonomyRoutes)
 app.route('/api/projects', projectRoutes).route('/api/token-logs', tokenLogRoutes).route('/api/profiles', profileRoutes)
 app.route('/api/publications', publicationRoutes)
+app.route('/api/creative-uploads', creativeUploadRoutes)
 app.route('/api/ai', aiRoutes)
 app.get('/api/metrics', async (c) => c.json(await getEditorialMetrics()))
 app.notFound((c) => c.json({ error: 'Rota nÃ£o encontrada.' }, 404))

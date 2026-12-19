@@ -7,7 +7,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 COMPOSE_FILE="${ROTA_EDITORIAL_COMPOSE_FILE:-$ROOT_DIR/docker/docker-compose.production.yml}"
-COMPOSE_OVERRIDE_FILE="${ROTA_EDITORIAL_COMPOSE_OVERRIDE_FILE:-}"
+COMPOSE_OVERRIDE_FILE="${ROTA_EDITORIAL_COMPOSE_OVERRIDE_FILE:-$ROOT_DIR/docker/docker-compose.editorial-shared.yml}"
 ENV_FILE="${ROTA_EDITORIAL_ENV_FILE:-$ROOT_DIR/docker/.env.phase7.local}"
 PROJECT_NAME="${ROTA_EDITORIAL_PROJECT_NAME:-rota-editorial-fase7}"
 EXECUTOR_UNIT="rota-editorial-executor.service"
@@ -47,8 +47,9 @@ if [[ "$EXECUTOR_REQUESTED" == "true" || "$EXECUTOR_PREVIOUSLY_ENABLED" == "true
 fi
 
 echo "=== Editorial production deploy: $TAG ==="
-echo "--- Validating Compose configuration ---"
+echo "--- Validating Compose configuration and shared-database alignment ---"
 "${COMPOSE[@]}" config --quiet
+"${COMPOSE[@]}" config --format json | node "$ROOT_DIR/scripts/check-compose-runtime.mjs" --validate-rendered
 
 if [[ "${ROTA_EDITORIAL_SKIP_IMAGE_PULL:-false}" == "true" ]]; then
   echo "--- Using locally built immutable images ---"
@@ -101,6 +102,11 @@ wait_for_health() {
 
 wait_for_health "http://127.0.0.1:8080/prospector/api/health/live"
 wait_for_health "http://127.0.0.1:8080/api/health"
+
+# Disponibilidade não basta: o deploy só é aceito com prontidão verde nos dois
+# produtos (database, role, schemas, migration esperada e tabelas canônicas).
+wait_for_health "http://127.0.0.1:8080/prospector/api/health/ready"
+wait_for_health "http://127.0.0.1:8080/api/ready"
 
 if [[ "$EXECUTOR_MANAGED" == "true" ]]; then
   echo "--- Installing and starting the systemd editorial executor ---"

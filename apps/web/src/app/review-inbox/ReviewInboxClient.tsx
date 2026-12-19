@@ -69,7 +69,7 @@ const TABS = ['inbox', 'radar', 'insights', 'suggestions'] as const
 type Tab = typeof TABS[number]
 type DialogKind = 'slot' | 'dismiss-radar' | 'edit-suggestion' | 'reject-suggestion'
 
-export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = [], competitorInsights = [], contentSuggestions = [] }: { initialItems: ReviewItem[]; decidedToday: number; radarFindings?: RadarFinding[]; competitorInsights?: CompetitorInsight[]; contentSuggestions?: ContentSuggestion[] }) {
+export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = [], radarTotal = radarFindings.length, competitorInsights = [], contentSuggestions = [] }: { initialItems: ReviewItem[]; decidedToday: number; radarFindings?: RadarFinding[]; radarTotal?: number; competitorInsights?: CompetitorInsight[]; contentSuggestions?: ContentSuggestion[] }) {
   const requestedTab = useSearchParams().get('aba')
   const initialTab: Tab = requestedTab === 'radar' || requestedTab === 'insights' ? requestedTab : requestedTab === 'sugestoes' ? 'suggestions' : 'inbox'
   const [activeTab, setActiveTab] = useState<Tab>(initialTab)
@@ -80,6 +80,13 @@ export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = 
   const [editedText, setEditedText] = useState('')
   const [notes, setNotes] = useState('')
   const [radar, setRadar] = useState(radarFindings)
+  const [radarCount, setRadarCount] = useState(radarTotal)
+  const [radarPage, setRadarPage] = useState(1)
+  const [radarTotalPages, setRadarTotalPages] = useState(Math.max(1, Math.ceil(radarTotal / 25)))
+  const [radarSearch, setRadarSearch] = useState('')
+  const [radarUf, setRadarUf] = useState('')
+  const [radarAge, setRadarAge] = useState<'all' | 'recent' | 'stale'>('all')
+  const [radarLoading, setRadarLoading] = useState(false)
   const [insights, setInsights] = useState(competitorInsights)
   const [suggestions, setSuggestions] = useState(contentSuggestions)
   const [dialog, setDialog] = useState<DialogKind | null>(null)
@@ -108,8 +115,8 @@ export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = 
   const postOrganicAction = useCallback(async (path: string, body: Record<string, unknown>, onSuccess: () => void): Promise<boolean> => {
     try {
       const response = await fetch(appPath(path), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-      const result = await response.json().catch(() => ({})) as { error?: string }
-      if (!response.ok) throw new Error(result.error ?? 'Não foi possível concluir a ação')
+      const result = await response.json().catch(() => ({})) as { error?: string; message?: string }
+      if (!response.ok) throw new Error(result.message ?? result.error ?? 'Não foi possível concluir a ação')
       onSuccess()
       setLiveMessage('Ação registrada.')
       toast.success('Ação registrada.')
@@ -174,6 +181,30 @@ export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = 
     return () => window.removeEventListener('keydown', handler)
   }, [decide, items.length])
 
+  const fetchRadarPage = useCallback(async (targetPage: number, opts?: { q?: string; uf?: string; age?: 'all' | 'recent' | 'stale' }) => {
+    setRadarLoading(true)
+    try {
+      const qs = new URLSearchParams({ page: String(targetPage), pageSize: '25', status: 'pending' })
+      const qVal = (opts?.q ?? radarSearch).trim()
+      const ufVal = (opts?.uf ?? radarUf).trim()
+      const ageVal = opts?.age ?? radarAge
+      if (qVal) qs.set('q', qVal)
+      if (ufVal) qs.set('uf', ufVal)
+      if (ageVal !== 'all') qs.set('age', ageVal)
+      const res = await fetch(appPath(`/api/admin/radar-findings?${qs}`), { cache: 'no-store' })
+      const body = await res.json().catch(() => ({})) as { items?: RadarFinding[]; total?: number; totalPages?: number; page?: number }
+      if (!res.ok) throw new Error('Não foi possível carregar os achados do Radar.')
+      setRadar(body.items ?? [])
+      setRadarCount(body.total ?? 0)
+      setRadarTotalPages(body.totalPages ?? 1)
+      setRadarPage(body.page ?? targetPage)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Erro ao paginar Radar.')
+    } finally {
+      setRadarLoading(false)
+    }
+  }, [radarAge, radarSearch, radarUf])
+
   const openSlotEditor = useCallback((finding: RadarFinding) => {
     setSelectedFinding(finding); setSlotTitle(finding.title); setSlotCaption(finding.summary ?? finding.title); setSlotChannel('instagram'); setDialogReason(''); setDialogError('')
     const scheduled = new Date(Date.now() + 60 * 60_000)
@@ -192,10 +223,12 @@ export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = 
     try {
       let ok = false
       if (dialog === 'slot' && selectedFinding) {
-        if (!slotTitle.trim() || !slotCaption.trim() || !slotScheduledFor) throw new Error('Preencha título, conteúdo e horário.')
-        ok = await postOrganicAction(`/api/admin/radar-findings/${selectedFinding.id}/action`, { action: 'approve', title: slotTitle.trim(), caption: slotCaption.trim(), channel: slotChannel, scheduledFor: new Date(slotScheduledFor).toISOString(), campaignId: selectedFinding.campaign_id }, () => setRadar((rows) => rows.filter((row) => row.id !== selectedFinding.id)))
+        if (!slotTitle.trim() || !slotCaption.trim()) throw new Error('Preencha título e conteúdo.')
+        const scheduledIso = slotScheduledFor ? new Date(slotScheduledFor).toISOString() : undefined
+        if (scheduledIso && new Date(scheduledIso).getTime() <= Date.now()) throw new Error('Escolha um horário futuro.')
+        ok = await postOrganicAction(`/api/admin/radar-findings/${selectedFinding.id}/action`, { action: 'create_draft', title: slotTitle.trim(), caption: slotCaption.trim(), channel: slotChannel, scheduledFor: scheduledIso, timezone: 'America/Sao_Paulo', campaignId: selectedFinding.campaign_id }, () => { setRadar((rows) => rows.filter((row) => row.id !== selectedFinding.id)); setRadarCount((c) => Math.max(0, c - 1)) })
       } else if (dialog === 'dismiss-radar' && selectedFinding) {
-        ok = await postOrganicAction(`/api/admin/radar-findings/${selectedFinding.id}/action`, { action: 'dismiss', reason: dialogReason.trim() || undefined }, () => setRadar((rows) => rows.filter((row) => row.id !== selectedFinding.id)))
+        ok = await postOrganicAction(`/api/admin/radar-findings/${selectedFinding.id}/action`, { action: 'dismiss', reason: dialogReason.trim() || undefined }, () => { setRadar((rows) => rows.filter((row) => row.id !== selectedFinding.id)); setRadarCount((c) => Math.max(0, c - 1)) })
       } else if (dialog === 'edit-suggestion' && selectedSuggestion) {
         if (!suggestionTitle.trim()) throw new Error('Informe um título.')
         const scheduledFor = suggestionScheduledFor ? new Date(suggestionScheduledFor).toISOString() : undefined
@@ -212,12 +245,26 @@ export function ReviewInboxClient({ initialItems, decidedToday, radarFindings = 
     <PageHeader title="Review Inbox" subtitle="Triagem humana com contexto legível e trilha de auditoria" />
     <KpiRow><KpiCard label="Pendentes" value={items.length} /><KpiCard label="Decididos hoje" value={decidedToday} /></KpiRow>
     <div className="bridge-tab-navigation" style={{ width: 'fit-content' }}><TabArrowButtons previous={tabIndex > 0 ? { label: label(TABS[tabIndex - 1]!), onSelect: () => setActiveTab(TABS[tabIndex - 1]!) } : undefined} next={tabIndex < TABS.length - 1 ? { label: label(TABS[tabIndex + 1]!), onSelect: () => setActiveTab(TABS[tabIndex + 1]!) } : undefined} /><div style={{ display: 'flex', gap: '4px', marginBottom: 'var(--space-4)', padding: '2px', background: 'var(--surface-raised)', borderRadius: 'var(--radius-md)', width: 'fit-content' }}>
-      <div role="tablist" aria-label="Filas de revisão">{TABS.map((tab, position) => { const count = tab === 'inbox' ? items.length : tab === 'radar' ? radar.length : tab === 'insights' ? insights.length : suggestions.length; return <button key={tab} role="tab" aria-selected={activeTab === tab} aria-controls={`review-panel-${tab}`} tabIndex={activeTab === tab ? 0 : -1} onClick={() => setActiveTab(tab)} onKeyDown={(event) => { if (event.key === 'ArrowRight') { event.preventDefault(); setActiveTab(TABS[(position + 1) % TABS.length] ?? 'inbox') } if (event.key === 'ArrowLeft') { event.preventDefault(); setActiveTab(TABS[(position - 1 + TABS.length) % TABS.length] ?? 'inbox') } }} style={{ padding: '4px 12px', border: 'none', borderRadius: 'var(--radius-sm)', cursor: 'pointer', background: activeTab === tab ? 'var(--accent-primary)' : 'transparent', color: activeTab === tab ? 'white' : 'var(--text-secondary)', fontSize: '13px' }}>{label(tab)} ({count})</button> })}</div>
+      <div role="tablist" aria-label="Filas de revisão">{TABS.map((tab, position) => { const count = tab === 'inbox' ? items.length : tab === 'radar' ? radarCount : tab === 'insights' ? insights.length : suggestions.length; return <button key={tab} role="tab" aria-selected={activeTab === tab} aria-controls={`review-panel-${tab}`} tabIndex={activeTab === tab ? 0 : -1} onClick={() => setActiveTab(tab)} onKeyDown={(event) => { if (event.key === 'ArrowRight') { event.preventDefault(); setActiveTab(TABS[(position + 1) % TABS.length] ?? 'inbox') } if (event.key === 'ArrowLeft') { event.preventDefault(); setActiveTab(TABS[(position - 1 + TABS.length) % TABS.length] ?? 'inbox') } }} style={{ padding: '4px 12px', border: 'none', borderRadius: 'var(--radius-sm)', cursor: 'pointer', background: activeTab === tab ? 'var(--accent-primary)' : 'transparent', color: activeTab === tab ? 'white' : 'var(--text-secondary)', fontSize: '13px' }}>{label(tab)} ({count})</button> })}</div>
     </div></div>
     <p role="status" aria-live="polite" style={{ minHeight: '1.25rem' }}>{liveMessage}</p>
     {activeTab === 'inbox' && <p className="keyboard-help">Atalhos: J/K navegar · A aprovar · E editar · R rejeitar · B bloquear · S pular · . adiar</p>}
 
-    {activeTab === 'radar' && <section id="review-panel-radar" role="tabpanel" aria-labelledby="radar" style={{ flex: 1, overflowY: 'auto' }}>{radar.length === 0 ? <EmptyState message="Nenhum achado do radar pendente." /> : <div style={{ display: 'grid', gap: '8px' }}>{radar.map((finding) => <article key={finding.id} className="card" style={{ padding: '12px' }}><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}><div><strong>{finding.title}</strong>{finding.summary && <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>{finding.summary}</p>}</div><span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', background: finding.relevance_score >= 0.8 ? 'var(--status-error-subtle)' : 'var(--surface-overlay)' }}>{(finding.relevance_score * 100).toFixed(0)}%</span></div><div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>{[finding.concurso_alvo, finding.estado, finding.banca, finding.fase_ciclo?.replace(/_/g, ' ')].filter(Boolean).map((value) => <span key={value} style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', background: 'var(--surface-overlay)' }}>{value}</span>)}</div><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}><small style={{ color: 'var(--text-disabled)' }}>{finding.source_name ?? 'Fonte não informada'} · {new Date(finding.created_at).toLocaleString('pt-BR')}</small><div style={{ display: 'flex', gap: '4px' }}><button className="bridge-button" data-variant="primary" onClick={() => openSlotEditor(finding)}>Criar slot</button><button className="bridge-button" data-variant="quiet" onClick={() => { setSelectedFinding(finding); setDialogReason(''); setDialogError(''); setDialog('dismiss-radar') }}>Descartar</button></div></div></article>)}</div>}</section>}
+    {activeTab === 'radar' && <section id="review-panel-radar" role="tabpanel" aria-labelledby="radar" style={{ flex: 1, overflowY: 'auto', display: 'grid', gap: '8px', alignContent: 'start' }}>
+      <form onSubmit={(e) => { e.preventDefault(); void fetchRadarPage(1) }} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <input type="search" placeholder="Buscar concurso, órgão ou banca…" value={radarSearch} onChange={(e) => setRadarSearch(e.target.value)} style={{ flex: 1, minWidth: '180px' }} />
+        <input type="text" placeholder="UF (ex.: PE)" maxLength={2} value={radarUf} onChange={(e) => setRadarUf(e.target.value.toUpperCase())} style={{ width: '80px' }} />
+        <select value={radarAge} onChange={(e) => { const nextAge = e.target.value as 'all' | 'recent' | 'stale'; setRadarAge(nextAge); void fetchRadarPage(1, { age: nextAge }) }}>
+          <option value="all">Todas as idades</option>
+          <option value="recent">Últimos 7 dias</option>
+          <option value="stale">Mais de 7 dias</option>
+        </select>
+        <button className="bridge-button" type="submit" disabled={radarLoading}>Filtrar</button>
+        <small style={{ color: 'var(--text-secondary)' }}>{radarCount} achado(s) · pág. {radarPage}/{radarTotalPages}</small>
+      </form>
+      {radarLoading ? <p aria-busy="true">Carregando achados…</p> : radar.length === 0 ? <EmptyState message="Nenhum achado do radar pendente para este filtro." /> : <div style={{ display: 'grid', gap: '8px' }}>{radar.map((finding) => <article key={finding.id} className="card" style={{ padding: '12px' }}><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}><div><strong>{finding.title}</strong>{finding.summary && <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>{finding.summary}</p>}</div><span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', background: finding.relevance_score >= 0.8 ? 'var(--status-error-subtle)' : 'var(--surface-overlay)' }}>{(finding.relevance_score * 100).toFixed(0)}%</span></div><div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>{[finding.concurso_alvo, finding.estado, finding.banca, finding.fase_ciclo?.replace(/_/g, ' ')].filter(Boolean).map((value) => <span key={value} style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', background: 'var(--surface-overlay)' }}>{value}</span>)}</div><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', flexWrap: 'wrap', gap: '8px' }}><small style={{ color: 'var(--text-disabled)' }}>{finding.source_url ? <a href={finding.source_url} target="_blank" rel="noreferrer">{finding.source_name ?? 'Abrir fonte oficial'}</a> : (finding.source_name ?? 'Fonte não informada')} · {new Date(finding.created_at).toLocaleString('pt-BR')}</small><div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}><button className="bridge-button" data-variant="primary" onClick={() => openSlotEditor(finding)}>Criar rascunho</button><button className="bridge-button" data-variant="secondary" onClick={() => void postOrganicAction(`/api/admin/radar-findings/${finding.id}/action`, { action: 'snooze', reason: 'Adiado na triagem' }, () => { setRadar((rows) => rows.filter((row) => row.id !== finding.id)); setRadarCount((c) => Math.max(0, c - 1)) })}>Adiar 24h</button><button className="bridge-button" data-variant="quiet" onClick={() => void postOrganicAction(`/api/admin/radar-findings/${finding.id}/action`, { action: 'revalidate' }, () => void fetchRadarPage(radarPage))}>Revalidar</button><button className="bridge-button" data-variant="quiet" onClick={() => { setSelectedFinding(finding); setDialogReason(''); setDialogError(''); setDialog('dismiss-radar') }}>Descartar</button></div></div></article>)}</div>}
+      {radarTotalPages > 1 && <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', alignItems: 'center', paddingTop: '8px' }}><button className="bridge-button" disabled={radarPage <= 1 || radarLoading} onClick={() => void fetchRadarPage(radarPage - 1)}>Anterior</button><small>Página {radarPage} de {radarTotalPages}</small><button className="bridge-button" disabled={radarPage >= radarTotalPages || radarLoading} onClick={() => void fetchRadarPage(radarPage + 1)}>Próxima</button></div>}
+    </section>}
     {activeTab === 'insights' && <section id="review-panel-insights" role="tabpanel" aria-labelledby="insights" style={{ flex: 1, overflowY: 'auto' }}>{insights.length === 0 ? <EmptyState message="Nenhum insight de concorrente pendente." /> : <div style={{ display: 'grid', gap: '8px' }}>{insights.map((insight) => <article key={insight.id} className="card" style={{ padding: '12px', borderLeft: insight.is_outlier ? '3px solid var(--status-warning)' : undefined }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><strong>{insight.title}</strong><span>@{insight.competitor_handle}</span></div>{insight.description && <p>{insight.description}</p>}{insight.hypothesis && <p><em>{insight.hypothesis}</em></p>}<div style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px', marginTop: '8px' }}><button className="bridge-button" data-variant="primary" onClick={() => void postOrganicAction(`/api/admin/competitor-insights/${insight.id}/action`, { action: 'generate-suggestion' }, () => setInsights((rows) => rows.filter((row) => row.id !== insight.id)))}>Gerar sugestão</button><button className="bridge-button" data-variant="quiet" onClick={() => void postOrganicAction(`/api/admin/competitor-insights/${insight.id}/action`, { action: 'mark-seen' }, () => setInsights((rows) => rows.filter((row) => row.id !== insight.id)))}>Marcar visto</button></div></article>)}</div>}</section>}
     {activeTab === 'suggestions' && <section id="review-panel-suggestions" role="tabpanel" aria-labelledby="suggestions" style={{ flex: 1, overflowY: 'auto' }}>{suggestions.length === 0 ? <EmptyState message="Nenhuma sugestão de pauta pendente." /> : <div style={{ display: 'grid', gap: '8px' }}>{suggestions.map((suggestion) => <article key={suggestion.id} className="card" style={{ padding: '12px' }}><strong>{suggestion.title}</strong>{suggestion.description && <p>{suggestion.description}</p>}<div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>{[suggestion.suggested_format, suggestion.pillar, suggestion.source_type].filter(Boolean).map((value) => <span key={value} style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', background: 'var(--surface-overlay)' }}>{value}</span>)}</div><div style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px', marginTop: '8px' }}><button className="bridge-button" data-variant="primary" onClick={() => void postOrganicAction(`/api/admin/content-suggestions/${suggestion.id}/action`, { action: 'approve' }, () => setSuggestions((rows) => rows.filter((row) => row.id !== suggestion.id)))}>Aprovar → calendário</button><button className="bridge-button" data-variant="secondary" onClick={() => openSuggestionDialog('edit-suggestion', suggestion)}>Editar e aprovar</button><button className="bridge-button" data-variant="quiet" onClick={() => openSuggestionDialog('reject-suggestion', suggestion)}>Rejeitar</button></div></article>)}</div>}</section>}
 

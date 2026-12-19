@@ -83,3 +83,20 @@ O wrapper usa `docker compose run --rm --no-deps editorial-executor`; `compose r
 ## Observabilidade
 
 A tela de Saúde apresenta status, tentativa, lane, prioridade, checkpoint e presença de erro, sem expor payload ou texto integral de erro. `p95_latency_ms` fica nulo até que exista uma medição real. Falhas repetíveis voltam a `retry_scheduled`; ao atingir `max_attempts`, ficam `failed` e emitem evento de falha na outbox.
+
+## Atualização de handlers e reconciliação (19/12/2026 — código local)
+
+- O executor (`workers/editorial-executor/src/main.ts`) registra os handlers `news-radar.daily`, `editorial-batch.15day`, `slot.compose`, `publication.due`, `inbox.message` e `inbox.retention.cleanup`, e possui handlers de outbox para `editorial-batch.*`, `slot.compose.completed`, `publication.published` e `publication.uncertain`.
+- `publication.due` não transforma mais retorno `unknown` da Meta/Threads em exceção retentável: grava `status='uncertain_result'` com `reconciliationId` em `external_ref` e emite `publication.uncertain` na outbox. Itens já em `uncertain_result` não são republicados automaticamente, e canais desconhecidos são recusados explicitamente.
+- As rotas de lote do Design API (`POST /api/plans/:id/generate-content` e `POST /api/batch/start`) e o agendamento do Prospector (`POST /api/publications/:id/command`) enfileiram tarefas usando o schema real de `editorial.task_runs` (sem `destination`, sem `error_code` e sem gravar inteiro em `revision_id` UUID).
+- O Compose compartilhado, os probes de readiness e o executor exigem a migration mais recente do ledger. O ensaio `up → down → up` da `0058` em clone descartável **não tem evidência anexada no repositório** e passa a constar como pendente de comprovação. As agendas `editorial-batch.15day`, `inbox.retention.cleanup`, `publication.due` e `editorial.expiry.sweep` permanecem desligadas no banco até o aceite funcional de cada fluxo.
+
+## Execução complementar (19/12/2026 — código local, sem deploy)
+
+- **Migration exigida:** `0059_publication_attempts`. Ela cria `editorial.publication_attempts`, `editorial.publication_channel_controls` (desligado por padrão), a agenda `editorial.expiry.sweep` (`enabled=false`) e amplia `editorial.slot_decisions.status` com `blocked`. O Compose, o `check-compose-runtime`, o readiness dos dois produtos e o executor passam a exigir essa versão; até a janela autorizada, a prontidão reporta `not_ready`/`degraded`.
+- **Handlers registrados:** além dos anteriores, `editorial.expiry.sweep` (`workers/editorial-executor/src/expiry.ts`), com eventos de outbox `publication.blocked`, `publication.expired` e `editorial.expired`.
+- **Tentativa antes do envio:** `publication.due` grava a tentativa (`started`) e marca `editorial_state='dispatching'` antes de chamar o provedor; no sucesso grava `published`, `published_evidence`, `external_permalink`, a trilha e o recibo da tentativa; em `unknown` grava `uncertain_result`, `container_id` e `state='uncertain'`. Tentativa `started` de execução anterior bloqueia reenvio e leva o item para `uncertain_result`.
+- **Recusas explícitas:** item com `scheduled_for` anterior à carência (`PUBLICATION_SCHEDULE_GRACE_MINUTES`, padrão 15) vira `expired`; aprovação de revisão anterior vira `blocked` com `stale_approval`; canal sem linha habilitada em `publication_channel_controls` vira `blocked` com `channel_not_enabled`; canal desconhecido continua recusado sem fallback.
+- **Habilitar canal:** inserir/atualizar a linha em `editorial.publication_channel_controls` para o `channel` e o `account_id` (a linha do canal inteiro usa o UUID nulo `00000000-0000-0000-0000-000000000000`) com `enabled=true`, `reason` e `updated_by` — sempre com autorização registrada e teste em conta de teste.
+- **Ligar a expiração:** `UPDATE editorial.task_schedules SET enabled=true, next_run_at=now() WHERE task_name='editorial.expiry.sweep';` somente depois do aceite da fila.
+- **Reconciliação:** não existe consumidor automático de `publication.uncertain`; a consulta é manual e auditada, usando `editorial.publication_attempts.container_id`/`external_id` da revisão exata.

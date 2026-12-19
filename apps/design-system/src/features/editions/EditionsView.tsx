@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Clock3, FolderOpen, Layers3, Plus, Shapes } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Clock3, Download, FolderOpen, Layers3, Plus, Shapes, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import type { ProjectDocument } from '@/domain/documents'
 import { ProjectRepository } from '@/domain/repositories'
@@ -22,6 +22,7 @@ export function EditionsView() {
   const setProject = useProjectSessionStore((state) => state.setProject)
   const setTab = useUiStore((state) => state.setTab)
   const openLibrary = useTemplateLibraryStore((state) => state.openLibrary)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
 
   const refresh = useCallback(async () => {
     setLoading(true)
@@ -65,6 +66,44 @@ export function EditionsView() {
     openLibrary()
   }
 
+  const handleExportBackup = async () => {
+    try {
+      const bundle = await repository.exportBundle()
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = `rota-design-edicoes-${new Date().toISOString().slice(0, 10)}.json`
+      anchor.click()
+      URL.revokeObjectURL(url)
+      toast.success(`Backup exportado com ${bundle.projects.length} edição(ões).`)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Não foi possível exportar o backup.')
+    }
+  }
+
+  const handleImportBackup = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    try {
+      const parsed = JSON.parse(await file.text()) as unknown
+      const result = await repository.importBundle(parsed)
+      if (result.skippedConflicts.length > 0) {
+        const confirmOverwrite = window.confirm(
+          `${result.skippedConflicts.length} edição(ões) já existem localmente. Deseja sobrescrever com a versão do backup? (Um snapshot de segurança será mantido localmente.)`,
+        )
+        if (confirmOverwrite) {
+          await repository.importBundle(parsed, { overwriteIds: result.skippedConflicts.map((item) => item.id) })
+        }
+      }
+      await refresh()
+      toast.success(`Backup processado: ${result.imported.length} importada(s), ${result.skippedConflicts.length} conflito(s) verificado(s).`)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Não foi possível importar o backup.')
+    }
+  }
+
   return (
     <div className="flex-1 overflow-y-auto bg-ui-bg p-5 text-ui-text lg:p-8">
       <div className="mx-auto max-w-6xl">
@@ -81,9 +120,18 @@ export function EditionsView() {
               Cada edição é uma cópia independente de um modelo. Alterar textos, imagens ou a ordem do carrossel nunca modifica a biblioteca.
             </p>
           </div>
-          <HeaderPrimaryButton onClick={handleNew}>
-            <Plus className="size-4" /> Escolher modelo
-          </HeaderPrimaryButton>
+          <div className="flex flex-wrap items-center gap-2">
+            <input ref={fileInputRef} type="file" accept="application/json" className="hidden" onChange={(event) => void handleImportBackup(event)} />
+            <HeaderSecondaryButton onClick={() => void handleExportBackup()} title="Exportar projetos locais do navegador">
+              <Download className="size-4" /> Exportar backup
+            </HeaderSecondaryButton>
+            <HeaderSecondaryButton onClick={() => fileInputRef.current?.click()} title="Importar backup de edições locais">
+              <Upload className="size-4" /> Importar backup
+            </HeaderSecondaryButton>
+            <HeaderPrimaryButton onClick={handleNew}>
+              <Plus className="size-4" /> Escolher modelo
+            </HeaderPrimaryButton>
+          </div>
         </div>
 
         {loading ? (

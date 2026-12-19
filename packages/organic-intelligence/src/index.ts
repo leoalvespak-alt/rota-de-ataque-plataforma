@@ -62,14 +62,39 @@ export function opportunityScore(components: OpportunityComponents): { total: nu
   return { total: Math.max(0, Math.min(100, (positive - penalty) * components.confidence * 100)), components, version: 'organic-opportunity-v1' }
 }
 
+export const creativeBridgeAssetItemSchema = z.object({
+  objectId: z.string().min(1).max(512).optional(),
+  storageRef: z.string().trim().min(3).max(2048),
+  filename: z.string().trim().min(1).max(255),
+  order: z.number().int().min(1).max(20),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  mimeType: z.enum(['image/png', 'image/jpeg', 'image/webp', 'video/mp4']),
+  checksum: z.string().trim().regex(/^[0-9a-f]{64}$/iu, 'checksum deve ser SHA-256 hexadecimal'),
+  sizeBytes: z.number().int().positive().max(100 * 1024 * 1024),
+  altText: z.string().trim().max(1000).optional(),
+}).strict()
+
+export const creativeBridgeReturnV2Schema = z.object({
+  idempotencyKey: z.string().trim().min(8).max(256),
+  expectedRevision: z.number().int().positive().optional(),
+  editorProjectId: z.string().trim().min(1).max(256),
+  copy: z.string().trim().max(16000).optional(),
+  caption: z.string().trim().max(8000).optional(),
+  assets: z.array(creativeBridgeAssetItemSchema).min(1).max(20),
+}).strict()
+
 export const creativeBridgePayloadSchema = z.object({
-  schema_version: z.literal('1.0'), content_item_id: z.string().uuid(), variant_id: z.string().uuid(),
-  opportunity_id: z.string().uuid().nullable(), campaign_id: z.string().uuid(), thesis: z.string(),
+  schema_version: z.enum(['1.0', '2.0']), content_item_id: z.string().uuid(), variant_id: z.string().uuid(),
+  opportunity_id: z.string().uuid().nullable(), campaign_id: z.string().uuid().nullable(), thesis: z.string(),
   topic: z.string(), hook: z.string(), copy: z.string(), cta: z.string().nullable(),
   format: z.string(), slide_structure: z.array(z.record(z.string(), z.unknown())).max(20),
   media_requirements: z.record(z.string(), z.unknown()), template_recommendation: z.string().nullable(),
   source_references: z.array(z.object({ label: z.string(), url: z.string().url() })).max(20),
   correlation_id: z.string().uuid(),
+  revision: z.number().int().positive().optional(),
+  design_project_id: z.string().uuid().nullable().optional(),
+  account_id: z.string().uuid().nullable().optional(),
 }).strict()
 
 export const editorialClassificationSchema = z.object({

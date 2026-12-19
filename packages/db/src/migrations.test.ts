@@ -144,3 +144,38 @@ describe('twice-daily news schedule migration', () => {
     expect(down).toContain("enabled = false")
   })
 })
+
+describe('editorial state machine migration', () => {
+  it('adds canonical editorial_state, revision tracking, transition audit and radar triage fields', async () => {
+    const up = await migration('0058_editorial_state_machine.up.sql')
+    const down = await migration('0058_editorial_state_machine.down.sql')
+    expect(up).toContain('editorial_state_transitions')
+    expect(up).toContain('approved_revision')
+    expect(up).toContain('media_manifest')
+    expect(up).toContain('design_project_id')
+    expect(up).toContain("'uncertain_result'")
+    expect(up).toContain("'draft_created'")
+    expect(up).toContain("'snoozed'")
+    expect(down).toContain('DROP TABLE IF EXISTS editorial.editorial_state_transitions')
+    expect(down).toContain("DROP COLUMN IF EXISTS editorial_state")
+  })
+})
+
+describe('publication attempts migration', () => {
+  it('cria tentativas de publicação, controles de canal desligados e agenda de expiração desligada', async () => {
+    const up = await migration('0059_publication_attempts.up.sql')
+    const down = await migration('0059_publication_attempts.down.sql')
+    expect(up).toContain('CREATE TABLE IF NOT EXISTS editorial.publication_attempts')
+    expect(up).toContain("CHECK (state IN ('started','container_created','published','uncertain','failed','reconciled'))")
+    expect(up).toContain('UNIQUE (idempotency_key, attempt)')
+    expect(up).toContain('CREATE TABLE IF NOT EXISTS editorial.publication_channel_controls')
+    // controles e agenda nascem desligados: nada publica nem expira sem autorização
+    expect(up).toContain('default_off_until_authorized_access')
+    expect(up).toMatch(/publication_channel_controls[\s\S]*false[\s\S]*default_off_until_authorized_access/u)
+    expect(up).toContain("'editorial.expiry.sweep'")
+    expect(up).toContain("false,\n  'default',")
+    expect(up).toContain('GRANT SELECT, INSERT, UPDATE ON editorial.publication_attempts TO prospector_app')
+    expect(down).toContain("DELETE FROM editorial.task_schedules WHERE task_name = 'editorial.expiry.sweep'")
+    expect(down).toContain('DROP TABLE IF EXISTS editorial.publication_attempts')
+  })
+})

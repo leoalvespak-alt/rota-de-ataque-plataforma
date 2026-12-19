@@ -12,6 +12,8 @@ export * from "./pauta-key.js";
 export * from "./copy-matrix.js";
 export * from "./budget-gate.js";
 export * from "./queue-names.js";
+export * from "./editorial-lifecycle.js";
+export * from "./factual-packet.js";
 
 export const ActionTypeSchema = z.enum([
   "follow",

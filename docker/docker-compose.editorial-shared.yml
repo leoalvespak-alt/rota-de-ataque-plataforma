@@ -8,14 +8,15 @@ services:
     volumes: *pgbouncer-ca-mount
     environment:
       DATABASE_URL: *shared-editorial-db-url
-      MIGRATIONS_TO: 0057_pauta_registry
+      MIGRATIONS_TO: 0059_publication_attempts
 
   prospector-web:
     volumes: *pgbouncer-ca-mount
     environment:
       DATABASE_URL: *shared-editorial-db-url
       EDITORIAL_SCHEMA: editorial
-      EXPECTED_DB_MIGRATION: 0057_pauta_registry
+      EXPECTED_DB_NAME: prospector
+      EXPECTED_DB_MIGRATION: 0059_publication_attempts
       LLM_PROVIDER: ${LLM_PROVIDER:-openai-compatible}
       LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
       LLM_ENDPOINT: ${LLM_ENDPOINT:-https://api.deepseek.com/v1}
@@ -59,6 +60,9 @@ services:
       DESIGN_SCHEMA: design
       EDITORIAL_SCHEMA: editorial
       EDITORIAL_THESIS_TABLE: theses
+      EXPECTED_DB_NAME: prospector
+      EXPECTED_DB_MIGRATION: "0059_publication_attempts"
+      EXPECTED_DESIGN_MIGRATION: "0033_thesis_mapping.sql"
       PROSPECTOR_DATABASE_URL: ""
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       FAL_API_KEY: ${FAL_API_KEY:-}
@@ -87,7 +91,10 @@ services:
     environment:
       DATABASE_URL: *shared-editorial-db-url
       DATABASE_POOL_MAX: "5"
-      EXPECTED_DB_MIGRATION: "0057_pauta_registry"
+      EDITORIAL_SCHEMA: editorial
+      EXPECTED_DB_MIGRATION: "0059_publication_attempts"
+      PUBLICATION_SCHEDULE_GRACE_MINUTES: ${PUBLICATION_SCHEDULE_GRACE_MINUTES:-15}
+      PUBLICATION_RECONCILE_DELAY_MINUTES: ${PUBLICATION_RECONCILE_DELAY_MINUTES:-10}
       EDITORIAL_EXECUTOR_ENABLED: ${EDITORIAL_EXECUTOR_ENABLED:-false}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       FAL_API_KEY: ${FAL_API_KEY:-}

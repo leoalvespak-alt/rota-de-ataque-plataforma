@@ -26,7 +26,7 @@ export async function GET() {
       `SELECT thesis.*,count(item.id)::int content_count
        FROM ${editorialTable('theses')} thesis
        LEFT JOIN ${editorialTable('content_items')} item ON item.thesis_id=thesis.id
-       WHERE ($1::uuid IS NULL OR thesis.campaign_id=$1)
+       WHERE ($1::uuid IS NULL OR thesis.campaign_id=$1 OR thesis.campaign_id IS NULL)
        GROUP BY thesis.id
        ORDER BY thesis.active DESC,thesis.title`,
       [selected?.id ?? null],

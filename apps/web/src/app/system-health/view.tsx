@@ -1,11 +1,14 @@
-import { createDatabase, readNewsRadarBacklog } from "@plataforma/db";
+import { createDatabase, editorialTable, readNewsRadarBacklog } from "@plataforma/db";
 import { SystemHealthClient } from "./SystemHealthClient";
 import { getIntegrationCapabilities } from "@/lib/integration-capabilities";
 import { QUEUE_NAMES } from "@plataforma/shared/client";
 
 export default async function SystemHealthPage() {
   const { pool } = createDatabase(process.env.DATABASE_URL!);
-  const [heartbeats, alerts, health, canaries, capabilities, killSwitch, workerSettings, taskRuns, taskSchedules] = await Promise.all([
+  const runsTable = editorialTable('task_runs');
+  const schedulesTable = editorialTable('task_schedules');
+  const outboxTable = editorialTable('task_outbox');
+  const [heartbeats, alerts, health, canaries, capabilities, killSwitch, workerSettings, taskRuns, taskSchedules, outboxStats] = await Promise.all([
     pool.query(`SELECT worker,instance_id,last_beat_at,jobs_done_window,jobs_failed_window,backlog_seen,p95_latency_ms,state FROM worker_heartbeats ORDER BY worker,instance_id`),
     pool.query(`SELECT id,reason_code kind,CASE WHEN retryable THEN 'warn' ELSE 'error' END severity,occurred_at created_at FROM automation_incidents WHERE resolved_at IS NULL ORDER BY occurred_at DESC LIMIT 50`),
     pool.query<{ score: string }>(`SELECT COALESCE(AVG(health_score),100)::text score FROM (SELECT DISTINCT ON(account_id) account_id,health_score FROM account_health ORDER BY account_id,captured_at DESC) h`),
@@ -18,8 +21,9 @@ export default async function SystemHealthPage() {
       count(*) FILTER (WHERE status='retry_scheduled')::int delayed,
       count(*) FILTER (WHERE status='running')::int active,
       count(*) FILTER (WHERE status='failed')::int failed
-      FROM task_runs GROUP BY task_name ORDER BY task_name`),
-    pool.query<{ task_name: string; destination: string; cadence: string; enabled: boolean }>(`SELECT task_name, destination, cadence, enabled FROM task_schedules ORDER BY task_name`),
+      FROM ${runsTable} GROUP BY task_name ORDER BY task_name`),
+    pool.query<{ task_name: string; destination: string; cadence: string; enabled: boolean }>(`SELECT task_name, destination, cadence, enabled FROM ${schedulesTable} ORDER BY task_name`),
+    pool.query<{ pending: number; oldest_pending: string | null }>(`SELECT count(*) FILTER (WHERE status='pending')::int pending, min(created_at) FILTER (WHERE status='pending')::text oldest_pending FROM ${outboxTable}`).catch(() => ({ rows: [{ pending: 0, oldest_pending: null }] })),
   ]);
   const radarBacklog = await readNewsRadarBacklog(pool);
   const latestRadar = await pool.query<{ completed_at: string; verification_reason: string | null; classification_reason: string | null }>(
@@ -32,9 +36,10 @@ export default async function SystemHealthPage() {
       `SELECT id,task_name,status,attempt,max_attempts,lane,priority,available_at,lease_until,
         COALESCE((SELECT string_agg(key, ', ' ORDER BY key) FROM jsonb_object_keys(COALESCE(checkpoint,'{}'::jsonb)) AS keys(key)),'') checkpoint_keys,
         error IS NOT NULL has_error,created_at
-       FROM editorial.task_runs ORDER BY created_at DESC LIMIT 20`,
+       FROM ${runsTable} ORDER BY created_at DESC LIMIT 20`,
     )
     : { rows: [] };
+  void outboxStats;
   const enabledByDb = new Map(workerSettings.rows.map((row) => [row.worker_name, row.enabled]));
   const taskCounts = new Map(taskRuns.rows.map((row) => [row.task_name, row]));
   const taskNames = Array.from(new Set([...QUEUE_NAMES, ...taskCounts.keys()]));

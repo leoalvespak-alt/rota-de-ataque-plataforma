@@ -48,14 +48,14 @@ O resumo da execução do GitHub Actions informa a tag SHA. Promova-a no WSL2:
 
 O script:
 
-- valida o Compose sem iniciar nada;
+- valida o Compose compartilhado (`docker-compose.production.yml` + `docker-compose.editorial-shared.yml`) e recusa configuração que aponte para `rota_design` ou omita os schemas `design`/`editorial`;
 - faz pull das imagens imutáveis no GHCR;
-- executa as migrations do Prospector e do Design;
+- executa as migrations do Prospector e do Design no database `prospector`;
 - promove os serviços no mesmo projeto Compose da Fase 7, evitando dois stacks
   disputando a porta `127.0.0.1:8080`;
-- confirma os endpoints locais `/prospector/api/health/live` e `/api/health`.
+- confirma os endpoints locais `/prospector/api/health/live`, `/prospector/api/health/ready`, `/api/health` e `/api/ready`.
 
-Rollback é executar o mesmo comando com a tag SHA da release anterior.
+Rollback de release é executar o mesmo comando com a tag SHA da release anterior compatível com o schema vigente. Se houver divergência de dados após um corte, manter escritas e envios suspensos no escopo afetado, executar `node packages/db/scripts/reconcile-design-delta.mjs` para inventariar o delta e só restaurar backup após capturar e conciliar o que foi escrito depois do corte.
 
 ### Build e deploy local quando o GitHub Actions estiver sem cota
 

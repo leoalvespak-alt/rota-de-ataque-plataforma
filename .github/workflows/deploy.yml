@@ -114,6 +114,7 @@ jobs:
       packages: read
     env:
       ROTA_EDITORIAL_ENV_FILE: /mnt/c/Users/Lenovo/Desktop/Rota de Ataque/Sistema de Design/plataforma/docker/.env.phase7.local
+      ROTA_EDITORIAL_COMPOSE_OVERRIDE_FILE: ${{ github.workspace }}/docker/docker-compose.editorial-shared.yml
       ROTA_EDITORIAL_PROJECT_NAME: rota-editorial-fase7
     steps:
       - name: Checkout exact commit

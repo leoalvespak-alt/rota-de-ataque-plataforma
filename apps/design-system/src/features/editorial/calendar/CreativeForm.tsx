@@ -32,9 +32,9 @@ const FORMATS = [
 const STATUSES = [
   { value: 'draft', label: 'Rascunho' },
   { value: 'planned', label: 'Planejado' },
-  { value: 'scheduled', label: 'Agendado' },
-  { value: 'ready', label: 'Pronto' },
-  { value: 'published', label: 'Publicado' }
+  { value: 'producing', label: 'Em produção' },
+  { value: 'awaiting_review', label: 'Aguardando revisão' },
+  { value: 'needs_revision', label: 'Requer revisão' },
 ]
 
 export function CreativeForm({ 

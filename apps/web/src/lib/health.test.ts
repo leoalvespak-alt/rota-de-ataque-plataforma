@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { DEFAULT_EXPECTED_MIGRATION, expectedMigrationApplied, taskRuntimeHealth } from './health'
+import { DEFAULT_EXPECTED_MIGRATION, checkProspectorReadiness, expectedMigrationApplied, taskRuntimeHealth } from './health'
 
 describe('health migrations', () => {
   it('expects the current runtime migration by default', () => {
-    expect(DEFAULT_EXPECTED_MIGRATION).toBe('0045_task_runtime')
+    expect(DEFAULT_EXPECTED_MIGRATION).toBe('0059_publication_attempts')
   })
 })
 
@@ -16,6 +16,56 @@ describe('expectedMigrationApplied', () => {
       expect.stringContaining('WHERE version = $1'),
       ['0035_reconcile_automation_runtime'],
     )
+  })
+})
+
+describe('checkProspectorReadiness', () => {
+  it('aprova readiness quando banco, migration, schema editorial e tabelas canônicas estão válidos', async () => {
+    const query = vi.fn()
+      .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] })
+      .mockResolvedValueOnce({ rows: [{ applied: true }] })
+      .mockResolvedValueOnce({ rows: [{ db: 'prospector', role: 'prospector_app' }] })
+      .mockResolvedValueOnce({ rows: [{ creatives_kind: 'r', theses_kind: 'r' }] })
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] })
+
+    const result = await checkProspectorReadiness({ query }, {
+      NODE_ENV: 'production',
+      EDITORIAL_SCHEMA: 'editorial',
+      EXPECTED_DB_MIGRATION: '0059_publication_attempts',
+    } as NodeJS.ProcessEnv)
+
+    expect(result.ok).toBe(true)
+    expect(result.status).toBe('ready')
+    expect(result.dependencies).toEqual({
+      database: 'ok',
+      migrations: 'ok',
+      sharedSchema: 'ok',
+      canonicalTables: 'ok',
+    })
+    expect(result.details?.reasons).toEqual([])
+  })
+
+  it('reprova readiness mesmo com SELECT 1 saudável quando EDITORIAL_SCHEMA está desviado para public', async () => {
+    const query = vi.fn()
+      .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] })
+      .mockResolvedValueOnce({ rows: [{ applied: true }] })
+      .mockResolvedValueOnce({ rows: [{ db: 'prospector', role: 'prospector_app' }] })
+      .mockResolvedValueOnce({ rows: [{ creatives_kind: 'v', theses_kind: 'v' }] })
+
+    const result = await checkProspectorReadiness({ query }, {
+      NODE_ENV: 'production',
+      EDITORIAL_SCHEMA: 'public',
+      EXPECTED_DB_MIGRATION: '0059_publication_attempts',
+    } as NodeJS.ProcessEnv)
+
+    expect(result.ok).toBe(false)
+    expect(result.status).toBe('degraded')
+    expect(result.dependencies?.database).toBe('ok')
+    expect(result.dependencies?.sharedSchema).toBe('error')
+    expect(result.dependencies?.canonicalTables).toBe('error')
+    expect(result.details?.reasons).toContain('editorial_schema_mismatch:public')
+    expect(result.details?.reasons).toContain('canonical_base_tables_missing_or_view:public')
   })
 })
 
@@ -40,7 +90,7 @@ describe('taskRuntimeHealth', () => {
         ],
       },
     })
-    expect(query.mock.calls[0]?.[0]).toContain('FROM task_runs')
-    expect(query.mock.calls[1]?.[0]).toContain('FROM task_schedules')
+    expect(query.mock.calls[0]?.[0]).toContain('task_runs')
+    expect(query.mock.calls[1]?.[0]).toContain('task_schedules')
   })
 })
