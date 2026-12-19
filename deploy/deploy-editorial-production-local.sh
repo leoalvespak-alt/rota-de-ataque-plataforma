@@ -49,7 +49,13 @@ fi
 echo "=== Editorial production deploy: $TAG ==="
 echo "--- Validating Compose configuration and shared-database alignment ---"
 "${COMPOSE[@]}" config --quiet
-"${COMPOSE[@]}" config --format json | node "$ROOT_DIR/scripts/check-compose-runtime.mjs" --validate-rendered
+VALIDATE_COMPOSE=("${COMPOSE[@]}")
+VALIDATE_FLAGS=()
+if [ "${EXECUTOR_MANAGED}" = "true" ]; then
+  VALIDATE_COMPOSE+=(--profile editorial-runtime)
+  VALIDATE_FLAGS+=(--require-executor)
+fi
+"${VALIDATE_COMPOSE[@]}" config --format json | node "$ROOT_DIR/scripts/check-compose-runtime.mjs" --validate-rendered "${VALIDATE_FLAGS[@]}"
 
 if [[ "${ROTA_EDITORIAL_SKIP_IMAGE_PULL:-false}" == "true" ]]; then
   echo "--- Using locally built immutable images ---"

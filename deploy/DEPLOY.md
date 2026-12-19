@@ -55,9 +55,13 @@ O script:
   disputando a porta `127.0.0.1:8080`;
 - confirma os endpoints locais `/prospector/api/health/live`, `/prospector/api/health/ready`, `/api/health` e `/api/ready`.
 
+Pré-requisito de migration: as views de compatibilidade de `public`/`design` (`public.unified_creatives`, `design.unified_creatives`, entre outras) precisam pertencer à role que executa as migrations (`prospector_app`), porque `CREATE OR REPLACE VIEW` exige posse. Em 19/12/2026 a `0058_editorial_state_machine` falhou com `must be owner of view unified_creatives` até a posse ser alinhada com `ALTER VIEW ... OWNER TO prospector_app`; a transação reverteu sozinha e o ledger permaneceu em `0057_pauta_registry`.
+
 Rollback de release é executar o mesmo comando com a tag SHA da release anterior compatível com o schema vigente. Se houver divergência de dados após um corte, manter escritas e envios suspensos no escopo afetado, executar `node packages/db/scripts/reconcile-design-delta.mjs` para inventariar o delta e só restaurar backup após capturar e conciliar o que foi escrito depois do corte.
 
 ### Build e deploy local quando o GitHub Actions estiver sem cota
+
+Em 19/12/2026 o `plataforma-ci` e o `build-and-push` terminaram em ~7 s com `failure`, sem passos executados, sem logs e sem runner atribuído — sintoma de conta sem execução de Actions, não de código. Nesse cenário o caminho válido é `deploy/build-and-deploy-editorial-local.sh`, que constrói as imagens localmente e chama o deploy oficial com a tag imutável `<sha12><sourcehash12>`. Passe `ROTA_EDITORIAL_SOURCE_HASH` explicitamente: o cálculo automático percorre o repositório em `/mnt/c` e é lento.
 
 No WSL2, a partir deste checkout, rode:
 

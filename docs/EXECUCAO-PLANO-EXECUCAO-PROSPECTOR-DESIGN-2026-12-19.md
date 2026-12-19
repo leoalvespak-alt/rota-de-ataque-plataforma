@@ -2,6 +2,8 @@
 
 **Escopo:** execução do [plano complementar](../../Docs/PLANO-COMPLEMENTAR-AUDITORIA-PROSPECTOR-DESIGN-2026-12-19.md) sobre o código entregue e não commitado do plano de execução de 19/12/2026. **Sem deploy, sem migration aplicada, sem mutação de produção, sem navegador.** Tudo abaixo é **código local validado por teste e typecheck**.
 
+> **Atualização de 19/12/2026:** os quatro gates deste registro foram executados. Resultado em [plano dos gates](../../Docs/PLANO-GATES-PUBLICACAO-2026-12-19.md): release `4cfd45898c554cfd45898c55` em produção com `0058`/`0059` aplicadas e prontidão verde; expiração ligada (31 itens vencidos); reconciliação `publication.reconcile` ativa; canal permanece desligado porque o token Meta está invalidado.
+
 ## Resumo por fase
 
 | Fase | Status | Entrega principal | Pendência / causa |

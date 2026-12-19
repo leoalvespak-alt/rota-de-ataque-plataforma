@@ -53,12 +53,24 @@ if (validateRendered) {
     issues.push(`prospector-migrate: MIGRATIONS_TO=${prospectorMigrateEnv.MIGRATIONS_TO ?? 'unset'} (expected=0059_publication_attempts)`)
   }
 
-  const executorEnv = services['editorial-executor']?.environment ?? {}
-  if (executorEnv.EDITORIAL_SCHEMA !== 'editorial') {
-    issues.push(`editorial-executor: EDITORIAL_SCHEMA=${executorEnv.EDITORIAL_SCHEMA ?? 'unset'} (expected=editorial)`)
-  }
-  if (executorEnv.EXPECTED_DB_MIGRATION !== '0059_publication_attempts') {
-    issues.push(`editorial-executor: EXPECTED_DB_MIGRATION=${executorEnv.EXPECTED_DB_MIGRATION ?? 'unset'} (expected=0059_publication_attempts)`)
+  // O executor vive no profile "editorial-runtime": só é validado quando o
+  // render inclui o profile (deploy com executor gerenciado).
+  const requireExecutor = process.argv.includes('--require-executor')
+  const executorEnv = services['editorial-executor']?.environment ?? null
+  if (executorEnv === null) {
+    if (requireExecutor) {
+      issues.push('editorial-executor: ausente no Compose renderizado (profile editorial-runtime não ativado)')
+    }
+  } else {
+    if (executorEnv.EDITORIAL_SCHEMA !== 'editorial') {
+      issues.push(`editorial-executor: EDITORIAL_SCHEMA=${executorEnv.EDITORIAL_SCHEMA ?? 'unset'} (expected=editorial)`)
+    }
+    if (executorEnv.EXPECTED_DB_MIGRATION !== '0059_publication_attempts') {
+      issues.push(`editorial-executor: EXPECTED_DB_MIGRATION=${executorEnv.EXPECTED_DB_MIGRATION ?? 'unset'} (expected=0059_publication_attempts)`)
+    }
+    if (String(executorEnv.NODE_ENV ?? '') !== 'production') {
+      issues.push(`editorial-executor: NODE_ENV=${executorEnv.NODE_ENV ?? 'unset'} (expected=production)`)
+    }
   }
 
   if (issues.length > 0) {
@@ -100,6 +112,9 @@ for (const [name, content] of [['phase7', compose], ['production', productionCom
 }
 for (const marker of ['DESIGN_SCHEMA: design', 'EDITORIAL_SCHEMA: editorial', 'EDITORIAL_THESIS_TABLE: theses', 'MIGRATIONS_TO: 0059_publication_attempts', 'EXPECTED_DB_MIGRATION: 0059_publication_attempts', 'EXPECTED_DB_NAME: prospector']) {
   if (!sharedCompose.includes(marker)) throw new Error(`Shared editorial overlay is missing ${marker}`)
+}
+if (!/editorial-executor:[\s\S]*EDITORIAL_SCHEMA: editorial/u.test(sharedCompose)) {
+  throw new Error('editorial-executor no overlay compartilhado precisa de EDITORIAL_SCHEMA: editorial')
 }
 if (!deployScript.includes('docker-compose.editorial-shared.yml')) {
   throw new Error('deploy-editorial-production-local.sh must default to docker-compose.editorial-shared.yml')
