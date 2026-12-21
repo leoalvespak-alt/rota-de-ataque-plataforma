@@ -6,10 +6,10 @@ const editorialSchemaName = process.env.EDITORIAL_SCHEMA || 'public'
 const editorialPgSchema = editorialSchemaName === 'public' ? undefined : pgSchema(editorialSchemaName)
 const editorialTableFn = (editorialPgSchema ? editorialPgSchema.table.bind(editorialPgSchema) : pgTable) as typeof pgTable
 const editorialSchema = { table: editorialTableFn }
-const editorialThesisTable = process.env.EDITORIAL_THESIS_TABLE ?? 'editorial_theses'
-const editorialThesisSlugColumn = editorialThesisTable === 'theses' ? 'design_slug' : 'slug'
-const editorialThesisRevisionTable = process.env.EDITORIAL_THESIS_REVISION_TABLE ?? 'editorial_thesis_versions'
-const editorialContentRevisionTable = process.env.EDITORIAL_CONTENT_REVISION_TABLE ?? 'content_versions'
+const editorialThesisTable = process.env.EDITORIAL_THESIS_TABLE ?? 'theses'
+const editorialThesisSlugColumn = 'slug'
+const editorialThesisRevisionTable = process.env.EDITORIAL_THESIS_REVISION_TABLE ?? (editorialThesisTable === 'theses' ? 'thesis_revisions' : 'editorial_thesis_versions')
+const editorialContentRevisionTable = process.env.EDITORIAL_CONTENT_REVISION_TABLE ?? (editorialThesisTable === 'theses' ? 'content_item_revisions' : 'content_versions')
 const editorialContentRevisionNumberColumn = editorialContentRevisionTable === 'content_item_revisions' ? 'revision' : 'version'
 const editorialContentRevisionSnapshotColumn = editorialContentRevisionTable === 'content_item_revisions' ? 'snapshot' : 'copy_data'
 
@@ -22,7 +22,7 @@ export const editorialTheses = editorialSchema.table(editorialThesisTable, {
   id: uuid('id').primaryKey().defaultRandom(), title: varchar('title', { length: 500 }).notNull(), slug: varchar(editorialThesisSlugColumn, { length: 255 }).notNull(),
   summary: text('summary'), coreStatement: text('core_statement').notNull(), fullText: text('full_text'), status: varchar('status', { length: 20 }).default('draft'),
   priority: integer('priority').default(0).notNull(), weight: numeric('weight', { precision: 8, scale: 2 }).default('1').notNull(), tone: varchar('tone', { length: 100 }), depthLevel: varchar('depth_level', { length: 100 }), audienceStage: varchar('audience_stage', { length: 100 }),
-  description: text('description').default('').notNull(), tenets: jsonb('tenets').$type<unknown>().default([]).notNull(), active: boolean('active'), origin: text('origin').default('design-system').notNull(), designThesisId: uuid('design_thesis_id'), allowedCta: text('allowed_cta').array().default([]), recommendedFormats: text('recommended_formats').array().default([]), vocabulary: text('vocabulary').array().default([]), forbiddenWords: text('forbidden_words').array().default([]), beliefsToReinforce: text('beliefs_to_reinforce').array().default([]), beliefsToCombat: text('beliefs_to_combat').array().default([]), commonErrors: text('common_errors').array().default([]), tags: text('tags').array().default([]), version: integer('version').default(1).notNull(), ...editorialDates,
+  description: text('description').default('').notNull(), tenets: jsonb('tenets').$type<unknown>().default([]).notNull(), active: boolean('active'), origin: text('origin').default('manual').notNull(), designThesisId: uuid('design_thesis_id'), allowedCta: text('allowed_cta').array().default([]), recommendedFormats: text('recommended_formats').array().default([]), vocabulary: text('vocabulary').array().default([]), forbiddenWords: text('forbidden_words').array().default([]), beliefsToReinforce: text('beliefs_to_reinforce').array().default([]), beliefsToCombat: text('beliefs_to_combat').array().default([]), commonErrors: text('common_errors').array().default([]), tags: text('tags').array().default([]), version: integer('version').default(1).notNull(), ...editorialDates,
 }, (table) => [uniqueIndex('editorial_theses_slug_idx').on(table.slug), index('editorial_theses_status_idx').on(table.status), index('editorial_theses_tags_idx').using('gin', table.tags)])
 
 export const editorialThesisVersions = editorialSchema.table(editorialThesisRevisionTable, {

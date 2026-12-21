@@ -8,15 +8,16 @@ services:
     volumes: *pgbouncer-ca-mount
     environment:
       DATABASE_URL: *shared-editorial-db-url
-      MIGRATIONS_TO: 0059_publication_attempts
+      MIGRATIONS_TO: 0061_editorial_workflow_safety
 
   prospector-web:
     volumes: *pgbouncer-ca-mount
     environment:
+      META_INBOX_REPLIES_ENABLED: ${META_INBOX_REPLIES_ENABLED:-false}
       DATABASE_URL: *shared-editorial-db-url
       EDITORIAL_SCHEMA: editorial
       EXPECTED_DB_NAME: prospector
-      EXPECTED_DB_MIGRATION: 0059_publication_attempts
+      EXPECTED_DB_MIGRATION: 0061_editorial_workflow_safety
       LLM_PROVIDER: ${LLM_PROVIDER:-openai-compatible}
       LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
       LLM_ENDPOINT: ${LLM_ENDPOINT:-https://api.deepseek.com/v1}
@@ -61,7 +62,7 @@ services:
       EDITORIAL_SCHEMA: editorial
       EDITORIAL_THESIS_TABLE: theses
       EXPECTED_DB_NAME: prospector
-      EXPECTED_DB_MIGRATION: "0059_publication_attempts"
+      EXPECTED_DB_MIGRATION: "0061_editorial_workflow_safety"
       EXPECTED_DESIGN_MIGRATION: "0033_thesis_mapping.sql"
       PROSPECTOR_DATABASE_URL: ""
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
@@ -89,10 +90,17 @@ services:
     mem_limit: 1536m
     memswap_limit: 2g
     environment:
+      INLABS_EMAIL: ${INLABS_EMAIL:-}
+      INLABS_PASSWORD: ${INLABS_PASSWORD:-}
+      RADAR_PDF_EXTRACTION_ENABLED: ${RADAR_PDF_EXTRACTION_ENABLED:-false}
+      EDITORIAL_PILOT_BATCH_ITEMS: ${EDITORIAL_PILOT_BATCH_ITEMS:-15}
+      EDITORIAL_PILOT_NEWS_OUTPUT_TOKENS: ${EDITORIAL_PILOT_NEWS_OUTPUT_TOKENS:-2048}
+      EDITORIAL_PILOT_REVIEW_TARGET_MINUTES: ${EDITORIAL_PILOT_REVIEW_TARGET_MINUTES:-30}
+      META_INBOX_REPLIES_ENABLED: ${META_INBOX_REPLIES_ENABLED:-false}
       DATABASE_URL: *shared-editorial-db-url
       DATABASE_POOL_MAX: "5"
       EDITORIAL_SCHEMA: editorial
-      EXPECTED_DB_MIGRATION: "0059_publication_attempts"
+      EXPECTED_DB_MIGRATION: "0061_editorial_workflow_safety"
       PUBLICATION_SCHEDULE_GRACE_MINUTES: ${PUBLICATION_SCHEDULE_GRACE_MINUTES:-15}
       PUBLICATION_RECONCILE_DELAY_MINUTES: ${PUBLICATION_RECONCILE_DELAY_MINUTES:-10}
       EDITORIAL_EXECUTOR_ENABLED: ${EDITORIAL_EXECUTOR_ENABLED:-false}

@@ -6,6 +6,7 @@ import { nextHtmlPaginationUrl, normalizeSourceEntry, parseFeed, parseHtml, pars
 import { fetchQueridoDiario, QueridoDiarioAdapterError } from './querido-diario.js'
 import { fetchArticleDetails, type ArticleDetailsFetchResult, type ArticleDetailsTarget } from './article-details.js'
 import { buildAutoEvidence, isTrustedSource, loadJevAutoConfig, scoresPassGate, verifyFactualPreserved } from './jev-verifier.js'
+import { fetchInlabs } from './inlabs.js'
 
 export const spec: WorkerSpec = {
   queue: 'news-radar',
@@ -513,11 +514,11 @@ export async function processNewsRadar(deps: NewsRadarDeps, mode: 'incremental' 
     }
 
     try {
-      if (source.source_type === 'api' && source.portal !== 'querido-diario') {
+      if (source.source_type === 'api' && !['querido-diario','dou-inlabs'].includes(source.portal)) {
         throw new RadarAdapterUnavailableError(source.source_type)
       }
       const fetchedSource = source.source_type === 'api'
-        ? await fetchQueridoDiario(source, deps.signal)
+        ? source.portal === 'dou-inlabs' ? await fetchInlabs(source, deps.signal) : await fetchQueridoDiario(source, deps.signal)
         : await fetchRssFeed(source, deps.signal, mode === 'incremental')
       const { entries, etag, lastModified, notModified } = fetchedSource
       const pagination = sourcePaginationState(source, fetchedSource)

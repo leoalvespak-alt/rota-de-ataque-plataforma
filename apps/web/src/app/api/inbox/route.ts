@@ -52,9 +52,15 @@ export async function GET(request: Request) {
         triage_reason: string | null
         received_at: Date
         redacted_at: Date | null
+        operator_id: string | null
+        operator_notes: unknown
+        reply_draft: string | null
+        operator_version: number
+        reply_state: string | null
       }>(
         `SELECT id,channel,event_kind,content_type,text_content,content_truncated,provider_event_at,
-                reply_window_expires_at,status,triage_reason,received_at,redacted_at
+                reply_window_expires_at,status,triage_reason,received_at,redacted_at,
+                operator_id,operator_notes,reply_draft,operator_version,reply_state
          FROM editorial.social_inbox_events
          WHERE ($1::text IS NULL OR status=$1)
            AND ($2::timestamptz IS NULL OR (received_at,id)<($2::timestamptz,$3::uuid))
@@ -86,6 +92,10 @@ export async function GET(request: Request) {
         triageReason: event.triage_reason,
         receivedAt: event.received_at.toISOString(),
         redacted: Boolean(event.redacted_at),
+        operatorId: event.operator_id, notes: event.operator_notes, draft: event.reply_draft,
+        version: event.operator_version, replyState: event.reply_state,
+        canReply: process.env.META_INBOX_REPLIES_ENABLED === 'true' && event.event_kind === 'direct_message' &&
+          Boolean(event.provider_event_at && Date.now() - event.provider_event_at.getTime() >= 0 && Date.now() - event.provider_event_at.getTime() < 86400000) && !event.redacted_at,
       })),
       counts: Object.fromEntries(countsResult.rows.map(({ status, count }) => [status, count])),
       nextCursor,

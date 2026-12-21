@@ -48,6 +48,7 @@ export const campaignDocumentSchema = z.object({
 
 export const projectDocumentSchema = z.object({
   id: z.string().min(1), schemaVersion: z.number().int().positive(), name: z.string().min(1),
+  editorialCaption: z.string().max(16000).optional(),
   campaigns: z.array(campaignDocumentSchema),
   preferences: z.object({ defaultPresetId: z.string().optional(), defaultExportProfileId: z.string().optional(), brandLockMode: z.enum(['off', 'warn', 'block']).optional() }),
   createdAt: z.number().int().nonnegative(), updatedAt: z.number().int().nonnegative(),

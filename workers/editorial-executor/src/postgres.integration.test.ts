@@ -274,10 +274,10 @@ integration('PostgreSQL editorial task executor', () => {
     `)
     const migrations = path.resolve(process.cwd(), '../../packages/db/migrations')
     await pool.query(await readFile(path.join(migrations, '0052_news_item_versions.up.sql'), 'utf8'))
-    await pool.query('TRUNCATE public.radar_findings, editorial.news_item_versions, public.news_items, public.news_sources')
+    await pool.query('TRUNCATE public.radar_findings, editorial.news_item_versions, public.news_items, public.news_sources CASCADE')
 
     const listHtml = '<a href="/noticias/policia-mg-abre-concurso">Polícia Civil de Minas Gerais abre concurso público</a>'
-    const articleHtml = '<html><head><meta property="article:published_time" content="2026-09-27T10:00:00-03:00"></head><body><h1>Polícia Civil de Minas Gerais abre concurso público</h1><div itemprop="articleBody"><p>A Polícia Civil de Minas Gerais publicou informações sobre novo concurso e cronograma do edital.</p><a href="/arquivos/edital.pdf">Edital</a></div></body></html>'
+    const articleHtml = `<html><head><meta property="article:published_time" content="${new Date().toISOString()}"></head><body><h1>Polícia Civil de Minas Gerais abre concurso público</h1><div itemprop="articleBody"><p>A Polícia Civil de Minas Gerais publicou informações sobre novo concurso e cronograma do edital.</p><a href="/arquivos/edital.pdf">Edital</a></div></body></html>`
     const previousFetch = globalThis.fetch
     globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
       const url = new URL(String(input))

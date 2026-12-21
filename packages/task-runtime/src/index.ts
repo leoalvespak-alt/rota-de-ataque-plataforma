@@ -1,4 +1,4 @@
-export type TaskName = 'news-radar.daily' | 'editorial-batch.15day' | 'editorial.expiry.sweep' | 'publication.due' | 'publication.reconcile' | 'inbox.message' | 'inbox.retention.cleanup' | 'slot.compose'
+export type TaskName = 'news-radar.daily' | 'editorial-batch.15day' | 'editorial.expiry.sweep' | 'publication.due' | 'publication.reconcile' | 'inbox.message' | 'inbox.retention.cleanup' | 'slot.compose' | 'creative.render' | 'inbox.reply' | 'performance.sync'
 export type TaskLane = 'default' | 'heavy' | 'publishing' | 'inbound'
 export type TaskDestination = 'local'
 
@@ -18,6 +18,9 @@ export const TASK_DEFINITIONS: readonly TaskDefinition[] = [
   { name: 'publication.due', cadence: 'schedule-time', destination: 'local', retryable: true, lane: 'publishing', priority: 100, maxAttempts: 5 },
   { name: 'inbox.message', cadence: 'event', destination: 'local', retryable: true, lane: 'inbound', priority: 90, maxAttempts: 5 },
   { name: 'slot.compose', cadence: 'event', destination: 'local', retryable: true, lane: 'heavy', priority: 40, maxAttempts: 3 },
+  { name: 'creative.render', cadence: 'event', destination: 'local', retryable: true, lane: 'heavy', priority: 35, maxAttempts: 3 },
+  { name: 'inbox.reply', cadence: 'event', destination: 'local', retryable: true, lane: 'inbound', priority: 90, maxAttempts: 3 },
+  { name: 'performance.sync', cadence: 'daily', destination: 'local', retryable: true, lane: 'default', priority: 15, maxAttempts: 3 },
   { name: 'inbox.retention.cleanup', cadence: 'daily', destination: 'local', retryable: true, lane: 'default', priority: 5, maxAttempts: 5 },
   { name: 'editorial.expiry.sweep', cadence: 'daily', destination: 'local', retryable: true, lane: 'default', priority: 10, maxAttempts: 2 },
   { name: 'publication.reconcile', cadence: 'event', destination: 'local', retryable: true, lane: 'publishing', priority: 80, maxAttempts: 3 },

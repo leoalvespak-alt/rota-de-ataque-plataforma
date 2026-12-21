@@ -2,13 +2,12 @@ import { createHash } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createDatabase, editorialTable } from '@plataforma/db'
-import { creativeBridgeAssetItemSchema } from '@plataforma/organic-intelligence'
 import { requireRole } from '@/lib/permissions'
 import { apiErrorResponse, invalidRequestResponse } from '@/lib/api-errors'
+import { verifyCreativeObject } from '@/lib/creative-upload-storage'
 
-type CreativeBridgeAssetItem = ReturnType<typeof creativeBridgeAssetItemSchema.parse>
-
-const AssetItemSchema: z.ZodType<CreativeBridgeAssetItem> = z.object({
+const AssetItemSchema = z.object({
+  receiptId: z.string().uuid(),
   objectId: z.string().min(1).max(512).optional(),
   storageRef: z.string().trim().min(3).max(2048),
   filename: z.string().trim().min(1).max(255),
@@ -23,8 +22,8 @@ const AssetItemSchema: z.ZodType<CreativeBridgeAssetItem> = z.object({
 }).strict()
 
 const BodySchema = z.object({
-  expectedRevision: z.number().int().positive().optional(),
-  editorProjectId: z.string().trim().min(1).max(256).optional(),
+  expectedRevision: z.number().int().positive(),
+  editorProjectId: z.string().uuid(),
   copy: z.string().trim().max(16000).optional(),
   caption: z.string().trim().max(8000).optional(),
   // Manifesto obrigatório: não existe mais retorno por referência digitada.
@@ -39,14 +38,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     const deliveryId = (await params).id
     const data = body.data
-    const sortedAssets = [...data.assets].sort((a, b) => a.order - b.order)
-    // Chave idempotente calculada no servidor a partir do conteúdo do manifesto:
-    // reenvio idêntico é replay; manifesto diferente cria revisão nova.
-    const manifestHash = createHash('sha256')
-      .update(sortedAssets.map((asset) => `${asset.order}:${asset.checksum}`).join('|'))
-      .digest('hex')
-    const idempotencyKey = `bridge-return:${deliveryId}:${manifestHash}`
-
     const { pool } = createDatabase(process.env.DATABASE_URL!)
     const client = await pool.connect()
     try {
@@ -70,8 +61,33 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         return NextResponse.json({ error: 'not_found' }, { status: 404 })
       }
 
+      const receipts = (await client.query<{
+        id: string; object_key: string; storage_ref: string; filename: string; media_order: number;
+        mime_type: 'image/png' | 'image/jpeg' | 'image/webp'; width: number; height: number;
+        checksum: string; size_bytes: string; alt_text: string | null
+      }>(`SELECT r.id, r.object_key, r.storage_ref, r.filename, r.media_order, r.mime_type, r.width, r.height, r.checksum, r.size_bytes, r.alt_text
+          FROM design.creative_upload_receipts r JOIN design.editorial_projects p ON p.id=r.project_id AND p.delivery_id=r.delivery_id
+          WHERE r.id = ANY($1::uuid[]) AND r.delivery_id = $2
+            AND r.project_id = $3 AND r.revision = $4 AND r.actor_id=p.owner_id FOR SHARE OF r,p`,
+        [data.assets.map((a) => a.receiptId), deliveryId, data.editorProjectId, data.expectedRevision])).rows
+      if (receipts.length !== data.assets.length || new Set(receipts.map((r) => r.media_order)).size !== receipts.length) {
+        await client.query('ROLLBACK')
+        return NextResponse.json({ error: 'invalid_upload_receipts' }, { status: 409 })
+      }
+      // O manifesto é formado pelos recibos persistidos no upload.
+      const sortedAssets = receipts.sort((a, b) => a.media_order - b.media_order).map((r) => ({
+        receiptId: r.id, objectId: r.object_key, storageRef: r.storage_ref, filename: r.filename,
+        order: r.media_order, mimeType: r.mime_type, width: r.width, height: r.height,
+        checksum: r.checksum, sizeBytes: Number(r.size_bytes), ...(r.alt_text ? { altText: r.alt_text } : {}),
+      }))
+      const manifestHash = createHash('sha256').update(JSON.stringify({
+        assets: sortedAssets.map((a) => [a.order, a.checksum]),
+        caption: data.caption ?? data.copy ?? null, project: data.editorProjectId,
+      })).digest('hex')
+      const idempotencyKey = `bridge-return:${deliveryId}:${manifestHash}`
+
       // Idempotent replay: return existing persisted delivery without duplicating assets
-      if (delivery.status === 'returned' && delivery.return_payload?.idempotencyKey === idempotencyKey) {
+      if (delivery.status === 'completed' && delivery.return_payload?.idempotencyKey === idempotencyKey) {
         await client.query('COMMIT')
         return NextResponse.json({
           ok: true,
@@ -81,6 +97,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
           assetIds: delivery.return_payload.assetIds ?? (delivery.returned_asset_id ? [delivery.returned_asset_id] : []),
           revision: delivery.return_payload.revision ?? null,
         })
+      }
+
+      for (const asset of sortedAssets) {
+        if (!await verifyCreativeObject(asset.objectId, asset.checksum, asset.sizeBytes)) {
+          await client.query('ROLLBACK')
+          return NextResponse.json({ error: 'upload_object_unavailable' }, { status: 409 })
+        }
       }
 
       const creativesTable = editorialTable('unified_creatives')
@@ -93,8 +116,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         editorial_state: string | null
         status: string
         approved_revision: number | null
+        format: string | null
       }>(
-        `SELECT id, COALESCE(revision, 1) AS revision, editorial_state, status, approved_revision
+        `SELECT id, COALESCE(revision, 1) AS revision, editorial_state, status, approved_revision, format
          FROM ${creativesTable} WHERE id = $1 FOR UPDATE`,
         [delivery.variant_id],
       )).rows[0]
@@ -110,6 +134,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
           { error: 'revision_conflict', message: `Revisão esperada ${data.expectedRevision}, atual ${variant.revision}.` },
           { status: 409 },
         )
+      }
+      const carousel = ['carousel','carrossel','instagram_carousel'].includes(variant.format ?? '')
+      const story = ['stories','story','instagram_story'].includes(variant.format ?? '')
+      const validMedia = (carousel ? sortedAssets.length >= 2 && sortedAssets.length <= 10 : sortedAssets.length === 1) &&
+        sortedAssets.every((a, i) => a.order === i + 1 && a.width === 1080 && a.height === (story ? 1920 : 1350))
+      if (!validMedia) {
+        await client.query('ROLLBACK')
+        return NextResponse.json({ error: 'media_format_mismatch' }, { status: 409 })
       }
 
       const assetIds: string[] = []
@@ -151,7 +183,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
          SET media_asset_ref = $2,
              media_manifest = $3::jsonb,
              caption = COALESCE($4, caption),
-             payload = CASE WHEN $4 IS NOT NULL THEN payload || jsonb_build_object('caption', $4) ELSE payload END,
+             payload = payload || jsonb_build_object('visual_qa',jsonb_build_object('revision',$6::int,'passed',true))
+               || CASE WHEN $4 IS NOT NULL THEN jsonb_build_object('caption', $4) ELSE '{}'::jsonb END,
              design_project_id = COALESCE($5::uuid, design_project_id),
              revision = $6,
              editorial_state = 'awaiting_review',
@@ -180,7 +213,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
       await client.query(
         `UPDATE creative_bridge_deliveries
-         SET status = 'returned',
+         SET status = 'completed',
              returned_at = now(),
              returned_asset_id = $2,
              return_payload = $3::jsonb,

@@ -3,11 +3,17 @@ import { Hono } from 'hono'
 import { z } from 'zod'
 import { ApiError } from './helpers'
 import { MinioStorageAdapter, type StorageAdapter } from '@/server/storage/StorageAdapter'
+import sharp, { type Metadata } from 'sharp'
+import { pool } from '../db'
+import { getAuthenticatedUserId } from '../auth'
 
 const MAX_FILES = 10
 const MAX_FILE_BYTES = 12 * 1024 * 1024
 
 const UploadSchema = z.object({
+  deliveryId: z.string().uuid(),
+  projectId: z.string().uuid(),
+  revision: z.number().int().positive(),
   files: z.array(z.object({
     filename: z.string().trim().min(1).max(255),
     mimeType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
@@ -63,12 +69,31 @@ export const creativeUploadRoutes = new Hono()
     const parsed = UploadSchema.safeParse(raw)
     if (!parsed.success) throw new ApiError(400, parsed.error.issues[0]?.message ?? 'Manifesto de upload inválido.')
 
+    const actor = getAuthenticatedUserId(c)
+    const delivery = (await pool.query<{ payload: { revision?: number; design_project_id?: string | null; correlation_id: string }; variant_revision: number }>(
+      `SELECT d.payload, COALESCE(v.revision, 1) AS variant_revision
+       FROM creative_bridge_deliveries d JOIN editorial.unified_creatives v ON v.id = d.variant_id
+       JOIN design.editorial_projects p ON p.delivery_id=d.id AND p.id=$2::uuid AND p.editorial_revision=$3 AND p.owner_id=$4
+       WHERE d.id = $1 AND d.status IN ('created', 'accepted')`, [parsed.data.deliveryId, parsed.data.projectId, parsed.data.revision, actor],
+    )).rows[0]
+    if (!delivery || Number(delivery.variant_revision) !== parsed.data.revision ||
+        (delivery.payload.design_project_id ?? delivery.payload.correlation_id) !== parsed.data.projectId) {
+      throw new ApiError(409, 'Entrega, projeto ou revisão divergente.')
+    }
     const assets: Array<Record<string, unknown>> = []
     for (const file of parsed.data.files) {
       const base64 = file.dataBase64.includes(',') ? file.dataBase64.split(',').pop() ?? '' : file.dataBase64
       const buffer = Buffer.from(base64, 'base64')
       if (buffer.byteLength === 0) throw new ApiError(400, `Arquivo vazio: ${file.filename}.`)
       if (buffer.byteLength > MAX_FILE_BYTES) throw new ApiError(413, `Arquivo acima do limite: ${file.filename}.`)
+
+      let image: Metadata
+      try { image = await sharp(buffer, { limitInputPixels: 40_000_000 }).metadata() }
+      catch { throw new ApiError(400, `Imagem inválida: ${file.filename}.`) }
+      const formats: Record<string, string> = { png: 'image/png', jpeg: 'image/jpeg', webp: 'image/webp' }
+      if (!image.width || !image.height || !image.format || formats[image.format] !== file.mimeType) {
+        throw new ApiError(400, `Tipo ou dimensões inválidos: ${file.filename}.`)
+      }
 
       const checksum = createHash('sha256').update(buffer).digest('hex')
       const key = `creative-bridge/${checksum.slice(0, 2)}/${checksum}.${extensionFor(file.mimeType)}`
@@ -80,7 +105,18 @@ export const creativeUploadRoutes = new Hono()
         ? `${storage.publicBaseUrl}/${key}`
         : storage.adapter.getUrl(key)
 
+      const receipt = (await pool.query<{ id: string }>(
+        `INSERT INTO design.creative_upload_receipts
+         (delivery_id, project_id, revision, actor_id, object_key, storage_ref, filename, media_order, mime_type, width, height, checksum, size_bytes, alt_text)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,
+        [parsed.data.deliveryId, parsed.data.projectId, parsed.data.revision, actor, key, storageRef, file.filename,
+          file.order, file.mimeType, image.width, image.height, checksum, buffer.byteLength, file.altText ?? null],
+      )).rows[0]!
+
       assets.push({
+        receiptId: receipt.id,
+        width: image.width,
+        height: image.height,
         objectId: key,
         storageRef,
         filename: file.filename,

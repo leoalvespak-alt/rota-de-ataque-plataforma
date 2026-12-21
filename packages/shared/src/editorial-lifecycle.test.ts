@@ -7,6 +7,12 @@ import {
 } from './editorial-lifecycle.js'
 
 describe('editorial lifecycle state machine', () => {
+  it('recusa aprovação de estados bloqueados ou sem fatos', () => {
+    for (const currentState of ['blocked', 'awaiting_facts', 'producing'] as const) {
+      expect(validateEditorialTransition({ currentState, currentRevision: 1, expectedRevision: 1, command: 'approve' }))
+        .toMatchObject({ ok: false, code: 'invalid_state_transition' })
+    }
+  })
   const future = new Date(Date.now() + 3_600_000).toISOString()
   const past = new Date(Date.now() - 3_600_000).toISOString()
 

@@ -147,7 +147,7 @@ const ALLOWED_SOURCE_STATES: Record<EditorialCommand, ReadonlySet<EditorialState
   decide_pauta: new Set(['awaiting_facts', 'blocked', 'expired']),
   generate_draft: new Set(['awaiting_facts', 'producing', 'blocked']),
   edit: new Set(['awaiting_facts', 'producing', 'awaiting_review', 'ready_for_queue', 'scheduled', 'blocked', 'expired', 'failed']),
-  approve: new Set(['awaiting_facts', 'producing', 'awaiting_review', 'ready_for_queue', 'blocked']),
+  approve: new Set(['awaiting_review', 'ready_for_queue']),
   reject: new Set(['awaiting_facts', 'producing', 'awaiting_review', 'ready_for_queue', 'scheduled', 'blocked']),
   schedule: new Set(['awaiting_review', 'ready_for_queue', 'expired', 'blocked', 'failed']),
   reschedule: new Set(['scheduled', 'ready_for_queue', 'expired', 'blocked', 'failed']),

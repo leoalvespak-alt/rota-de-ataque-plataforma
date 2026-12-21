@@ -1,6 +1,7 @@
 import { loadLlmRuntimeConfig, readNewsRadarBacklog } from '@plataforma/db'
 import { logger, reportIaUsage } from '@plataforma/shared'
 import type { Pool } from 'pg'
+import { createHash } from 'node:crypto'
 import type { TaskHandler } from '@plataforma/task-runtime'
 import { processNewsRadar, type Repository, type AiClassifier, type NewsSource } from './index.js'
 import { persistNewsClassification } from './persistence.js'
@@ -42,6 +43,35 @@ export function createNewsRadarTaskHandler(pool: Pool): TaskHandler {
       }
     }
     if (!id) throw new Error('News item could not be located after insert')
+    if (item.content) {
+      const client = await pool.connect()
+      try {
+        await client.query('BEGIN')
+        const current = (await client.query<{ title: string; summary: string | null; content: string | null }>(
+          'SELECT title,summary,content FROM public.news_items WHERE id=$1 AND source_id=$2 FOR UPDATE', [id,item.source_id],
+        )).rows[0]
+        if (current) {
+          const changed = current.title !== item.title || current.summary !== item.summary || current.content !== item.content
+          const hash = createHash('sha256').update(JSON.stringify([item.title,item.summary,item.content,item.published_at])).digest('hex')
+          await client.query(`INSERT INTO editorial.news_item_versions(news_item_id,content_hash,parser_version,response_status,
+            last_http_status,title,published_at,content,attachments) VALUES($1,$2,'source-feed-v1',200,200,$3,$4,$5,'[]')
+            ON CONFLICT(news_item_id,content_hash) DO UPDATE SET last_seen_at=now(),last_checked_at=now()`,
+          [id,hash,item.title,item.published_at,item.content])
+          if (changed) {
+            await client.query(`UPDATE public.news_items SET title=$2,summary=$3,content=$4,published_at=$5::timestamptz,
+              url=$6,url_hash=$7,classified=false,classification=NULL WHERE id=$1`,
+            [id,item.title,item.summary,item.content,item.published_at,item.url,item.url_hash])
+            await client.query(`SELECT editorial.invalidate_finding_workflows(id,'source_revision_changed')
+              FROM public.radar_findings WHERE news_item_id=$1`, [id])
+            await client.query(`UPDATE public.radar_findings SET title=$2,summary=$3,source_url=$4,processed=false,
+              action_status='pending',promoted_creative_id=NULL,updated_at=now()
+              WHERE news_item_id=$1 AND action_status IN ('pending','approved','draft_created')`, [id,item.title,item.summary,item.url])
+          }
+        }
+        await client.query('COMMIT')
+      } catch (error) { await client.query('ROLLBACK').catch(() => undefined); throw error }
+      finally { client.release() }
+    }
 
     const detailState = await pool.query<{
       should_fetch: boolean
@@ -137,6 +167,11 @@ export function createNewsRadarTaskHandler(pool: Pool): TaskHandler {
         [itemId, nextTitle, nextPublishedAt, nextContent, result.status, changed],
       )
       if (changed) {
+        await client.query(`SELECT editorial.invalidate_finding_workflows(f.id,'source_revision_changed')
+          FROM public.radar_findings f WHERE f.news_item_id=$1::uuid`, [itemId])
+        await client.query(`UPDATE public.radar_findings SET processed=false,action_status='pending',
+          promoted_creative_id=NULL,updated_at=now()
+          WHERE news_item_id=$1::uuid AND action_status IN ('approved','draft_created')`, [itemId])
         await client.query(
           `UPDATE public.radar_findings
            SET title = $2, summary = COALESCE($3, summary), source_url = $4

@@ -89,3 +89,13 @@ Registro completo em [EXECUCAO-PLANO-EXECUCAO-PROSPECTOR-DESIGN-2026-12-19.md](E
 - **Gate factual na copy.** `slot.compose` recebe o pacote factual extraído do achado e aplica `verifyCopyAgainstPacket`; bloqueio vira `editorial.slot_decisions.status='blocked'` com o motivo, sem consumir nova tentativa do provedor.
 - **Migrations pendentes.** `0058_editorial_state_machine` e `0059_publication_attempts` exigem janela autorizada; os produtos reportam `not_ready`/`degraded` até lá.
 - **Continua pendente:** render/QA (etapa 06), persistência do projeto editorial no servidor, contrato de copy por formato, geração real no lote, consumidor de reconciliação de `uncertain_result`, Inbox, métricas, diagnóstico real, Playwright e janela de deploy.
+
+## Fluxo editorial local em 20/12/2026
+
+O [registro de execução](EXECUCAO-CORRECAO-POS-AUDITORIA-EGM-2026-12-20.md) contém os testes e as condições de aceite ainda abertas.
+
+- As migrations 0060 e 0061 acrescentam campos de tese, recibos de mídia, projetos versionados, controle de fonte, métricas e operação da Inbox.
+- O Radar cria uma cadeia transacional até a variante e a tarefa de composição. O executor salva a decisão, cria o projeto e renderiza com Chromium. A revisão humana registra a inspeção da mídia.
+- A agenda fixa revisão, conta e geração. A tentativa antecede o envio. A reconciliação exige prova ligada à identidade remota.
+- A busca textual de conhecimento registra versões e trechos. O custo depende dos dados retornados pelo provedor. O piloto INLABS e a extração de PDF são opcionais.
+- O ensaio local não comprova credenciais externas, storage em contêiner, rollback em produção ou sete dias de operação.

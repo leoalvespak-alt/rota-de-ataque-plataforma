@@ -14,6 +14,8 @@ export interface SlotLlmConfig {
   timeoutMs: number
 }
 
+export interface SlotUsage { inputTokens?: number; outputTokens?: number; costUsd?: number }
+
 export function loadSlotLlmConfig(env: NodeJS.ProcessEnv = process.env): SlotLlmConfig | null {
   const primaryApiKey = (env.LLM_API_KEY ?? env.DEEPSEEK_API_KEY_DESIGN_SYSTEM ?? '').trim()
   const primaryEndpoint = (env.LLM_ENDPOINT ?? 'https://api.deepseek.com/v1').trim()
@@ -40,7 +42,7 @@ async function chatOnce(
   maxTokens: number,
   timeoutMs: number,
   signal?: AbortSignal,
-): Promise<string> {
+): Promise<{ content: string; usage?: SlotUsage }> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(new Error('slot LLM timeout')), timeoutMs)
   const onAbort = () => controller.abort()
@@ -68,10 +70,12 @@ async function chatOnce(
     if (!response.ok) throw new Error(`slot LLM HTTP ${response.status}`)
     const data = (await response.json().catch(() => null)) as {
       choices?: Array<{ message?: { content?: string | null }; finish_reason?: string }>
+      usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number }
     } | null
     const content = data?.choices?.[0]?.message?.content
     if (!content || !content.trim()) throw new Error('slot LLM empty response')
-    return content
+    const usage = data?.usage
+    return { content, ...(usage ? { usage: { inputTokens: usage.prompt_tokens, outputTokens: usage.completion_tokens, costUsd: usage.cost } } : {}) }
   } finally {
     clearTimeout(timer)
     signal?.removeEventListener('abort', onAbort)
@@ -83,22 +87,22 @@ export async function chatSlotCompletion(
   config: SlotLlmConfig,
   messages: SlotChatMessage[],
   signal?: AbortSignal,
-): Promise<{ content: string; provider: 'primary' | 'fallback' }> {
+): Promise<{ content: string; provider: 'primary' | 'fallback'; usage?: SlotUsage }> {
   if (config.primaryApiKey) {
     try {
-      const content = await chatOnce(
+      const result = await chatOnce(
         config.primaryEndpoint, config.primaryApiKey, config.primaryModel,
         messages, config.maxTokens, config.timeoutMs, signal,
       )
-      return { content, provider: 'primary' }
+      return { ...result, provider: 'primary' }
     } catch {
       if (!config.fallbackApiKey) throw new Error('slot LLM primary failed and no fallback configured')
     }
   }
   if (!config.fallbackApiKey) throw new Error('slot LLM is not configured')
-  const content = await chatOnce(
+  const result = await chatOnce(
     config.fallbackEndpoint, config.fallbackApiKey, config.fallbackModel,
     messages, config.maxTokens, config.timeoutMs, signal,
   )
-  return { content, provider: 'fallback' }
+  return { ...result, provider: 'fallback' }
 }

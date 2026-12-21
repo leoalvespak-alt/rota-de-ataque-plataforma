@@ -99,3 +99,9 @@ deve usar o hostname público do túnel Cloudflare já ativo.
 - O Compose de desenvolvimento continua em `docker/docker-compose.phase7.yml`.
 - O Compose de produção é `docker/docker-compose.production.yml` e nunca faz
   build local.
+
+## Release editorial e recuperação
+
+O workflow prevê cinco artefatos, Design web, Design API, Prospector web, migrations e executor editorial. O script `deploy-editorial-production-local.sh` usa a configuração compartilhada e tenta restaurar a tag anterior e o ambiente do executor em caso de falha. A unidade systemd lê a raiz configurada em `ROTA_EDITORIAL_ROOT`.
+
+Antes da janela autorizada, confira o banco compartilhado, a role, a posse das relações e o ledger de migrations. Faça backup dos dois bancos e dos ativos e ensaie a restauração. As migrations 0060 e 0061 foram verificadas em banco descartável. A recuperação da infraestrutura ainda requer ensaio no ambiente de destino. Consulte o [registro de execução](../docs/EXECUCAO-CORRECAO-POS-AUDITORIA-EGM-2026-12-20.md).

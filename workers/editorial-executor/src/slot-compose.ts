@@ -1,7 +1,10 @@
 import type { Pool } from 'pg'
 import type { TaskHandler } from '@plataforma/task-runtime'
-import { extractFactualPacket, type SlotBrief } from '@plataforma/shared'
-import { composeSlotDecision } from '@plataforma/worker-content-item-orchestrator'
+import { extractFactualPacket, FactualPacketSchema, type SlotBrief } from '@plataforma/shared'
+import { finishFindingWorkflow } from './finding-workflow.js'
+import { workflowKnowledge } from './knowledge-context.js'
+import { composeSlotDecision, loadSlotLlmConfig } from '@plataforma/worker-content-item-orchestrator'
+import { pilotLimits } from './pilot-limits.js'
 
 interface FindingRow {
   id: string
@@ -21,7 +24,7 @@ interface FindingRow {
 
 export function createSlotComposeTaskHandler(pool: Pool): TaskHandler {
   return async (request, context) => {
-    const payload = request.payload as { findingId?: string; channel?: 'instagram' | 'threads' }
+    const payload = request.payload as { findingId?: string; workflowId?: string; channel?: 'instagram' | 'threads' }
     if (!payload.findingId) throw new Error('slot.compose requires findingId')
     const rows = await pool.query<FindingRow>(
       `SELECT f.id, f.title, f.summary, f.source_url, f.source_name, f.categoria, f.estado,
@@ -33,6 +36,11 @@ export function createSlotComposeTaskHandler(pool: Pool): TaskHandler {
     )
     const finding = rows.rows[0]
     if (!finding) throw new Error(`Radar finding ${payload.findingId} was not found`)
+    const workflow = payload.workflowId ? (await pool.query<{ state: string; factual_packet: unknown; finding_id: string }>(
+      `SELECT state,factual_packet,finding_id FROM editorial.finding_workflows WHERE id=$1::uuid`, [payload.workflowId],
+    )).rows[0] : null
+    if (payload.workflowId && (!workflow || workflow.finding_id !== finding.id)) throw new Error('workflow_finding_mismatch')
+    if (workflow && workflow.state !== 'queued') return { result: { ok: workflow.state === 'ready_for_design', state: workflow.state } }
     const brief: SlotBrief = {
       findingId: finding.id,
       title: finding.title,
@@ -42,14 +50,14 @@ export function createSlotComposeTaskHandler(pool: Pool): TaskHandler {
       sourceName: finding.source_name,
       categoria: finding.categoria,
       estado: finding.estado,
-      relevanceScore: finding.relevance_score,
-      confidence: finding.confidence,
-      factualityScore: finding.factuality_score,
+      relevanceScore: Number(finding.relevance_score),
+      confidence: Number(finding.confidence),
+      factualityScore: Number(finding.factuality_score),
       jevPreserved: null,
       channel: payload.channel ?? 'instagram',
     }
     // Pacote factual derivado do próprio achado: alimenta o prompt e é o gate da copy.
-    const factualPacket = extractFactualPacket({
+    const factualPacket = workflow ? FactualPacketSchema.parse(workflow.factual_packet) : extractFactualPacket({
       title: finding.title,
       summary: finding.summary,
       body: finding.content,
@@ -60,7 +68,21 @@ export function createSlotComposeTaskHandler(pool: Pool): TaskHandler {
       hintBanca: finding.banca ?? null,
     })
 
-    const composed = await composeSlotDecision(brief, { signal: context.signal, factualPacket })
+    const knowledge = payload.workflowId ? await workflowKnowledge(pool, payload.workflowId, finding.title) : []
+    const config = loadSlotLlmConfig()
+    if (config) config.maxTokens = Math.min(config.maxTokens, pilotLimits().newsOutputTokens)
+    const composed = await composeSlotDecision(brief, { signal: context.signal, factualPacket, knowledge, config })
+    if (payload.workflowId) {
+      if (!composed.ok && !composed.blocked) throw new Error(`slot.compose failed: ${composed.error ?? 'unknown'}`)
+      const result = await finishFindingWorkflow(pool, { workflowId: payload.workflowId, finding,
+        decision: composed.ok ? composed.decision ?? null : null, provider: composed.provider ?? null,
+        error: composed.ok ? null : [composed.error ?? 'factual_gate_blocked', ...(composed.issues ?? [])].join(':'),
+        trace: composed.trace ?? null })
+      return { result: { ok: result.state === 'ready_for_design', ...result }, events: [{
+        eventKey: `${request.idempotencyKey}:${result.state}`, eventType: result.state === 'ready_for_design' ? 'slot.compose.completed' : 'slot.compose.blocked',
+        payload: { workflowId: payload.workflowId, findingId: finding.id, ...result },
+      }] }
+    }
     await pool.query(
       `INSERT INTO editorial.slot_decisions(finding_id,brief,decision,provider,status,error)
        VALUES($1::uuid,$2::jsonb,$3::jsonb,$4,$5,$6)`,

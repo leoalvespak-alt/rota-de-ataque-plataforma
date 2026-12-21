@@ -2,10 +2,12 @@ import type { Pool } from 'pg'
 import { editorialTable } from '@/db/schema-names'
 import {
   fromLegacyStatus,
+  channelRequiresVisualMedia,
   validateEditorialTransition,
   type EditorialCommand,
   type EditorialState,
 } from '../../../../../packages/shared/src/editorial-lifecycle.ts'
+import { editorialApprovalIssues } from '../../../../../packages/shared/src/factual-packet.ts'
 
 export interface DesignCommandInput {
   creativeId: string
@@ -43,6 +45,8 @@ interface CreativeRow {
   media_asset_ref: string | null
   media_manifest: unknown[] | null
   blocked_reason: string | null
+  caption: string | null
+  copy_data: unknown
 }
 
 /**
@@ -56,13 +60,22 @@ export async function applyDesignEditorialCommand(pool: Pool, input: DesignComma
   const { creativeId, actorId } = input
   try {
     await client.query('BEGIN')
+    if (['edit', 'approve', 'schedule', 'reschedule', 'cancel'].includes(input.command) && input.expectedRevision === undefined) {
+      await client.query('ROLLBACK')
+      return { ok: false, status: 400, code: 'revision_required', message: 'Informe a revisão esperada.' }
+    }
+    if (['approve', 'schedule', 'reschedule'].includes(input.command) &&
+        [input.title, input.caption, input.channel, input.format, input.accountId].some((value) => value !== undefined)) {
+      await client.query('ROLLBACK')
+      return { ok: false, status: 400, code: 'separate_edit_required', message: 'Salve as alterações antes de aprovar ou agendar.' }
+    }
     const creativesTable = editorialTable('unified_creatives')
     const transitionsTable = editorialTable('editorial_state_transitions')
     const runsTable = editorialTable('task_runs')
 
     const current = (await client.query<CreativeRow>(
       `SELECT id, status, editorial_state, revision, approved_by, approved_revision, account_id,
-              channel, format, scheduled_for::text, timezone, media_asset_ref, media_manifest, blocked_reason
+              channel, format, scheduled_for::text, timezone, media_asset_ref, media_manifest, blocked_reason, caption, copy_data
        FROM ${creativesTable} WHERE id=$1 FOR UPDATE`,
       [creativeId],
     )).rows[0]
@@ -81,6 +94,17 @@ export async function applyDesignEditorialCommand(pool: Pool, input: DesignComma
     const nextTimezone = input.timezone ?? current.timezone ?? 'America/Sao_Paulo'
     const manifestLength = Array.isArray(current.media_manifest) ? current.media_manifest.length : 0
     const hasMedia = Boolean(current.media_asset_ref) || manifestLength > 0
+    if (['approve','schedule','reschedule'].includes(input.command)) {
+      const issues = editorialApprovalIssues(current.caption, current.copy_data)
+      const visual = channelRequiresVisualMedia(nextChannel, nextFormat)
+      const media = visual ? (await client.query<{ valid: boolean }>(
+        'SELECT editorial.has_reviewed_media($1,$2) AS valid', [creativeId,currentRevision],
+      )).rows[0]?.valid : true
+      if (issues.length || !media) {
+        await client.query('ROLLBACK')
+        return { ok: false, status: 409, code: 'review_evidence_required', message: [...issues, ...(!media ? ['visual_qa_required'] : [])].join(', ') }
+      }
+    }
 
     const validation = validateEditorialTransition({
       currentState,
@@ -210,19 +234,24 @@ export async function applyDesignEditorialCommand(pool: Pool, input: DesignComma
     )
 
     let scheduledTaskKey: string | null = null
+    const generation = (input.command === 'schedule' || input.command === 'reschedule') ? randomUUID() : null
+    await client.query(`UPDATE ${creativesTable} SET schedule_generation=$2::uuid WHERE id=$1::uuid`, [creativeId, generation])
+    await client.query(`UPDATE ${runsTable} SET status='completed', completed_at=now(), updated_at=now(),
+      result='{"superseded":true}'::jsonb WHERE task_name='publication.due' AND item_id=$1::uuid
+      AND status IN ('accepted','retry_scheduled')`, [creativeId])
     if ((input.command === 'schedule' || input.command === 'reschedule') && nextScheduledFor && nextAccountId) {
       const scheduledIso = new Date(nextScheduledFor).toISOString()
-      scheduledTaskKey = `publication.due:${creativeId}:rev:${validation.nextRevision}:${nextAccountId}:${scheduledIso}`
+      scheduledTaskKey = `publication.due:${creativeId}:${generation}`
       await client.query(
         `INSERT INTO ${runsTable}(
            task_name, idempotency_key, payload, status, attempt,
            schedule_time, available_at, priority, lane, max_attempts,
-           item_id, account_id, updated_at
+           item_id, account_id, revision_id, updated_at
          )
          VALUES(
            'publication.due', $1, $2::jsonb, 'accepted', 0,
            $3::timestamptz, $3::timestamptz, 100, 'publishing', 5,
-           $4::uuid, $5::uuid, now()
+           $4::uuid, $5::uuid, $6::uuid, now()
          )
          ON CONFLICT (idempotency_key) DO NOTHING`,
         [
@@ -235,11 +264,13 @@ export async function applyDesignEditorialCommand(pool: Pool, input: DesignComma
             format: nextFormat,
             accountId: nextAccountId,
             scheduledFor: scheduledIso,
+            scheduleGeneration: generation,
             requestedFrom: 'design-system',
           }),
           scheduledIso,
           creativeId,
           nextAccountId,
+          generation,
         ],
       )
     }
@@ -277,3 +308,4 @@ export async function applyDesignEditorialCommand(pool: Pool, input: DesignComma
     client.release()
   }
 }
+import { randomUUID } from 'node:crypto'

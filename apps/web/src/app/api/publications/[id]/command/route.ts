@@ -17,6 +17,7 @@ const BodySchema = z.object({
   scheduledFor: z.string().datetime().nullable().optional(),
   timezone: z.string().trim().min(1).max(100).optional(),
   reason: z.string().trim().max(1000).optional(),
+  visualConfirmed: z.boolean().optional(),
   confirmation: z.object({
     externalId: z.string().trim().max(255).optional(),
     permalink: z.string().url().max(2048).optional(),

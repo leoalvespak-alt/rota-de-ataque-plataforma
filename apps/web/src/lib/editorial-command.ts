@@ -1,10 +1,12 @@
 import { createDatabase, editorialTable } from '@plataforma/db'
 import {
   fromLegacyStatus,
+  channelRequiresVisualMedia,
   validateEditorialTransition,
   type EditorialCommand,
   type EditorialState,
 } from '@plataforma/shared'
+import { editorialApprovalIssues } from '@plataforma/shared'
 
 export interface EditorialCommandBody {
   command: EditorialCommand
@@ -17,6 +19,7 @@ export interface EditorialCommandBody {
   scheduledFor?: string | null
   timezone?: string
   reason?: string
+  visualConfirmed?: boolean
   confirmation?: {
     externalId?: string
     permalink?: string
@@ -60,6 +63,7 @@ interface CreativeRow {
   media_asset_ref: string | null
   media_manifest: unknown[] | null
   blocked_reason: string | null
+  copy_data: unknown
 }
 
 /**
@@ -77,6 +81,15 @@ export async function applyEditorialCommand(
   const { creativeId, actorId, body } = input
   try {
     await client.query('BEGIN')
+    if (['edit', 'approve', 'schedule', 'reschedule', 'cancel'].includes(body.command) && body.expectedRevision === undefined) {
+      await client.query('ROLLBACK')
+      return { ok: false, status: 400, code: 'revision_required', message: 'Informe a revisão esperada.' }
+    }
+    if (['approve', 'schedule', 'reschedule'].includes(body.command) &&
+        [body.title, body.caption, body.channel, body.format, body.accountId].some((value) => value !== undefined)) {
+      await client.query('ROLLBACK')
+      return { ok: false, status: 400, code: 'separate_edit_required', message: 'Salve as alterações antes de aprovar ou agendar.' }
+    }
     const creativesTable = editorialTable('unified_creatives')
     const transitionsTable = editorialTable('editorial_state_transitions')
     const runsTable = editorialTable('task_runs')
@@ -84,7 +97,7 @@ export async function applyEditorialCommand(
     const current = (await client.query<CreativeRow>(
       `SELECT id, title, caption, channel, format, status, editorial_state, revision,
               approved_by, approved_revision, account_id, scheduled_for::text, timezone,
-              media_asset_ref, media_manifest, blocked_reason
+              media_asset_ref, media_manifest, blocked_reason, copy_data
        FROM ${creativesTable} WHERE id=$1 FOR UPDATE`,
       [creativeId],
     )).rows[0]
@@ -99,10 +112,40 @@ export async function applyEditorialCommand(
     const nextChannel = body.channel ?? current.channel
     const nextFormat = body.format ?? current.format
     const nextAccountId = body.accountId !== undefined ? body.accountId : current.account_id
+    if (body.command === 'edit' && body.accountId) {
+      const account = await client.query(`SELECT id FROM public.accounts WHERE id=$1::uuid AND role='actor' AND status='HEALTHY'`, [body.accountId])
+      if (!account.rows[0]) {
+        await client.query('ROLLBACK')
+        return { ok: false, status: 409, code: 'account_unavailable', message: 'Conta de destino indisponível.' }
+      }
+    }
     const nextScheduledFor = body.scheduledFor !== undefined ? body.scheduledFor : current.scheduled_for
     const nextTimezone = body.timezone ?? current.timezone ?? 'America/Sao_Paulo'
     const manifestLength = Array.isArray(current.media_manifest) ? current.media_manifest.length : 0
     const hasMedia = Boolean(current.media_asset_ref) || manifestLength > 0
+    if (['approve','schedule','reschedule'].includes(body.command)) {
+      const issues = editorialApprovalIssues(current.caption, current.copy_data)
+      const visual = channelRequiresVisualMedia(nextChannel, nextFormat)
+      const media = visual ? (await client.query<{ valid: boolean }>(
+        'SELECT editorial.has_reviewed_media($1,$2) AS valid', [creativeId,currentRevision],
+      )).rows[0]?.valid : true
+      if (issues.length || !media) {
+        await client.query('ROLLBACK')
+        return { ok: false, status: 409, code: 'review_evidence_required', message: [...issues, ...(!media ? ['visual_qa_required'] : [])].join(', ') }
+      }
+      if (visual && body.command === 'approve' && body.visualConfirmed !== true) {
+        await client.query('ROLLBACK')
+        return { ok: false, status: 409, code: 'visual_confirmation_required', message: 'Confira as imagens desta revisão antes de aprovar.' }
+      }
+      if (visual && body.command !== 'approve') {
+        const reviewed = await client.query(`SELECT payload->'visual_review'->>'revision'=$2::text AS valid
+          FROM ${creativesTable} WHERE id=$1`, [creativeId,currentRevision])
+        if (reviewed.rows[0]?.valid !== true) {
+          await client.query('ROLLBACK')
+          return { ok: false, status: 409, code: 'visual_confirmation_required', message: 'A revisão visual humana desta versão é obrigatória.' }
+        }
+      }
+    }
 
     const validation = validateEditorialTransition({
       currentState,
@@ -186,6 +229,9 @@ export async function applyEditorialCommand(
            external_permalink = COALESCE($21, external_permalink),
            published_at = CASE WHEN $12 = 'published' THEN COALESCE(published_at, now()) ELSE published_at END,
            published_evidence = CASE WHEN $22::jsonb IS NOT NULL THEN $22::jsonb ELSE published_evidence END,
+           payload = CASE WHEN $23::boolean AND payload->'visual_qa'->>'passed' = 'true'
+             AND payload->'visual_qa'->>'revision' = revision::text
+             THEN jsonb_set(payload, '{visual_qa,revision}', to_jsonb($13::int)) ELSE payload END,
            updated_at = now()
        WHERE id = $1
        RETURNING *`,
@@ -212,8 +258,15 @@ export async function applyEditorialCommand(
         externalId,
         permalink,
         evidenceJson,
+        body.command === 'edit' && body.accountId !== undefined &&
+          [body.title, body.caption, body.channel, body.format].every((value) => value === undefined),
       ],
     )
+
+    if (approving && channelRequiresVisualMedia(nextChannel, nextFormat)) {
+      await client.query(`UPDATE ${creativesTable} SET payload=jsonb_set(payload,'{visual_review}',$2::jsonb)
+        WHERE id=$1`, [creativeId, JSON.stringify({ revision: currentRevision, actorId, reviewedAt: new Date().toISOString() })])
+    }
 
     await client.query(
       `INSERT INTO ${transitionsTable}(creative_id, from_state, to_state, command, actor_id, revision, reason, destination, metadata)
@@ -232,19 +285,24 @@ export async function applyEditorialCommand(
     )
 
     let scheduledTaskKey: string | null = null
+    const generation = (body.command === 'schedule' || body.command === 'reschedule') ? randomUUID() : null
+    await client.query(`UPDATE ${creativesTable} SET schedule_generation=$2::uuid WHERE id=$1::uuid`, [creativeId, generation])
+    await client.query(`UPDATE ${runsTable} SET status='completed', completed_at=now(), updated_at=now(),
+      result='{"superseded":true}'::jsonb WHERE task_name='publication.due' AND item_id=$1::uuid
+      AND status IN ('accepted','retry_scheduled')`, [creativeId])
     if ((body.command === 'schedule' || body.command === 'reschedule') && nextScheduledFor && nextAccountId) {
       const scheduledIso = new Date(nextScheduledFor).toISOString()
-      scheduledTaskKey = `publication.due:${creativeId}:rev:${validation.nextRevision}:${nextAccountId}:${scheduledIso}`
+      scheduledTaskKey = `publication.due:${creativeId}:${generation}`
       await client.query(
         `INSERT INTO ${runsTable}(
            task_name, idempotency_key, payload, status, attempt,
            schedule_time, available_at, priority, lane, max_attempts,
-           item_id, account_id, updated_at
+           item_id, account_id, revision_id, updated_at
          )
          VALUES(
            'publication.due', $1, $2::jsonb, 'accepted', 0,
            $3::timestamptz, $3::timestamptz, 100, 'publishing', 5,
-           $4::uuid, $5::uuid, now()
+           $4::uuid, $5::uuid, $6::uuid, now()
          )
          ON CONFLICT (idempotency_key) DO NOTHING`,
         [
@@ -257,10 +315,12 @@ export async function applyEditorialCommand(
             format: nextFormat,
             accountId: nextAccountId,
             scheduledFor: scheduledIso,
+            scheduleGeneration: generation,
           }),
           scheduledIso,
           creativeId,
           nextAccountId,
+          generation,
         ],
       )
     }
@@ -292,3 +352,4 @@ export async function applyEditorialCommand(
     client.release()
   }
 }
+import { randomUUID } from 'node:crypto'

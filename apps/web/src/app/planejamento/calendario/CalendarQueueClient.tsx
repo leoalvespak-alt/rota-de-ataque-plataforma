@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { Button, Dialog, EmptyState, InputField, StatusBadge, TextareaField, toast } from '@plataforma/ui-bridge'
 import { appPath } from '@/lib/base-path'
+import { editorialLocalTime, editorialTimeToUtc } from '@plataforma/shared/client'
 
 interface AccountOption {
   id: string
@@ -53,7 +54,7 @@ interface PublicationItem {
   recent_transitions: TransitionEntry[] | null
 }
 
-type ModalKind = 'schedule' | 'cancel' | 'confirm-manual' | null
+type ModalKind = 'schedule' | 'account' | 'visual-review' | 'cancel' | 'confirm-manual' | null
 
 const STATE_OPTIONS = [
   { value: '', label: 'Todos os estados' },
@@ -89,6 +90,7 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
   const [timezone, setTimezone] = useState('America/Sao_Paulo')
   const [accountId, setAccountId] = useState('')
   const [reason, setReason] = useState('')
+  const [visualConfirmed, setVisualConfirmed] = useState(false)
   const [externalId, setExternalId] = useState('')
   const [permalink, setPermalink] = useState('')
 
@@ -140,28 +142,19 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
     }
   }
 
-  function downloadAssistedPack(item: PublicationItem) {
-    const pack = {
-      id: item.id,
-      revision: item.revision,
-      title: item.title,
-      channel: item.channel,
-      format: item.format,
-      caption: item.caption,
-      scheduledFor: item.scheduled_for,
-      timezone: item.timezone ?? 'America/Sao_Paulo',
-      mediaAssetRef: item.media_asset_ref,
-      mediaManifest: item.media_manifest ?? [],
-      origin: item.origin,
-      findingId: item.finding_id,
+  async function downloadAssistedPack(item: PublicationItem) {
+    try {
+      const response = await fetch(appPath(`/api/publications/${item.id}/assisted-pack?revision=${item.revision}`))
+      if (!response.ok) throw new Error('Não foi possível preparar o pacote desta revisão.')
+      const url = URL.createObjectURL(await response.blob())
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = `pacote-${item.id}-rev${item.revision}.zip`
+      anchor.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Falha ao baixar pacote.')
     }
-    const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = `pacote-${item.id.slice(0, 8)}-rev${item.revision}.json`
-    anchor.click()
-    URL.revokeObjectURL(url)
   }
 
   return (
@@ -230,7 +223,17 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
                 )}
 
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <Button size="sm" variant="secondary" disabled={busy} onClick={() => void runCommand(item, { command: 'approve' }, 'Revisão aprovada.')}>
+                  <Button size="sm" variant="secondary" disabled={busy || item.editorial_state === 'published' || item.editorial_state === 'cancelled'} onClick={() => {
+                    setActive(item)
+                    setAccountId(item.account_id ?? '')
+                    setDialogError('')
+                    setModal('account')
+                  }}>Vincular conta</Button>
+                  <Button size="sm" variant="secondary" disabled={busy} onClick={() => {
+                    if (item.media_manifest?.length || item.media_asset_ref) {
+                      setActive(item); setVisualConfirmed(false); setDialogError(''); setModal('visual-review')
+                    } else void runCommand(item, { command: 'approve' }, 'Revisão aprovada.')
+                  }}>
                     Aprovar rev {item.revision}
                   </Button>
                   <Button
@@ -239,10 +242,9 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
                     disabled={busy}
                     onClick={() => {
                       setActive(item)
-                      setAccountId(item.account_id ?? accounts[0]?.id ?? '')
                       setTimezone(item.timezone ?? 'America/Sao_Paulo')
                       const base = new Date(Date.now() + 2 * 3_600_000)
-                      setScheduledFor(new Date(base.getTime() - base.getTimezoneOffset() * 60_000).toISOString().slice(0, 16))
+                        setScheduledFor(editorialLocalTime(item.scheduled_for ?? base, item.timezone ?? 'America/Sao_Paulo'))
                       setReason('')
                       setDialogError('')
                       setModal('schedule')
@@ -264,7 +266,7 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
                   >
                     Confirmar postagem
                   </Button>
-                  <Button size="sm" onClick={() => downloadAssistedPack(item)}>Baixar pacote</Button>
+                  <Button size="sm" onClick={() => void downloadAssistedPack(item)}>Baixar pacote</Button>
                   <a className="bridge-button" href={item.design_project_id ? `/criar?projectId=${encodeURIComponent(item.design_project_id)}` : '/teses/calendario'} target="_blank" rel="noreferrer">
                     Abrir no Design
                   </a>
@@ -315,20 +317,28 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
         open={modal !== null}
         busy={busy}
         onOpenChange={(open) => { if (!open && !busy) setModal(null) }}
-        title={modal === 'schedule' ? 'Agendar publicação' : modal === 'confirm-manual' ? 'Confirmar postagem assistida' : 'Cancelar publicação'}
+        title={modal === 'visual-review' ? 'Revisão visual' : modal === 'account' ? 'Vincular conta de destino' : modal === 'schedule' ? 'Agendar publicação' : modal === 'confirm-manual' ? 'Confirmar postagem assistida' : 'Cancelar publicação'}
       >
         <form
           style={{ display: 'grid', gap: 12 }}
           onSubmit={(e) => {
             e.preventDefault()
             if (!active) return
-            if (modal === 'schedule') {
+            if (modal === 'visual-review') {
+              if (!visualConfirmed) { setDialogError('Confirme a revisão visual das imagens.'); return }
+              void runCommand(active, { command: 'approve', visualConfirmed: true }, 'Revisão aprovada.')
+            } else if (modal === 'account') {
+              if (!accountId) { setDialogError('Selecione uma conta de destino.'); return }
+              void runCommand(active, { command: 'edit', accountId }, 'Conta vinculada. Revise a nova versão.')
+            } else if (modal === 'schedule') {
+              let instant: string
+              try { instant = editorialTimeToUtc(scheduledFor, timezone) }
+              catch (err) { setDialogError(err instanceof Error ? err.message : 'Fuso inválido.'); return }
               void runCommand(
                 active,
                 {
                   command: active.editorial_state === 'scheduled' ? 'reschedule' : 'schedule',
-                  accountId: accountId || null,
-                  scheduledFor: scheduledFor ? new Date(scheduledFor).toISOString() : null,
+                  scheduledFor: instant,
                   timezone,
                   reason: reason || undefined,
                 },
@@ -352,14 +362,30 @@ export function CalendarQueueClient({ initialItemId }: { initialItemId?: string 
             }
           }}
         >
+          {modal === 'visual-review' && active && (
+            <>
+              <div style={{ display: 'grid', gap: 12, maxHeight: '55vh', overflowY: 'auto' }}>
+                {(active.media_manifest ?? []).map((media, index) => (
+                  <img key={index} src={appPath(`/api/publications/${active.id}/media/${media.order ?? index + 1}?revision=${active.revision}`)}
+                    alt={media.filename ?? `Arte ${index + 1}`} style={{ width: '100%', maxWidth: 360, height: 'auto' }} />
+                ))}
+              </div>
+              {!active.media_manifest?.length && <p role="alert">A mídia não tem manifesto verificável. Retorne a arte pelo Design.</p>}
+              <label><input type="checkbox" checked={visualConfirmed} disabled={!active.media_manifest?.length}
+                onChange={(e) => setVisualConfirmed(e.target.checked)} /> Conferi as imagens desta revisão.</label>
+            </>
+          )}
+          {modal === 'account' && (
+            <label className="editor-field">Conta de destino
+              <select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
+                <option value="">Selecione uma conta…</option>
+                {accounts.filter((acc) => acc.role === 'actor' && acc.status === 'HEALTHY').map((acc) => <option key={acc.id} value={acc.id}>{acc.username}</option>)}
+              </select>
+            </label>
+          )}
           {modal === 'schedule' && (
             <>
-              <label className="editor-field">Conta de destino
-                <select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
-                  <option value="">Selecione uma conta…</option>
-                  {accounts.map((acc) => <option key={acc.id} value={acc.id}>{acc.username} ({acc.role} · {acc.status})</option>)}
-                </select>
-              </label>
+              <p>Conta de destino: {active?.account_username ?? 'vincule uma conta antes de agendar'}</p>
               <InputField label="Data e horário" type="datetime-local" value={scheduledFor} onChange={(e) => setScheduledFor(e.target.value)} />
               <InputField label="Fuso horário (IANA)" value={timezone} onChange={(e) => setTimezone(e.target.value)} />
               <TextareaField label="Observação (opcional)" value={reason} onChange={(e) => setReason(e.target.value)} rows={2} />

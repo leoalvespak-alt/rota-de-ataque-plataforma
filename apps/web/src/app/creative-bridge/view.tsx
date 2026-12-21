@@ -62,7 +62,7 @@ export default function CreativeBridge() {
       if (event.origin !== location.origin) return
       if (editor.current && event.source !== editor.current) return
       if (event.data?.type === 'design-system-ready' && payload) {
-        ;(event.source as Window | null)?.postMessage({ type: 'editor-prefill', payload }, { targetOrigin: location.origin })
+        ;(event.source as Window | null)?.postMessage({ type: 'editor-prefill', payload, deliveryId }, { targetOrigin: location.origin })
         setStatus('Conteúdo entregue ao editor.')
       }
       if (event.data?.type === 'editor-prefill-received') {

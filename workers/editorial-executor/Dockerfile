@@ -1,5 +1,8 @@
 FROM node:22.18-alpine
 
+RUN apk add --no-cache chromium font-noto font-noto-extra poppler-utils tesseract-ocr tesseract-ocr-data-por
+ENV PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium-browser
+
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 WORKDIR /workspace
 

@@ -3,7 +3,7 @@ import { DEFAULT_EXPECTED_MIGRATION, checkProspectorReadiness, expectedMigration
 
 describe('health migrations', () => {
   it('expects the current runtime migration by default', () => {
-    expect(DEFAULT_EXPECTED_MIGRATION).toBe('0059_publication_attempts')
+    expect(DEFAULT_EXPECTED_MIGRATION).toBe('0061_editorial_workflow_safety')
   })
 })
 
@@ -32,7 +32,7 @@ describe('checkProspectorReadiness', () => {
     const result = await checkProspectorReadiness({ query }, {
       NODE_ENV: 'production',
       EDITORIAL_SCHEMA: 'editorial',
-      EXPECTED_DB_MIGRATION: '0059_publication_attempts',
+      EXPECTED_DB_MIGRATION: '0061_editorial_workflow_safety',
     } as NodeJS.ProcessEnv)
 
     expect(result.ok).toBe(true)
@@ -56,7 +56,7 @@ describe('checkProspectorReadiness', () => {
     const result = await checkProspectorReadiness({ query }, {
       NODE_ENV: 'production',
       EDITORIAL_SCHEMA: 'public',
-      EXPECTED_DB_MIGRATION: '0059_publication_attempts',
+      EXPECTED_DB_MIGRATION: '0061_editorial_workflow_safety',
     } as NodeJS.ProcessEnv)
 
     expect(result.ok).toBe(false)

@@ -30,7 +30,7 @@ export interface DesignReadinessResult {
 }
 
 export const DEFAULT_DESIGN_MIGRATION = '0033_thesis_mapping.sql'
-export const DEFAULT_PROSPECTOR_MIGRATION = '0059_publication_attempts'
+export const DEFAULT_PROSPECTOR_MIGRATION = '0061_editorial_workflow_safety'
 
 function assertSafeIdentifier(value: string, label: string): string {
   if (!/^[a-z_][a-z0-9_]*$/u.test(value)) {
@@ -45,7 +45,7 @@ export async function checkDesignApiReadiness(
 ): Promise<DesignReadinessResult> {
   const designSchema = env.DESIGN_SCHEMA ?? 'public'
   const editorialSchema = env.EDITORIAL_SCHEMA ?? 'public'
-  const editorialThesisTable = env.EDITORIAL_THESIS_TABLE ?? 'editorial_theses'
+  const editorialThesisTable = env.EDITORIAL_THESIS_TABLE ?? 'theses'
   const expectedDesignMigration = env.EXPECTED_DESIGN_MIGRATION ?? DEFAULT_DESIGN_MIGRATION
   const expectedProspectorMigration = env.EXPECTED_DB_MIGRATION ?? DEFAULT_PROSPECTOR_MIGRATION
   const enforceShared = env.NODE_ENV === 'production' || env.REQUIRE_SHARED_EDITORIAL === 'true'
@@ -133,7 +133,7 @@ export async function checkDesignApiReadiness(
         reasons.push('canonical_base_tables_missing_or_view')
       } else {
         await db.execute(sql`SELECT 1 FROM ${sql.raw(`"${safeEditorialSchema}"."unified_creatives"`)} LIMIT 1`)
-        await db.execute(sql`SELECT 1 FROM ${sql.raw(`"${safeEditorialSchema}"."${safeThesisTable}"`)} LIMIT 1`)
+        await db.execute(sql`SELECT id, slug, title, summary, core_statement, full_text, status, priority, weight, tone, depth_level, audience_stage, description, tenets, active, origin, design_thesis_id, allowed_cta, recommended_formats, vocabulary, forbidden_words, beliefs_to_reinforce, beliefs_to_combat, common_errors, tags, version, created_at, updated_at FROM ${sql.raw(`"${safeEditorialSchema}"."${safeThesisTable}"`)} LIMIT 1`)
         await db.execute(sql`SELECT 1 FROM ${sql.raw(`"${safeDesignSchema}"."creative_projects"`)} LIMIT 1`)
         canonicalTables = 'ok'
       }

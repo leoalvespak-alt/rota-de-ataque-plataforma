@@ -1,7 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
-import { useEditorStore } from '@/stores/useEditorStore'
+import { apiFetch, ApiClientError } from '@/lib/api/client'
+import { projectDocumentSchema } from '@/domain/documents'
+import { loadProjectIntoLegacyStores } from '@/domain/adapters'
+import { captureProjectDocument } from '@/domain/editorial-project-session'
+import { loadEditorialCache, saveEditorialCache, type EditorialProjectSession } from '@/domain/editorial-project-cache'
+import { ProjectRepository } from '@/domain/repositories'
 import { useProjectSessionStore } from '@/stores/useProjectSessionStore'
+import { useEditorStore } from '@/stores/useEditorStore'
+import { useDecorStore } from '@/stores/useDecorStore'
+import { useSeriesStore } from '@/stores/useSeriesStore'
 
 const CreativePayload = z.object({
   schema_version: z.enum(['1.0', '2.0']),
@@ -28,6 +36,7 @@ const CreativePayload = z.object({
 type BridgePayload = z.infer<typeof CreativePayload>
 
 const VerifiedAsset = z.object({
+  receiptId: z.string().uuid(),
   objectId: z.string().min(1).optional(),
   storageRef: z.string().min(3),
   filename: z.string().min(1),
@@ -53,11 +62,55 @@ async function readAsBase64(file: File): Promise<string> {
 
 export function CreativeBridgeListener() {
   const [payload, setPayload] = useState<BridgePayload | null>(null)
+  const [deliveryId, setDeliveryId] = useState<string | null>(null)
   const [assets, setAssets] = useState<VerifiedAsset[]>([])
   const [uploading, setUploading] = useState(false)
   const [copy, setCopy] = useState('')
   const [statusMessage, setStatusMessage] = useState('')
-  const activeProject = useProjectSessionStore((state) => state.project)
+  const session = useRef<EditorialProjectSession | null>(null)
+  const copyRef = useRef('')
+  const [conflict, setConflict] = useState<{ server: EditorialProjectSession; local: EditorialProjectSession } | null>(null)
+  const [saving, setSaving] = useState(false)
+
+  const activate = (project: EditorialProjectSession, next: BridgePayload) => {
+    session.current = project
+    useProjectSessionStore.getState().setProject(project.document)
+    loadProjectIntoLegacyStores(project.document)
+    const caption = project.document.editorialCaption ?? next.copy
+    copyRef.current = caption
+    setCopy(caption)
+    setPayload({ ...next, design_project_id: project.id })
+    setStatusMessage(`Projeto ${project.id} aberto, versão ${project.document_version}.`)
+  }
+
+  const cacheCurrent = useCallback(async () => {
+    if (!session.current || !deliveryId) return null
+    const document = captureProjectDocument(session.current.document)
+    if (!document) return null
+    const next = { ...session.current, document: { ...document, editorialCaption: copyRef.current }, pending: true }
+    session.current = next
+    await saveEditorialCache(deliveryId, next)
+    return next
+  }, [deliveryId])
+
+  const saveRemote = async () => {
+    const current = await cacheCurrent()
+    if (!current) return false
+    setSaving(true)
+    try {
+      const result = await apiFetch<{ documentVersion: number }>(`/editorial-projects/${current.id}`, {
+        method: 'PUT', body: JSON.stringify({ expectedVersion: current.document_version, revision: current.editorial_revision, document: current.document }),
+      })
+      const saved = { ...current, document_version: result.documentVersion, pending: false }
+      session.current = saved
+      if (deliveryId) await saveEditorialCache(deliveryId, saved)
+      setStatusMessage(`Projeto salvo, versão ${result.documentVersion}.`)
+      return true
+    } catch (error) {
+      setStatusMessage(`Cópia local preservada. ${error instanceof Error ? error.message : 'Falha ao salvar'}`)
+      return false
+    } finally { setSaving(false) }
+  }
 
   useEffect(() => {
     const receive = (event: MessageEvent) => {
@@ -75,46 +128,60 @@ export function CreativeBridgeListener() {
       if (window.opener && event.source !== window.opener) return
 
       const parsed = CreativePayload.safeParse(event.data.payload)
-      if (!parsed.success) return
+      const delivery = z.string().uuid().safeParse(event.data.deliveryId)
+      if (!parsed.success || !delivery.success) return
       const next = parsed.data
-
-      // Load briefing & cover without silently mutating unrelated saved local projects
-      const firstSlide = next.slide_structure[0]
-      const coverTitle = typeof firstSlide?.title === 'string' && firstSlide.title.trim() ? firstSlide.title : next.hook
-      const coverSubtitle = typeof firstSlide?.body === 'string' && firstSlide.body.trim() ? firstSlide.body : next.thesis
-      const fallbackTemplate = next.format.includes('stor') ? 'st-headline' : next.format.includes('feed') ? 'fd-headline' : 'cr-cover'
-      useEditorStore.getState().selectTemplate(next.template_recommendation ?? fallbackTemplate)
-      useEditorStore.getState().replaceElements({
-        eyebrow: next.topic,
-        title: coverTitle,
-        subtitle: coverSubtitle,
-        body: next.copy,
-        cta: next.cta ?? '',
-      })
-      sessionStorage.setItem('creative-bridge:last-payload', JSON.stringify(next))
-      setPayload(next)
-      setCopy(next.copy)
-      setStatusMessage(`Briefing carregado (rev ${next.revision ?? 1}, ${next.slide_structure.length} slide(s)).`)
-
-      if (event.source instanceof Window) {
-        event.source.postMessage(
-          { type: 'editor-prefill-received', correlationId: next.correlation_id, revision: next.revision ?? 1 },
-          { targetOrigin: event.origin },
-        )
-      }
+      void (async () => {
+        try {
+          setStatusMessage('Abrindo projeto editorial…')
+          const cached = await loadEditorialCache(delivery.data)
+          let project: EditorialProjectSession
+          try {
+            const remote = await apiFetch<{ id: string; document: unknown; document_version: number; editorial_revision: number }>('/editorial-projects/open', {
+              method: 'POST', body: JSON.stringify({ deliveryId: delivery.data }),
+            })
+            project = { ...remote, document: projectDocumentSchema.parse(remote.document) }
+          } catch (error) {
+            if (!cached || !(error instanceof ApiClientError) || !['network', 'timeout'].includes(error.kind)) throw error
+            project = cached
+          }
+          const old = useProjectSessionStore.getState().project
+          if (old && old.id !== project.id) await new ProjectRepository().save(captureProjectDocument(old) ?? old, true)
+          setDeliveryId(delivery.data); setAssets([])
+          if (cached?.pending && cached.document_version !== project.document_version) {
+            setConflict({ server: project, local: cached }); setPayload(next); return
+          }
+          if (cached?.pending) project = cached
+          activate(project, next)
+          if (event.source instanceof Window) event.source.postMessage({ type: 'editor-prefill-received', correlationId: next.correlation_id, revision: next.revision ?? 1 }, { targetOrigin: event.origin })
+        } catch (error) { setStatusMessage(`Falha ao abrir: ${error instanceof Error ? error.message : 'erro desconhecido'}`) }
+      })()
     }
     window.addEventListener('message', receive)
     window.opener?.postMessage({ type: 'design-system-ready' }, window.location.origin)
     return () => window.removeEventListener('message', receive)
   }, [])
 
+  useEffect(() => {
+    if (!deliveryId) return
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(() => { void cacheCurrent().catch(() => undefined) }, 600) }
+    const subscriptions = [useEditorStore.subscribe(schedule), useDecorStore.subscribe(schedule), useSeriesStore.subscribe(schedule)]
+    return () => { clearTimeout(timer); subscriptions.forEach(unsubscribe => unsubscribe()) }
+  }, [deliveryId, cacheCurrent])
+
+  useEffect(() => {
+    if (!deliveryId || !session.current) return
+    const timer = setTimeout(() => { void cacheCurrent().catch(() => undefined) }, 600)
+    return () => clearTimeout(timer)
+  }, [copy, deliveryId, cacheCurrent])
+
   if (!payload || !window.opener) return null
 
-  const projectId = activeProject?.id ?? payload.design_project_id ?? payload.correlation_id
-  const apiBase = (import.meta.env.VITE_API_URL ?? '/api').replace(/\/+$/u, '')
+  const projectId = payload.design_project_id ?? payload.correlation_id
 
   const handleUpload = async (fileList: FileList | null) => {
-    if (!fileList || fileList.length === 0) return
+    if (!fileList || fileList.length === 0 || !deliveryId || !payload.revision) return
     const files = Array.from(fileList).slice(0, 10)
     setUploading(true)
     setStatusMessage('Enviando arte para o storage verificado…')
@@ -125,14 +192,10 @@ export function CreativeBridgeListener() {
         order: assets.length + index + 1,
         dataBase64: await readAsBase64(file),
       })))
-      const response = await fetch(`${apiBase}/creative-uploads`, {
+      const body = await apiFetch<{ assets?: unknown; error?: string }>('/creative-uploads', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ files: payloadFiles }),
+        body: JSON.stringify({ deliveryId, projectId, revision: payload.revision, files: payloadFiles }),
       })
-      const body = await response.json().catch(() => ({})) as { assets?: unknown; error?: string }
-      if (!response.ok) throw new Error(body.error ?? 'Falha no upload verificado.')
       const parsedAssets = z.array(VerifiedAsset).parse(body.assets)
       setAssets((current) => [...current, ...parsedAssets])
       setStatusMessage(`${parsedAssets.length} arquivo(s) verificados no servidor.`)
@@ -143,8 +206,8 @@ export function CreativeBridgeListener() {
     }
   }
 
-  const handleSendReturn = () => {
-    if (assets.length === 0) return
+  const handleSendReturn = async () => {
+    if (assets.length === 0 || !await saveRemote()) return
     window.opener?.postMessage(
       {
         type: 'editor-return',
@@ -165,21 +228,26 @@ export function CreativeBridgeListener() {
   return (
     <aside className="creative-bridge-return" aria-label="Retorno para o Prospector">
       <strong>Retornar ao Prospector (rev {payload.revision ?? 1})</strong>
+      {conflict && <div role="alert">Há uma versão local pendente e uma versão mais recente no servidor.
+        <button type="button" onClick={() => { activate(conflict.server, payload); setConflict(null) }}>Abrir versão do servidor</button>
+        <button type="button" onClick={() => { activate({ ...conflict.local, document_version: conflict.server.document_version, pending: true }, payload); setConflict(null) }}>Manter versão local para salvar</button>
+      </div>}
+      <button type="button" disabled={saving || !!conflict} onClick={() => void saveRemote()}>Salvar projeto</button>
       {payload.source_references.length > 0 && (
         <small>{payload.source_references.length} fonte(s) vinculada(s) · {payload.slide_structure.length} slide(s)</small>
       )}
       <label>
         Arquivos exportados (upload verificado, sem digitar referência)
-        <input type="file" multiple accept="image/png,image/jpeg,image/webp" disabled={uploading} onChange={(event) => void handleUpload(event.target.files)} />
+        <input type="file" multiple accept="image/png,image/jpeg,image/webp" disabled={uploading || !!conflict} onChange={(event) => void handleUpload(event.target.files)} />
       </label>
       {assets.length > 0 && (
         <small>{assets.map((asset) => `#${asset.order} ${asset.filename} (${asset.width}x${asset.height}, ${(asset.sizeBytes / 1024).toFixed(0)} kB)`).join(' · ')}</small>
       )}
       <label>
         Legenda / copy final
-        <textarea value={copy} onChange={(event) => setCopy(event.target.value)} rows={3} />
+        <textarea value={copy} onChange={(event) => { copyRef.current = event.target.value; setCopy(event.target.value) }} rows={3} />
       </label>
-      <button type="button" disabled={assets.length === 0 || uploading} onClick={handleSendReturn}>
+      <button type="button" disabled={assets.length === 0 || uploading || saving || !!conflict} onClick={() => void handleSendReturn()}>
         Enviar manifesto e copy
       </button>
       {statusMessage && <small role="status">{statusMessage}</small>}

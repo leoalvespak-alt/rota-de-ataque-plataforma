@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { SlotBrief } from '@plataforma/shared'
+import { extractFactualPacket } from '@plataforma/shared'
 import { buildSlotPrompt, composeSlotDecision } from './slot-job.js'
 
 const brief: SlotBrief = {
@@ -113,29 +114,15 @@ describe('slot-job', () => {
   })
 
   it('aceita copy aderente ao pacote factual e embute o pacote no prompt', async () => {
-    const packet = {
-      schemaVersion: 'factual-packet.v1' as const,
+    const packet = extractFactualPacket({
+      title: 'Edital PM-MG com 90 vagas',
+      body: 'Inscrições até 20/01/2027.',
       sourceUrl: 'https://www.pm.mg.gov.br/edital',
       sourceName: 'PM MG',
       publishedAt: '2026-12-18T10:00:00.000Z',
       collectedAt: '2026-12-19T10:00:00.000Z',
-      contentHash: null,
-      uf: 'MG',
-      orgao: null,
-      banca: null,
-      cargo: null,
-      vagasImediatas: 90,
-      cadastroReserva: null,
-      fase: 'edital_publicado' as const,
-      isRectification: false,
-      remuneracao: null,
-      taxa: null,
-      prazos: ['20/01/2027'],
-      claims: [],
-      unknownFields: [],
-      conflicts: [],
-      requiresHumanReview: false,
-    }
+      contentHash: 'a'.repeat(64),
+    })
     const [_, userMessage] = buildSlotPrompt(brief, packet)
     expect(userMessage?.content).toContain('"vagasImediatas":90')
     const chat = vi.fn().mockResolvedValue({

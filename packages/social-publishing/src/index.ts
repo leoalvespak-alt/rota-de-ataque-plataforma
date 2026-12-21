@@ -7,6 +7,8 @@ export interface ApprovedPublication {
   imageUrls?: string[]
   approvedBy: string
   externalAccountId?: string
+  format?: string
+  onContainerCreated?: (id: string) => Promise<void>
   idempotencyKey?: string
 }
 
@@ -118,8 +120,23 @@ export class MetaSocialPublisher {
     private readonly requester: Requester = fetch,
   ) {}
 
+  isAccountConfigured(channel: SocialChannel, remoteId: string): boolean {
+    return Boolean(remoteId && remoteId === (channel === 'instagram' ? this.config.instagramAccountId : this.config.threadsUserId)
+      && (channel !== 'threads' || this.config.threadsEnabled))
+  }
+
   async publish(publication: ApprovedPublication): Promise<PublicationResult> {
     assertApproved(publication)
+    if (publication.channel === 'instagram' || publication.channel === 'threads') {
+      const configured = publication.channel === 'instagram' ? this.config.instagramAccountId : this.config.threadsUserId
+      if (!configured || !publication.externalAccountId || configured !== publication.externalAccountId) {
+        return { channel: publication.channel, status: 'disabled', externalId: null, error: 'Conta remota não corresponde à configuração verificada', attempts: 0 }
+      }
+      const count = publication.imageUrls?.length ?? (publication.imageUrl ? 1 : 0)
+      const valid = publication.channel === 'threads' ? publication.format === 'threads_text' && count === 0
+        : (publication.format === 'instagram_feed' && count === 1) || (publication.format === 'instagram_carousel' && count >= 2 && count <= 10)
+      if (!valid) return { channel: publication.channel, status: 'disabled', externalId: null, error: 'Formato sem capacidade verificada para a mídia', attempts: 0 }
+    }
     if (publication.channel === 'instagram') return this.publishInstagram(publication)
     if (publication.channel === 'threads') return this.publishThreads(publication)
     return {
@@ -154,7 +171,9 @@ export class MetaSocialPublisher {
    * Leitura autenticada das últimas publicações do canal. Usada pela reconciliação
    * de resultado incerto: nunca escreve, nunca publica.
    */
-  async recentPosts(channel: SocialChannel, limit = 25): Promise<RecentPost[]> {
+  async recentPosts(channel: SocialChannel, limit = 25, externalAccountId?: string): Promise<RecentPost[]> {
+    const configured = channel === 'instagram' ? this.config.instagramAccountId : this.config.threadsUserId
+    if (!externalAccountId || externalAccountId !== configured) throw new Error('Conta remota divergente da configuração verificada')
     const safeLimit = Math.min(Math.max(1, Math.trunc(limit)), 50)
     const root = channel === 'instagram'
       ? (this.config.instagramAccountId
@@ -262,6 +281,7 @@ export class MetaSocialPublisher {
           attempts: totalAttempts,
         }
       }
+      await publication.onContainerCreated?.(carouselData.id)
       return publishContainerOnce(
         this.requester,
         `${root}/media_publish`,
@@ -298,6 +318,7 @@ export class MetaSocialPublisher {
         attempts: container.attempts,
       }
     }
+    await publication.onContainerCreated?.(containerData.id)
     return publishContainerOnce(
       this.requester,
       `${root}/media_publish`,
@@ -338,6 +359,7 @@ export class MetaSocialPublisher {
         attempts: container.attempts,
       }
     }
+    await publication.onContainerCreated?.(containerData.id)
     return publishContainerOnce(
       this.requester,
       `${root}/threads_publish`,

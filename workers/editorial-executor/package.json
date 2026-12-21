@@ -17,6 +17,9 @@
     "@plataforma/task-runtime": "workspace:*",
     "@plataforma/worker-content-item-orchestrator": "workspace:*",
     "@plataforma/worker-news-radar": "workspace:*",
+    "minio": "^8.0.7",
+    "playwright": "1.62.1",
+    "sharp": "^0.35.3",
     "tsx": "4.23.5"
   },
   "devDependencies": {

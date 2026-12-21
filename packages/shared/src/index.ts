@@ -14,6 +14,8 @@ export * from "./budget-gate.js";
 export * from "./queue-names.js";
 export * from "./editorial-lifecycle.js";
 export * from "./factual-packet.js";
+export * from "./editorial-project.js";
+export * from "./editorial-time.js";
 
 export const ActionTypeSchema = z.enum([
   "follow",

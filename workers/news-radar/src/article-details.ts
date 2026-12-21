@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { RADAR_SOURCE_DEFINITIONS, parseArticleDetails, type ArticleDetails, type RadarSourceDefinition } from './sources.js'
 import type { NewsSource } from './index.js'
+import { fetchPdfEvidence } from './pdf-extraction.js'
 
 export const ARTICLE_DETAILS_PARSER_VERSION = 'article-details-v1'
 const MAX_ARTICLE_RESPONSE_BYTES = 4 * 1024 * 1024
@@ -182,6 +183,13 @@ export async function fetchArticleDetails(
 
     const html = new TextDecoder('utf-8').decode(await readLimitedResponse(response, MAX_ARTICLE_RESPONSE_BYTES))
     const details = normalizeDetails(sourceDefinition, html, target.title)
+    if (process.env.RADAR_PDF_EXTRACTION_ENABLED === 'true') {
+      const pdf = details.attachments.find(url => /\.pdf(?:$|\?)/iu.test(url))
+      if (pdf) {
+        const evidence = await fetchPdfEvidence(pdf, new URL(source.url).origin, signal)
+        details.content = [details.content, evidence].filter(Boolean).join('\n').slice(0, MAX_ARTICLE_CONTENT_CHARS)
+      }
+    }
     return {
       ok: true,
       status: 200,

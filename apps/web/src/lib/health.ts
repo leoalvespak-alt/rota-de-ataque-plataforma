@@ -1,7 +1,7 @@
 import { createDatabase, editorialTable } from '@plataforma/db'
 
 const HEARTBEAT_MAX_AGE_SECONDS = 90
-export const DEFAULT_EXPECTED_MIGRATION = '0059_publication_attempts'
+export const DEFAULT_EXPECTED_MIGRATION = '0061_editorial_workflow_safety'
 type ComponentStatus = 'ok' | 'error' | 'unavailable'
 export interface TaskRuntimeHealth {
   runs: { accepted: number; running: number; retryScheduled: number; failedLast24h: number; overdue: number; staleRunning: number }
@@ -159,7 +159,13 @@ export async function operationalHealth(): Promise<HealthPayload> {
   if (!pool) return makePayload({ ok: false, service: 'web', status: 'unavailable', operational: emptyOperational })
   try {
     const [result, taskRuntime] = await Promise.all([pool.query<{ worker_name: string; enabled: boolean; state: string | null; last_beat_at: string | null }>(`SELECT ws.worker_name, ws.enabled, heartbeat.state, heartbeat.last_beat_at::text
-      FROM worker_settings ws
+      FROM (
+        SELECT worker_name,enabled FROM worker_settings
+        UNION ALL
+        SELECT 'editorial-executor',true
+        WHERE NOT EXISTS (SELECT 1 FROM worker_settings WHERE worker_name='editorial-executor')
+          AND EXISTS (SELECT 1 FROM ${editorialTable('task_runtime_meta')} WHERE key='editorial-executor' AND used_at IS NOT NULL)
+      ) ws
       LEFT JOIN LATERAL (SELECT state, last_beat_at FROM worker_heartbeats WHERE worker = ws.worker_name ORDER BY last_beat_at DESC LIMIT 1) heartbeat ON true
       ORDER BY ws.worker_name`), taskRuntimeHealth(pool)])
     const fresh = (row: typeof result.rows[number]) => Boolean(row.last_beat_at && Date.now() - new Date(row.last_beat_at).getTime() <= HEARTBEAT_MAX_AGE_SECONDS * 1_000)

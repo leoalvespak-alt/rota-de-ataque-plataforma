@@ -33,58 +33,58 @@ const item1 = {
 }
 const item2 = { ...item1, id: '33333333-3333-4333-8333-333333333332', position: 2, hook_strategy: 'Hook 2' }
 
+function makePool(states: string[] = []) {
+  const client = { query: vi.fn().mockResolvedValue({ rows: [], rowCount: 0 }), release: vi.fn() }
+  const query = vi.fn(async (sql: string) => {
+    if (sql.includes('SELECT id, title, status')) return { rows: [plan] }
+    if (sql.includes('SELECT status FROM editorial.generation_jobs')) return { rows: [{ status: states.shift() ?? 'active' }] }
+    if (sql.includes('SELECT pi.id')) return { rows: [item1, item2] }
+    return { rows: [], rowCount: 0 }
+  })
+  return { query, connect: vi.fn().mockResolvedValue(client), client }
+}
+
 describe('editorial-batch.15day task handler', () => {
-  it('processes all plan items, persists checkpoints, and emits completion event', async () => {
-    const query = vi.fn()
-      .mockResolvedValueOnce({ rows: [plan] }) // select plan
-      .mockResolvedValueOnce({ rows: [{ status: 'pending' }] }) // select job status
-      .mockResolvedValueOnce({ rows: [] }) // update job active
-      .mockResolvedValueOnce({ rows: [] }) // update plan generating
-      .mockResolvedValueOnce({ rows: [item1, item2] }) // select plan items
-      .mockResolvedValueOnce({ rows: [{ status: 'active' }] }) // check job before item1
-      .mockResolvedValueOnce({ rows: [{ status: 'active' }] }) // check job before item2
-      .mockResolvedValueOnce({ rows: [] }) // update job completed
-      .mockResolvedValueOnce({ rows: [] }) // update plan ready_for_review
-
-    const processPlanItem = vi.fn()
-      .mockResolvedValueOnce('content-1')
-      .mockResolvedValueOnce('content-2')
-
+  it('queues items and leaves the batch active until rendering finishes', async () => {
+    const pool = makePool()
+    const processPlanItem = vi.fn().mockResolvedValueOnce('creative-1').mockResolvedValueOnce('creative-2')
     const ctx = makeContext()
-    const handler = createEditorialBatchTaskHandler({ query } as never, { processPlanItem })
+    const handler = createEditorialBatchTaskHandler(pool as never, { processPlanItem })
     const req = makeTaskRequest('editorial-batch.15day', { planId: plan.id, generationJobId: 'job-1' }, { occurrenceKey: `plan:${plan.id}` })
     const outcome = await handler(req, ctx)
-
     expect(processPlanItem).toHaveBeenCalledTimes(2)
     expect(ctx.saved).toHaveLength(2)
-    expect(outcome.result).toMatchObject({ ok: true, status: 'completed', totalItems: 2, processedCount: 2, failedCount: 0 })
-    expect(outcome.events?.[0]).toMatchObject({ eventType: 'editorial-batch.completed' })
+    expect(outcome.result).toMatchObject({ ok: true, status: 'active', totalItems: 2, processedCount: 2, failedCount: 0 })
+    expect(outcome.events?.[0]).toMatchObject({ eventType: 'editorial-batch.queued' })
+    expect(pool.connect).toHaveBeenCalledOnce()
   })
 
-  it('resumes from checkpoint without reprocessing completed items and records partial failure', async () => {
-    const query = vi.fn()
-      .mockResolvedValueOnce({ rows: [plan] })
-      .mockResolvedValueOnce({ rows: [] }) // update plan generating
-      .mockResolvedValueOnce({ rows: [item1, item2] })
-      .mockResolvedValueOnce({ rows: [] }) // update plan needs_review
-
+  it('resumes a checkpoint and records a failed item', async () => {
+    const pool = makePool()
     const processPlanItem = vi.fn().mockRejectedValueOnce(new Error('boom item 2'))
     const ctx = makeContext({ planId: plan.id, processedItemIds: [item1.id], failedItems: [], lastPosition: 1 })
-    const handler = createEditorialBatchTaskHandler({ query } as never, { processPlanItem })
-    const req = makeTaskRequest('editorial-batch.15day', { planId: plan.id }, { occurrenceKey: `plan:${plan.id}` })
+    const handler = createEditorialBatchTaskHandler(pool as never, { processPlanItem })
+    const req = makeTaskRequest('editorial-batch.15day', { planId: plan.id, generationJobId: 'job-1' }, { occurrenceKey: `plan:${plan.id}` })
     const outcome = await handler(req, ctx)
-
-    expect(processPlanItem).toHaveBeenCalledTimes(1)
+    expect(processPlanItem).toHaveBeenCalledOnce()
     expect(processPlanItem).toHaveBeenCalledWith(expect.objectContaining({ item: item2 }))
-    expect(outcome.result).toMatchObject({ ok: true, processedCount: 1, failedCount: 1 })
+    expect(outcome.result).toMatchObject({ ok: false, status: 'failed', processedCount: 1, failedCount: 1 })
+    expect(pool.connect).not.toHaveBeenCalled()
+  })
+
+  it('stops when a running batch is paused', async () => {
+    const pool = makePool(['active','paused'])
+    const processPlanItem = vi.fn()
+    const handler = createEditorialBatchTaskHandler(pool as never, { processPlanItem })
+    const req = makeTaskRequest('editorial-batch.15day', { planId: plan.id, generationJobId: 'job-1' }, { occurrenceKey: `plan:${plan.id}` })
+    expect((await handler(req, makeContext())).result).toMatchObject({ status: 'paused', processedCount: 0 })
+    expect(processPlanItem).not.toHaveBeenCalled()
   })
 
   it('stops cleanly when no approved plan exists', async () => {
     const query = vi.fn().mockResolvedValueOnce({ rows: [] })
-    const ctx = makeContext()
     const handler = createEditorialBatchTaskHandler({ query } as never)
     const req = makeTaskRequest('editorial-batch.15day', {}, { scheduleTime: new Date().toISOString() })
-    const outcome = await handler(req, ctx)
-    expect(outcome.result).toMatchObject({ ok: true, skipped: true, reason: 'no_approved_plan' })
+    expect((await handler(req, makeContext())).result).toMatchObject({ ok: true, skipped: true, reason: 'no_approved_plan' })
   })
 })

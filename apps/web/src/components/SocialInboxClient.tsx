@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { appPath } from '@/lib/base-path'
+import { SocialInboxActions, type InboxActionData } from './SocialInboxActions'
 
 type InboxStatus = 'pending_triage' | 'needs_human_review' | 'triaged' | 'resolved' | 'expired'
-type InboxEvent = {
+type InboxEvent = InboxActionData & {
   id: string
   channel: string
   eventKind: 'comment' | 'direct_message'
@@ -33,7 +34,11 @@ function formatDate(value: string | null) {
 }
 
 function replyWindowLabel(event: InboxEvent) {
-  if (event.eventKind === 'direct_message') return 'Prazo de resposta não calculado; envio bloqueado.'
+  if (event.eventKind === 'direct_message') {
+    if (!event.providerEventAt) return 'Prazo de resposta indisponível.'
+    const expires = new Date(Date.parse(event.providerEventAt) + 86400000)
+    return expires.getTime() > Date.now() ? `Janela padrão até ${formatDate(expires.toISOString())}` : 'Janela padrão encerrada'
+  }
   if (!event.replyWindowExpiresAt) return 'Prazo de resposta não disponível; envio bloqueado.'
   return Date.parse(event.replyWindowExpiresAt) > Date.now()
     ? `Resposta privada permitida até ${formatDate(event.replyWindowExpiresAt)}`
@@ -95,8 +100,8 @@ export function SocialInboxClient() {
     </header>
 
     <section className="social-inbox-notice" aria-label="Estado da triagem">
-      <strong>Triagem automática aguarda a credencial JEV.</strong>
-      <span>Itens novos ficam para revisão humana. Esta tela não envia respostas.</span>
+      <strong>Triagem humana</strong>
+      <span>Respostas dependem da permissão da conta e da janela vigente.</span>
     </section>
 
     <section className="social-inbox-toolbar" aria-label="Filtros da inbox">
@@ -127,6 +132,7 @@ export function SocialInboxClient() {
           {event.redacted && <p className="social-inbox-meta">O conteúdo pessoal expirou e foi removido.</p>}
           {event.triageReason === 'jev_credential_pending' && <p className="social-inbox-meta">Revisão manual aguardando a credencial JEV.</p>}
           <p className="social-inbox-window">{replyWindowLabel(event)}</p>
+          {!event.redacted && <SocialInboxActions key={event.version} event={event} refresh={() => setRefreshKey(v => v + 1)} />}
         </article>)}
       </section>}
 

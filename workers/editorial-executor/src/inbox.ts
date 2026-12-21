@@ -53,6 +53,7 @@ export function createInboxRetentionCleanupTaskHandler(pool: InboxSqlPool): Task
          )
          UPDATE editorial.social_inbox_events event
          SET text_content=NULL, sender_external_id=NULL, media_external_id=NULL, parent_external_id=NULL,
+             operator_notes='[]'::jsonb, reply_draft=NULL, operator_id=NULL, reply_requested_by=NULL,
              content_type='unknown', content_truncated=false, redacted_at=now(), updated_at=now(),
              status=CASE WHEN event.status IN ('pending_triage','needs_human_review') THEN 'expired' ELSE event.status END,
              triage_reason=CASE WHEN event.status IN ('pending_triage','needs_human_review') THEN 'personal_data_retention_expired' ELSE event.triage_reason END

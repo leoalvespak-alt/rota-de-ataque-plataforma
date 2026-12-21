@@ -77,7 +77,57 @@ else
   fi
 fi
 
-if [[ "$EXECUTOR_MANAGED" == "true" ]] && sudo -n systemctl is-active --quiet "$EXECUTOR_UNIT" 2>/dev/null; then
+PREVIOUS_TAG=""
+PREVIOUS_EXECUTOR_ACTIVE=false
+PROMOTION_STARTED=false
+EXECUTOR_ENV_CHANGED=false
+BACKUP_ENV="$(mktemp)"
+chmod 0600 "$BACKUP_ENV"
+if sudo -n test -f "$EXECUTOR_ENV_FILE"; then
+  sudo -n cat "$EXECUTOR_ENV_FILE" > "$BACKUP_ENV"
+fi
+if sudo -n systemctl is-active --quiet "$EXECUTOR_UNIT" 2>/dev/null; then
+  PREVIOUS_EXECUTOR_ACTIVE=true
+fi
+previous_container="$("${COMPOSE[@]}" ps -q prospector-web | head -n 1)"
+if [[ -n "$previous_container" ]]; then
+  previous_image="$(docker inspect --format '{{.Config.Image}}' "$previous_container")"
+  candidate="${previous_image##*:}"
+  if [[ "$candidate" =~ ^[0-9a-fA-F]{7,40}$ ]]; then PREVIOUS_TAG="$candidate"; fi
+fi
+
+recover_on_failure() {
+  local rc=$?
+  trap - EXIT
+  set +e
+  if (( rc != 0 )); then
+    echo "Deploy failed; attempting recovery of the previous release." >&2
+    if [[ "$PROMOTION_STARTED" == "true" ]]; then
+      if [[ -n "$PREVIOUS_TAG" ]]; then
+        IMAGE_TAG="$PREVIOUS_TAG" RELEASE_ID="$PREVIOUS_TAG" "${COMPOSE[@]}" up -d --no-build --no-deps prospector-web design-api design-web editorial-caddy ||
+          echo "Previous stack could not be restored; operator action required." >&2
+      else
+        echo "Previous immutable tag unavailable; stack recovery requires operator action." >&2
+      fi
+    fi
+    if [[ "$EXECUTOR_ENV_CHANGED" == "true" ]]; then
+      if [[ -s "$BACKUP_ENV" ]]; then
+        sudo -n install -m 0644 "$BACKUP_ENV" "$EXECUTOR_ENV_FILE" ||
+          echo "Executor environment recovery failed." >&2
+      else
+        echo "Previous executor environment unavailable; inspect systemd configuration." >&2
+      fi
+    fi
+    if [[ "$PREVIOUS_EXECUTOR_ACTIVE" == "true" ]]; then
+      sudo -n systemctl restart "$EXECUTOR_UNIT" || echo "Previous executor could not be restarted." >&2
+    fi
+  fi
+  rm -f -- "$BACKUP_ENV"
+  exit "$rc"
+}
+trap recover_on_failure EXIT
+
+if [[ "$EXECUTOR_MANAGED" == "true" && "$PREVIOUS_EXECUTOR_ACTIVE" == "true" ]]; then
   echo "--- Stopping the systemd executor before migrations ---"
   sudo -n systemctl stop "$EXECUTOR_UNIT"
 fi
@@ -89,6 +139,7 @@ echo "--- Running Design System migrations ---"
 "${COMPOSE[@]}" run --rm --no-deps design-migrate
 
 echo "--- Promoting the production stack ---"
+PROMOTION_STARTED=true
 "${COMPOSE[@]}" up -d --no-build --no-deps prospector-web design-api design-web editorial-caddy
 
 wait_for_health() {
@@ -117,9 +168,14 @@ wait_for_health "http://127.0.0.1:8080/api/ready"
 if [[ "$EXECUTOR_MANAGED" == "true" ]]; then
   echo "--- Installing and starting the systemd editorial executor ---"
   sudo -n install -d -m 0755 /etc/rota-editorial
-  printf 'IMAGE_TAG=%s\n' "$TAG" | sudo -n tee "$EXECUTOR_ENV_FILE.tmp" >/dev/null
+  for setting in "$ROOT_DIR" "$ENV_FILE" "$COMPOSE_FILE" "$COMPOSE_OVERRIDE_FILE" "$PROJECT_NAME"; do
+    [[ "$setting" != *$'\n'* && "$setting" != *$'\r'* && "$setting" != *'"'* && "$setting" != *'\\'* ]] || fail "unsupported character in executor path or project name"
+  done
+  printf 'IMAGE_TAG=%s\nROTA_EDITORIAL_ROOT="%s"\nROTA_EDITORIAL_ENV_FILE="%s"\nROTA_EDITORIAL_COMPOSE_FILE="%s"\nROTA_EDITORIAL_COMPOSE_OVERRIDE_FILE="%s"\nROTA_EDITORIAL_PROJECT_NAME="%s"\n' \
+    "$TAG" "$ROOT_DIR" "$ENV_FILE" "$COMPOSE_FILE" "$COMPOSE_OVERRIDE_FILE" "$PROJECT_NAME" | sudo -n tee "$EXECUTOR_ENV_FILE.tmp" >/dev/null
   sudo -n chmod 0644 "$EXECUTOR_ENV_FILE.tmp"
   sudo -n mv "$EXECUTOR_ENV_FILE.tmp" "$EXECUTOR_ENV_FILE"
+  EXECUTOR_ENV_CHANGED=true
   sudo -n install -m 0644 "$ROOT_DIR/deploy/systemd/rota-editorial-executor.service" "$EXECUTOR_SYSTEMD_FILE"
   sudo -n systemctl daemon-reload
   sudo -n systemctl enable --now "$EXECUTOR_UNIT"

@@ -3,6 +3,7 @@ import { makeTaskRequest, type TaskExecutionContext } from '@plataforma/task-run
 
 vi.mock('@plataforma/worker-content-item-orchestrator', () => ({
   composeSlotDecision: vi.fn(),
+  loadSlotLlmConfig: vi.fn(() => null),
 }))
 
 import { composeSlotDecision } from '@plataforma/worker-content-item-orchestrator'
