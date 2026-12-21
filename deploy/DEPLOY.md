@@ -69,7 +69,7 @@ No WSL2, a partir deste checkout, rode:
 bash ./deploy/build-and-deploy-editorial-local.sh
 ```
 
-O script cria uma tag hexadecimal a partir do commit e das mudanças locais, compila as quatro imagens no Docker do WSL2 sem enviá-las ao GHCR, executa as migrations e promove os serviços com o overlay do banco editorial compartilhado. Ele usa `docker/.env.phase7.local`, que deve conter `DEEPSEEK_API_KEY_DESIGN_SYSTEM` junto das demais variáveis protegidas. O resumo informa a tag e o resultado dos healthchecks.
+O script cria uma tag hexadecimal a partir do commit e do hash de origem, compila as cinco imagens no Docker do WSL2 sem enviá-las ao GHCR, executa as migrations e promove os serviços com o overlay do banco editorial compartilhado. Ele usa `docker/.env.phase7.local`, que deve conter `DEEPSEEK_API_KEY_DESIGN_SYSTEM` junto das demais variáveis protegidas. O resumo informa a tag e o resultado dos healthchecks.
 
 ## Validação pública
 
@@ -105,3 +105,9 @@ deve usar o hostname público do túnel Cloudflare já ativo.
 O workflow prevê cinco artefatos, Design web, Design API, Prospector web, migrations e executor editorial. O script `deploy-editorial-production-local.sh` usa a configuração compartilhada e tenta restaurar a tag anterior e o ambiente do executor em caso de falha. A unidade systemd lê a raiz configurada em `ROTA_EDITORIAL_ROOT`.
 
 Antes da janela autorizada, confira o banco compartilhado, a role, a posse das relações e o ledger de migrations. Faça backup dos dois bancos e dos ativos e ensaie a restauração. As migrations 0060 e 0061 foram verificadas em banco descartável. A recuperação da infraestrutura ainda requer ensaio no ambiente de destino. Consulte o [registro de execução](../docs/EXECUCAO-CORRECAO-POS-AUDITORIA-EGM-2026-12-20.md).
+
+### Registro da release de 20/12/2026
+
+A release local `472cf6b8650d87997c39d789`, baseada no commit `472cf6b8650d`, foi ativada após os jobs do GitHub Actions encerrarem sem etapas. Os backups dos bancos foram conferidos com `pg_restore --list`. A migração 0060 precisou de leitura temporária da tabela histórica `design.editorial_theses_legacy`; o acesso foi revogado após sua aplicação. Para a 0061, a posse de `editorial.social_inbox_events` foi transferida temporariamente à role de migration e restaurada ao proprietário original, com os privilégios de aplicação e leitura conferidos.
+
+Os endpoints públicos de prontidão de Design e Prospector responderam com as migrations esperadas. O executor ficou ativo na tag nova. Um contêiner do executor anterior, remanescente de uma tentativa interrompida, foi parado após confirmar sua tag. Em futuras interrupções, confira se há contêineres avulsos de `docker compose run` antes de iniciar outro executor.

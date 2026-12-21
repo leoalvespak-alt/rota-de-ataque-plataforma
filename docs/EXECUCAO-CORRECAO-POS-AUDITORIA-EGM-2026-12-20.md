@@ -65,3 +65,9 @@ O workflow de release contempla Design web, Design API, Prospector web, migratio
 - Foram consultados o índice e os documentos de Prospector, Design, arquitetura unificada, operação orgânica e deploy. Foram atualizados o índice, esses documentos, a arquitetura do repositório, o deploy e este registro.
 
 Plano de referência em [Docs](../../Docs/PLANO-CORRECAO-POS-AUDITORIA-EGM-2026-12-20.md).
+
+## Release em produção
+
+O commit `472cf6b8650d` foi enviado à `main`. Os jobs do GitHub Actions encerraram sem etapas, e a release `472cf6b8650d87997c39d789` foi construída e ativada no WSL2 pelo procedimento local. As migrations 0060 e 0061 foram aplicadas após ajustes temporários de acesso e posse, restaurados ao fim da operação. Os endpoints públicos de prontidão responderam com sucesso e o executor ficou ativo na nova tag. O procedimento e a limpeza do executor anterior estão registrados em [DEPLOY](../deploy/DEPLOY.md).
+
+O navegador confirmou as páginas públicas de entrada. O aceite autenticado em produção, os envios externos e a observação de sete dias continuam pendentes.
