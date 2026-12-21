@@ -111,3 +111,9 @@ Antes da janela autorizada, confira o banco compartilhado, a role, a posse das r
 A release local `472cf6b8650d87997c39d789`, baseada no commit `472cf6b8650d`, foi ativada após os jobs do GitHub Actions encerrarem sem etapas. Os backups dos bancos foram conferidos com `pg_restore --list`. A migração 0060 precisou de leitura temporária da tabela histórica `design.editorial_theses_legacy`; o acesso foi revogado após sua aplicação. Para a 0061, a posse de `editorial.social_inbox_events` foi transferida temporariamente à role de migration e restaurada ao proprietário original, com os privilégios de aplicação e leitura conferidos.
 
 Os endpoints públicos de prontidão de Design e Prospector responderam com as migrations esperadas. O executor ficou ativo na tag nova. Um contêiner do executor anterior, remanescente de uma tentativa interrompida, foi parado após confirmar sua tag. Em futuras interrupções, confira se há contêineres avulsos de `docker compose run` antes de iniciar outro executor.
+
+### Registro da release de 21/12/2026
+
+A release `285b57003b05e3b0c44298fc` foi ativada pelo script local depois que o job de build do GitHub Actions encerrou com zero etapas. O Docker recebeu como contexto os arquivos versionados do commit `285b57003b05`. O roteiro manteve o deploy no WSL2 e executou as migrations de rotina. O ledger de prontidão continuou em `0061_editorial_workflow_safety`.
+
+Design e Prospector passaram nos quatro endpoints públicos de saúde, e um único executor ficou ativo na mesma tag. O [runbook da Inbox Meta](../docs/runbooks/meta-social-inbox.md) registra os ensaios da integração e os bloqueios de credenciais.
