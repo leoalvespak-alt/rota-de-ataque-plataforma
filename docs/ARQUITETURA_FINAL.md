@@ -36,7 +36,7 @@ O código local da Etapa 10 recebe comentários e mensagens do Instagram em `/pr
 
 `/prospector/inbox` exige operador. Sem JEV, o executor mantém cada item em revisão humana; esse caminho não envia Direct nem resposta pública. `0050_meta_inbox_events` define retenção de texto e IDs pessoais por 30 dias e da linha de deduplicação por 180 dias. A agenda de expurgo nasce desativada.
 
-O schema e a API da Inbox estão no database e na release ativos; não há evento persistido. A inscrição do webhook, os segredos de Meta, a agenda de retenção e qualquer envio seguem desligados até a credencial JEV, os receipts dos canais e os ensaios funcionais estarem validados.
+O schema e a API da Inbox estão no banco e na release ativos. O [runbook da Inbox Meta](runbooks/meta-social-inbox.md) registra as verificações do endpoint público, das credenciais, da assinatura de aplicativo e das flags. O executor mantém a revisão humana e o Direct requer aprovação de operador, conta autorizada e janela de 24 horas. Com Facebook Login, os fluxos de Direct e de métricas do Instagram usam a Graph API do Facebook e a credencial de Página.
 
 ## Integrações externas
 

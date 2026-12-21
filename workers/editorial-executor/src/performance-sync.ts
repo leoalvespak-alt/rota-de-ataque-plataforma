@@ -1,11 +1,13 @@
 import type { Pool } from 'pg'
 import type { TaskHandler } from '@plataforma/task-runtime'
+import { instagramGraphConfig } from './instagram-graph.js'
 
 type MetricRow = { id: string; account_id: string; external_id: string; revision: number; channel: string;
   meta_ig_user_id: string | null; published_at: Date | null }
 
 export function createPerformanceSyncTaskHandler(pool: Pool, requester: typeof fetch = fetch): TaskHandler {
   return async (_request, context) => {
+    const graph = instagramGraphConfig()
     let cursor = typeof context.checkpoint?.cursor === 'string' ? context.checkpoint.cursor : ''
     let processed = 0
     for (;;) {
@@ -18,12 +20,15 @@ export function createPerformanceSyncTaskHandler(pool: Pool, requester: typeof f
         if (context.signal.aborted) throw new Error('performance_sync_aborted')
         let status: 'ready' | 'permission_missing' | 'unavailable' = 'permission_missing'
         let metrics: Record<string, number> | null = null, reason: string | null = 'account_or_permission_unverified'
-        const token = process.env.META_INSTAGRAM_ACCESS_TOKEN
-        if (row.channel === 'instagram' && token && row.meta_ig_user_id && row.meta_ig_user_id === process.env.META_INSTAGRAM_ACCOUNT_ID) {
+        if (row.channel === 'instagram' && graph && row.meta_ig_user_id === graph.accountId) {
           try {
-            const url = new URL(`https://graph.instagram.com/${process.env.META_API_VERSION || 'v26.0'}/${encodeURIComponent(row.external_id)}/insights`)
+            const url = new URL(`${graph.baseUrl}/${graph.version}/${encodeURIComponent(row.external_id)}/insights`)
             url.searchParams.set('metric','reach,saved,shares,total_interactions')
-            const response = await requester(url, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) })
+            const response = await requester(url, {
+              headers: { authorization: `Bearer ${graph.token}` },
+              signal: AbortSignal.timeout(15000),
+              redirect: 'error',
+            })
             const data = await response.json() as { data?: Array<{ name?: string; values?: Array<{ value?: unknown }>; total_value?: { value?: unknown } }>;
               error?: { code?: number } }
             if (!response.ok) {

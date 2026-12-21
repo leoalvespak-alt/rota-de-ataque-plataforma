@@ -1,5 +1,6 @@
 import type { Pool } from 'pg'
 import type { TaskHandler } from '@plataforma/task-runtime'
+import { instagramGraphConfig } from './instagram-graph.js'
 
 export function createInboxReplyTaskHandler(pool: Pool, requester: typeof fetch = fetch): TaskHandler {
   return async request => {
@@ -7,7 +8,7 @@ export function createInboxReplyTaskHandler(pool: Pool, requester: typeof fetch 
     if (!eventId || !Number.isInteger(version)) throw new Error('invalid_inbox_reply')
     const row = (await pool.query<{ sender_external_id: string; account_external_id: string; reply_draft: string }>(
       `UPDATE editorial.social_inbox_events SET reply_state='sending',reply_updated_at=now(),updated_at=now()
-       WHERE id=$1 AND operator_version=$2 AND reply_state='queued' AND event_kind='direct_message'
+       WHERE id=$1 AND operator_version=$2 AND reply_state='queued' AND channel='instagram' AND event_kind='direct_message'
          AND redacted_at IS NULL AND sender_external_id IS NOT NULL AND reply_draft IS NOT NULL
          AND provider_event_at <= now() AND provider_event_at > now()-interval '24 hours'
        RETURNING sender_external_id,account_external_id,reply_draft`, [eventId,version],
@@ -17,16 +18,21 @@ export function createInboxReplyTaskHandler(pool: Pool, requester: typeof fetch 
         WHERE id=$1 AND operator_version=$2 AND reply_state='sending'`, [eventId,version])
       return { result: { skipped: true, reason: 'not_queued_or_window_expired' } }
     }
-    const account = process.env.META_INSTAGRAM_ACCOUNT_ID
-    const token = process.env.META_INSTAGRAM_ACCESS_TOKEN
-    const valid = account && token && process.env.META_INBOX_REPLIES_ENABLED === 'true' && account === row.account_external_id &&
-      (await pool.query(`SELECT id FROM public.accounts WHERE meta_ig_user_id=$1 AND role='actor' AND status='HEALTHY'`, [account])).rowCount === 1
+    const graph = instagramGraphConfig()
     let state = 'failed', externalId: string | null = null
-    if (valid) {
+    if (graph && process.env.META_INBOX_REPLIES_ENABLED === 'true' && graph.accountId === row.account_external_id &&
+      (graph.baseUrl === 'https://graph.instagram.com' || graph.pageId) &&
+      (await pool.query(`SELECT id FROM public.accounts WHERE meta_ig_user_id=$1 AND role='actor' AND status='HEALTHY'`, [graph.accountId])).rowCount === 1) {
+      const senderId = graph.pageId ?? graph.accountId
       try {
-        const response = await requester(`https://graph.instagram.com/${process.env.META_API_VERSION ?? 'v26.0'}/${encodeURIComponent(account)}/messages`, {
-          method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ recipient: { id: row.sender_external_id }, message: { text: row.reply_draft } }),
+        const response = await requester(`${graph.baseUrl}/${graph.version}/${encodeURIComponent(senderId)}/messages`, {
+          method: 'POST', headers: { authorization: `Bearer ${graph.token}`, 'content-type': 'application/json' },
+          body: JSON.stringify({
+            recipient: { id: row.sender_external_id },
+            message: { text: row.reply_draft },
+            ...(graph.pageId ? { messaging_type: 'RESPONSE' } : {}),
+          }),
+          redirect: 'error',
           signal: AbortSignal.timeout(15000),
         })
         const result = await response.json().catch(() => ({})) as { message_id?: string }
