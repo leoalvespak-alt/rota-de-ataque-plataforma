@@ -179,6 +179,7 @@ services:
 
   design-motion-worker:
     image: ghcr.io/leoalvespak-alt/rota-design-motion:${IMAGE_TAG:?IMAGE_TAG must be set}
+    command: ["node", "--import", "tsx", "src/server/motion/worker.ts"]
     restart: unless-stopped
     init: true
     cpus: 1.0

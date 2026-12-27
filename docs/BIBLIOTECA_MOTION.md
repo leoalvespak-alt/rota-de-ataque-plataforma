@@ -53,6 +53,8 @@ As imagens de API e worker recebem uma cópia reduzida da release, criada por `s
 
 As imagens de API e worker criam o diretório de auditorias durante o build e preservam a auditoria da release anterior antes de ativar a auditoria expandida. O diretório é gerado na imagem e não precisa existir no checkout.
 
+Em produção, o Compose inicia o worker com `node --import tsx`. Assim, a inicialização com sistema de arquivos somente leitura usa a dependência já instalada na imagem e dispensa o cache gravável do Corepack.
+
 Os roteiros são originais e usam dados identificados como fictícios. Cenas e sequências reaproveitam trechos dos templates, com IDs próprios. A expansão compartilha um renderizador SVG, CSS e GSAP. Os 3.000 recursos permanecem como meta. Os 1.292 ainda não catalogados exigem famílias úteis e revisão visual própria. Não foram preenchidos com variações de cor.
 
 Na raiz da aplicação, `node scripts/test-motion-expansion.mjs <pasta-de-evidências> --write-proof` verifica os recursos em Edge por `file://`. `node scripts/test-motion-legacy-review.mjs <pasta-de-evidências> --write-proof` repete a revisão dos itens antigos com rede externa bloqueada. Os arquivos de prova fixam hashes. Alterações exigem nova execução.
