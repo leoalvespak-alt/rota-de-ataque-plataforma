@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { isPrivateMotionPolicy, motionStorage } from './storage'
+import { isPrivateMotionPolicy, isR2Endpoint, motionStorage } from './storage'
 
 describe('credenciais do bucket Motion', () => {
   afterEach(() => vi.unstubAllEnvs())
@@ -25,5 +25,12 @@ describe('credenciais do bucket Motion', () => {
     expect(isPrivateMotionPolicy(policy({ Principal: { AWS: 'arn:aws:iam::*:root' } }))).toBe(false)
     expect(isPrivateMotionPolicy(policy({ NotPrincipal: { AWS: 'role' } }))).toBe(false)
     expect(isPrivateMotionPolicy('inválida')).toBe(false)
+  })
+
+  it('reconhece somente endpoints HTTPS do R2', () => {
+    expect(isR2Endpoint('https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com')).toBe(true)
+    expect(isR2Endpoint('https://0123456789abcdef0123456789abcdef.eu.r2.cloudflarestorage.com')).toBe(true)
+    expect(isR2Endpoint('http://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com')).toBe(false)
+    expect(isR2Endpoint('https://r2.cloudflarestorage.com.example.org')).toBe(false)
   })
 })

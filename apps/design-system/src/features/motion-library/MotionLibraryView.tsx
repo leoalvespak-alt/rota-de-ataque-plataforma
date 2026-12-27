@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { API_BASE, apiFetch } from '@/lib/api/client'
+import { API_BASE, ApiClientError, apiFetch } from '@/lib/api/client'
 import { MotionPreview } from './MotionPreview'
 import {
   isMediaRule, motionDefaults, motionPrompt, normalizeMotion, validateMotion,
@@ -99,6 +99,9 @@ export function MotionLibraryView() {
   const navigate = useNavigate()
   const [query, setQuery] = useSearchParams()
   const [catalog, setCatalog] = useState<MotionIndex>()
+  const [pilotRequired, setPilotRequired] = useState(false)
+  const [pilotToken, setPilotToken] = useState('')
+  const [accessAttempt, setAccessAttempt] = useState(0)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [draft, setDraft] = useState<MotionDraft>(readDraft)
@@ -117,13 +120,16 @@ export function MotionLibraryView() {
   useEffect(() => {
     let active = true
     apiFetch<MotionIndex>('/motion/catalog').then(value => { if (active) setCatalog(value) })
-      .catch(e => { if (active) setError(String(e.message ?? e)) })
+      .catch(e => { if (active) {
+        if (e instanceof ApiClientError && e.status === 403) setPilotRequired(true)
+        else setError(String(e.message ?? e))
+      } })
     return () => { active = false }
-  }, [])
+  }, [accessAttempt])
   useEffect(() => {
     apiFetch<{ preview: boolean; render: boolean; remotion: boolean }>('/motion/capabilities')
       .then(result => { setPreviewEnabled(result.preview); setRenderEnabled(result.render); setRemotionEnabled(result.remotion) }).catch(() => undefined)
-  }, [])
+  }, [accessAttempt])
   useEffect(() => { try { saveDraft(draft) } catch { queueMicrotask(() => setError('O navegador bloqueou o salvamento do rascunho.')) } }, [draft])
   const change = (key: MotionFilter, value: string) => {
     const next = new URLSearchParams(query)
@@ -242,6 +248,23 @@ export function MotionLibraryView() {
       setNotice('Seleção importada.'); setError('')
     } catch (e) { setError(String(e instanceof Error ? e.message : e)) }
   }
+  if (!catalog) return <main className="flex-1 overflow-auto bg-ui-panel2 p-6 text-ui-text">
+    <h1 className="mb-4 text-2xl font-semibold">Biblioteca Motion</h1>
+    {pilotRequired ? <form className="max-w-md space-y-3" onSubmit={event => {
+      event.preventDefault()
+      void apiFetch('/motion/pilot', { method: 'POST', body: JSON.stringify({ token: pilotToken }) }).then(() => {
+        setPilotToken(''); setPilotRequired(false); setError(''); setAccessAttempt(n => n + 1)
+      }).catch(e => { setPilotToken(''); setError(String(e.message ?? e)) })
+    }}>
+      <p>Informe seu código de acesso piloto.</p>
+      <label className="flex flex-col gap-1">Código de acesso
+        <input className={field} type="password" autoComplete="current-password" required value={pilotToken} onChange={e => setPilotToken(e.target.value)} />
+      </label>
+      <button className={primary} type="submit">Acessar Biblioteca Motion</button>
+    </form> : <p>{error ? 'Não foi possível carregar a biblioteca.' : 'Carregando biblioteca…'}</p>}
+    {error && <p role="alert" className="mt-3">{error}</p>}
+    <Link className="mt-4 inline-block underline" to="/criar">Voltar ao editor</Link>
+  </main>
   return <main className="flex-1 overflow-auto bg-ui-panel2 text-ui-text">
     <div className="mx-auto max-w-[1600px] space-y-5 p-4 lg:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">

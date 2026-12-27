@@ -11,8 +11,16 @@ export function isPrivateMotionPolicy(policy: string) {
   } catch { return false }
 }
 
+export function isR2Endpoint(endpoint: string) {
+  try {
+    const url = new URL(endpoint.includes('://') ? endpoint : `https://${endpoint}`)
+    return url.protocol === 'https:' && (!url.port || url.port === '443') &&
+      /^[a-f0-9]{32}(?:\.(?:eu|us|fedramp))?\.r2\.cloudflarestorage\.com$/i.test(url.hostname)
+  } catch { return false }
+}
+
 export function motionStorage() {
-  const endpoint = process.env.S3_ENDPOINT?.trim()
+  const endpoint = (process.env.S3_MOTION_ENDPOINT || process.env.S3_ENDPOINT)?.trim()
   const accessKey = process.env.S3_MOTION_ACCESS_KEY_ID?.trim()
   const secretKey = process.env.S3_MOTION_SECRET_ACCESS_KEY?.trim()
   const bucket = process.env.S3_BUCKET_MOTION?.trim()
@@ -27,16 +35,23 @@ export function motionStorage() {
       throw new ApiError(503, 'Endpoint de armazenamento Motion inválido.')
     }
     const useSSL = url.protocol === 'https:'
-    client = new Client({ endPoint: url.hostname, port: Number(url.port || (useSSL ? 443 : 80)), useSSL, accessKey, secretKey })
+    client = new Client({ endPoint: url.hostname, port: Number(url.port || (useSSL ? 443 : 80)), useSSL,
+      ...(isR2Endpoint(endpoint) ? { region: 'auto' } : {}), accessKey, secretKey })
   }
   // O bucket deve existir e ter política privada definida pelo operador.
-  return { client, bucket }
+  return { client, bucket, r2: isR2Endpoint(endpoint) }
 }
 
 export async function privateMotionStorage() {
   const storage = motionStorage()
   try {
     if (!await storage.client.bucketExists(storage.bucket)) throw Error()
+    // R2 não implementa GetBucketPolicy. A privacidade é conferida no painel Cloudflare
+    // e vinculada ao nome exato do bucket na configuração protegida.
+    if (storage.r2) {
+      if (process.env.MOTION_R2_PRIVATE_BUCKET !== storage.bucket) throw Error()
+      return storage
+    }
     let policy = ''
     try { policy = await storage.client.getBucketPolicy(storage.bucket) }
     catch (error) {

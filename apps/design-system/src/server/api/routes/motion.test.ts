@@ -5,6 +5,7 @@ import { pool } from '../db'
 import { motionRoutes } from './motion'
 import { motionCatalog } from '@/server/motion/catalog'
 import { motionDefaults } from '@/features/motion-library/contract'
+import { createPilotSession, MOTION_PILOT_COOKIE } from '@/server/motion/pilot'
 
 vi.mock('../auth', () => ({
   getAuthenticatedUserId: (c: Context) => c.req.header('x-test-owner') ?? 'pilot-a',
@@ -15,7 +16,11 @@ vi.mock('@/server/motion/storage', () => ({ privateMotionStorage: vi.fn() }))
 
 const app = new Hono().route('/motion', motionRoutes)
 app.onError((error, c) => error instanceof ApiError ? c.json({ error: error.detail }, error.status as 400) : c.json({ error: 'Erro' }, 500))
-const request = (path: string, init?: RequestInit) => app.request(`/motion${path}`, init)
+const request = (path: string, init?: RequestInit) => {
+  const headers = new Headers(init?.headers)
+  if (!headers.has('Cookie')) headers.set('Cookie', `${MOTION_PILOT_COOKIE}=${createPilotSession(headers.get('x-test-owner') ?? 'pilot-a')}`)
+  return app.request(`/motion${path}`, { ...init, headers })
+}
 const template = motionCatalog.items.find(item => item.id === 'rota-template-urgente-plantao')!
 const selection = { catalogVersion: motionCatalog.version, aspect: '9:16', renderer: 'hyperframes',
   items: [{ id: template.id, order: 1, params: motionDefaults(template) }] }
@@ -25,7 +30,9 @@ const submit = () => request('/jobs', { method: 'POST', headers: { 'Content-Type
 describe('rotas Motion com banco simulado', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.stubEnv('MOTION_AUDIENCE', 'pilot'); vi.stubEnv('MOTION_ACCESS_USER_IDS', 'pilot-a')
+    vi.stubEnv('MOTION_AUDIENCE', 'pilot'); vi.stubEnv('MOTION_ACCESS_USER_IDS', 'pilot-a,pilot-c')
+    vi.stubEnv('API_SESSION_SECRET', 'test-session-secret-01234567890123456789')
+    vi.stubEnv('MOTION_PILOT_CREDENTIALS', JSON.stringify({ 'pilot-a': 'a'.repeat(32), 'pilot-c': 'c'.repeat(32) }))
     vi.stubEnv('MOTION_RENDER_ENABLED', 'false'); vi.stubEnv('MOTION_GSAP_CONFIRMED', 'false')
   })
   afterEach(() => vi.unstubAllEnvs())
@@ -37,6 +44,18 @@ describe('rotas Motion com banco simulado', () => {
     expect(response.status).toBe(200); expect(body.items).toHaveLength(471); expect(body.presets).toHaveLength(4)
     expect(body.catalogSha256).toMatch(/^[a-f0-9]{64}$/)
     expect((await request('/catalog/ausente')).status).toBe(404)
+  })
+
+  it('exige código piloto válido e rejeita sessão adulterada', async () => {
+    const noCookie = { Cookie: '' }
+    expect((await request('/catalog', { headers: noCookie })).status).toBe(403)
+    const login = (token: string) => request('/pilot', { method: 'POST', headers: { ...noCookie, 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) })
+    expect((await login('x'.repeat(32))).status).toBe(403)
+    const response = await login('c'.repeat(32))
+    expect(response.status).toBe(200)
+    const cookie = response.headers.get('set-cookie')!.split(';')[0]!
+    expect((await request('/catalog', { headers: { Cookie: cookie } })).status).toBe(200)
+    expect((await request('/catalog', { headers: { Cookie: `${cookie}x` } })).status).toBe(403)
   })
 
   it('bloqueia submissão sem as duas confirmações', async () => {

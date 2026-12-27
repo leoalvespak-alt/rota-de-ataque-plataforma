@@ -1,11 +1,13 @@
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
+import { setCookie } from 'hono/cookie'
 import { createHash, randomUUID } from 'node:crypto'
 import { Readable } from 'node:stream'
 import { z } from 'zod'
 import { motionById, motionCatalog, motionIndex, motionReleaseRoot } from '@/server/motion/catalog'
 import { inspectMotionMedia, MAX_MOTION_BYTES } from '@/server/motion/media'
 import { privateMotionStorage } from '@/server/motion/storage'
+import { createPilotSession, motionOwner, MOTION_PILOT_COOKIE, MOTION_PILOT_TTL, pilotOwnerForToken, verifyPilotSession } from '@/server/motion/pilot'
 import { gsapConfirmed, publicationAudit } from '@/server/motion/publication'
 import { isMediaRule, validateMotion, type MotionSelection } from '@/features/motion-library/contract'
 import { ApiError } from './helpers'
@@ -96,13 +98,26 @@ async function submit(owner: string, selection: MotionSelection, assets: Record<
 
 export const motionRoutes = new Hono()
   .use('*', async (c, next) => {
-    const owner = getAuthenticatedUserId(c)
+    const authenticated = getAuthenticatedUserId(c)
     const audience = process.env.MOTION_AUDIENCE ?? 'pilot'
     const allowed = (process.env.MOTION_ACCESS_USER_IDS ?? '').split(',').map(id => id.trim()).filter(Boolean)
-    if (audience !== 'all' && (audience !== 'pilot' || !allowed.includes(owner))) {
+    const owner = audience === 'all' ? authenticated : audience === 'pilot' ? verifyPilotSession(c, allowed) : null
+    if (!owner && !(audience === 'pilot' && c.req.method === 'POST' && c.req.path.endsWith('/pilot'))) {
       throw new ApiError(403, 'Biblioteca Motion ainda não liberada para esta conta.')
     }
+    c.set('motionOwner' as never, (owner ?? '') as never)
     await next()
+  })
+  .post('/pilot', rateLimit(5, 60_000), async c => {
+    if (process.env.MOTION_AUDIENCE !== 'pilot') throw new ApiError(403, 'Acesso piloto indisponível.')
+    const parsed = z.object({ token: z.string().max(256) }).strict().safeParse(await c.req.json().catch(() => null))
+    const allowed = (process.env.MOTION_ACCESS_USER_IDS ?? '').split(',').map(id => id.trim()).filter(Boolean)
+    const owner = parsed.success ? pilotOwnerForToken(parsed.data.token, allowed) : null
+    const session = owner && createPilotSession(owner)
+    if (!session) throw new ApiError(403, 'Código de acesso piloto inválido.')
+    setCookie(c, MOTION_PILOT_COOKIE, session, { httpOnly: true, secure: process.env.NODE_ENV === 'production',
+      sameSite: 'Strict', path: '/api/motion', maxAge: MOTION_PILOT_TTL })
+    return c.json({ ok: true })
   })
   .get('/catalog', rateLimit(120, 60_000), c => c.json(motionIndex()))
   .get('/credits', rateLimit(60, 60_000), c => c.text(readFileSync(join(motionReleaseRoot, 'THIRD-PARTY-NOTICES.md'), 'utf8')))
@@ -131,7 +146,7 @@ export const motionRoutes = new Hono()
     onError: () => { throw new ApiError(413, 'Arquivo acima do limite.') },
   }), async c => {
     requireRender()
-    const owner = getAuthenticatedUserId(c)
+    const owner = motionOwner(c)
     const { client, bucket } = await privateMotionStorage()
     const body = await c.req.parseBody()
     const file = body.file
@@ -156,14 +171,14 @@ export const motionRoutes = new Hono()
     if (!key || !/^[a-zA-Z0-9_-]{8,100}$/.test(key)) throw new ApiError(400, 'Chave de idempotência inválida.')
     const parsed = submitSchema.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new ApiError(400, 'Seleção ou mídias inválidas.')
-    return c.json(await submit(getAuthenticatedUserId(c), parsed.data.selection, parsed.data.assets, key), 201)
+    return c.json(await submit(motionOwner(c), parsed.data.selection, parsed.data.assets, key), 201)
   })
   .get('/jobs', async c => {
-    const rows = (await pool.query(`SELECT * FROM ${table('motion_jobs')} WHERE owner_id=$1 ORDER BY created_at DESC LIMIT 100`, [getAuthenticatedUserId(c)])).rows
+    const rows = (await pool.query(`SELECT * FROM ${table('motion_jobs')} WHERE owner_id=$1 ORDER BY created_at DESC LIMIT 100`, [motionOwner(c)])).rows
     return c.json({ jobs: rows.map(publicJob) })
   })
   .get('/jobs/:id', async c => {
-    const row = (await pool.query(`SELECT * FROM ${table('motion_jobs')} WHERE id=$1 AND owner_id=$2`, [jobId(c.req.param('id')), getAuthenticatedUserId(c)])).rows[0]
+    const row = (await pool.query(`SELECT * FROM ${table('motion_jobs')} WHERE id=$1 AND owner_id=$2`, [jobId(c.req.param('id')), motionOwner(c)])).rows[0]
     if (!row) throw new ApiError(404, 'Job não encontrado.')
     return c.json(publicJob(row))
   })
@@ -171,14 +186,14 @@ export const motionRoutes = new Hono()
     const row = (await pool.query(`UPDATE ${table('motion_jobs')} SET cancel_requested=true,
       status=CASE WHEN status='queued' THEN 'canceled' ELSE status END, updated_at=now()
       WHERE id=$1 AND owner_id=$2 AND status IN ('queued','preparing','rendering','validating') RETURNING *`,
-    [jobId(c.req.param('id')), getAuthenticatedUserId(c)])).rows[0]
+    [jobId(c.req.param('id')), motionOwner(c)])).rows[0]
     if (!row) throw new ApiError(404, 'Job ativo não encontrado.')
     return c.json(publicJob(row))
   })
   .post('/jobs/:id/retry', rateLimit(12, 60_000), async c => {
     const key = c.req.header('Idempotency-Key')
     if (!key || !/^[a-zA-Z0-9_-]{8,100}$/.test(key)) throw new ApiError(400, 'Chave de idempotência inválida.')
-    const owner = getAuthenticatedUserId(c)
+    const owner = motionOwner(c)
     const row = (await pool.query(`SELECT * FROM ${table('motion_jobs')} WHERE id=$1 AND owner_id=$2 AND status IN ('failed','canceled')`, [jobId(c.req.param('id')), owner])).rows[0]
     if (!row) throw new ApiError(404, 'Job encerrado não encontrado.')
     if (row.release_id !== motionCatalog.releaseId) throw new ApiError(409, 'A revisão do catálogo mudou. Importe e revise a seleção.')
@@ -188,7 +203,7 @@ export const motionRoutes = new Hono()
     const format = c.req.query('format') ?? 'mp4'
     if (!['mp4', 'srt', 'vtt'].includes(format)) throw new ApiError(400, 'Formato inválido.')
     const row = (await pool.query(`SELECT output_key, result FROM ${table('motion_jobs')}
-      WHERE id=$1 AND owner_id=$2 AND status='ready' AND expires_at > now()`, [jobId(c.req.param('id')), getAuthenticatedUserId(c)])).rows[0]
+      WHERE id=$1 AND owner_id=$2 AND status='ready' AND expires_at > now()`, [jobId(c.req.param('id')), motionOwner(c)])).rows[0]
     if (!row?.output_key) throw new ApiError(404, 'Vídeo indisponível.')
     const { client, bucket } = await privateMotionStorage()
     if (format !== 'mp4' && !row.result?.captions) throw new ApiError(404, 'Legenda indisponível.')
