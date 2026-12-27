@@ -36,6 +36,22 @@ try {
   const a = await login(credentials[0], { width: 1440, height: 900 })
   const b = await login(credentials[1], { width: 390, height: 844 })
   const page = await a.context.newPage()
+  await page.addInitScript(() => {
+    const create = URL.createObjectURL.bind(URL)
+    URL.createObjectURL = blob => { window.__motionDownload = blob; return create(blob) }
+  })
+  const saveDownload = async (download, path) => {
+    try { await download.saveAs(path) } catch {
+      const data = await page.evaluate(() => new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result).split(',')[1])
+        reader.onerror = reject
+        reader.readAsDataURL(window.__motionDownload)
+      }))
+      await writeFile(path, Buffer.from(data, 'base64'))
+      evidence.checks.browserDownloadFallback = true
+    }
+  }
   await page.goto(base + '/biblioteca/motion')
   await page.locator('article').first().waitFor({ timeout: 60000 })
   await page.screenshot({ path: join(out, 'galeria-desktop.png') })
@@ -79,12 +95,12 @@ try {
   }
   const jsonEvent = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Exportar seleção' }).click()
-  await (await jsonEvent).saveAs(join(out, 'proximo-video.json'))
+  await saveDownload(await jsonEvent, join(out, 'proximo-video.json'))
   const selection = JSON.parse(await readFile(join(out, 'proximo-video.json'), 'utf8'))
   assert.deepEqual(copied[0], selection); assert.deepEqual(copied[1], selection)
   const zipEvent = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Exportar ZIP com mídia' }).click()
-  await (await zipEvent).saveAs(join(out, 'proximo-video.zip'))
+  await saveDownload(await zipEvent, join(out, 'proximo-video.zip'))
   const zip = await JSZip.loadAsync(await readFile(join(out, 'proximo-video.zip')))
   assert.ok(zip.file('proximo-video.json'))
   for (const value of Object.values(selection.items[0].params)) if (typeof value === 'string' && value.startsWith('midia/')) assert.ok(zip.file(value))
