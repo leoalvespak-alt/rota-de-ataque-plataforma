@@ -1,0 +1,40 @@
+{
+  "id": "theme-style-romance-comic",
+  "group": "styles",
+  "slug": "romance-comic",
+  "title": "Romance Comic",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Story reels of 30 to 60 seconds with characters and a twist, such as odd AI news or company drama. Not for tutorials, comparisons or data",
+  "desc": "A 1960s romance comic in teal, cream, black and one red. The presenter sits in inked panels with a halftone masthead behind their hair, while deadpan drawings of people with computer monitors for heads act out the story. Speech balloons, real report cuttings and page slides with motion blur.",
+  "palette": [
+    "#17808d",
+    "#ead9b5",
+    "#120f0e",
+    "#ff3b38",
+    "#fbf1d6",
+    "#0a4a55"
+  ],
+  "how": "Link themes/styles/romance-comic/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/romance-comic/THEME.md",
+  "preview": "themes/styles/romance-comic/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "comic",
+    "retro",
+    "1960s",
+    "halftone",
+    "panels",
+    "balloons",
+    "story",
+    "illustrated",
+    "talking-head",
+    "behind-subject",
+    "teal",
+    "red"
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: Big Number with Rising Curve and Framed Speaker</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="valuation-odometer-breakout" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = { duration: 3.4, pre: "$", digit: 4, suf: "B", full: "$4,000,000,000", ticks: [[0.25, "$1B"], [0.5, "$2B"], [0.75, ""], [1, ""]], pullAt: 0.05, landAt: 1.65, frame: { x: 208, y: 1032, w: 648, h: 600 }, presenter: "a" };
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter), F = EG.frame(A, a, CONFIG.frame), at = CONFIG.pullAt;
+  EG.pullBack(tl, F, a, { s: 0.95, top: 928, cx: 532 }, at); cam(a, { s: 0.98, top: 920, cx: 532 }, CONFIG.duration - at - 0.42, "none", at + 0.42);
+  EG.valuation(tl, S, A.back, { ...CONFIG, at: at + 0.02, hit: CONFIG.landAt, end: CONFIG.duration }); EG.rim(tl, a, "Rlime", CONFIG.landAt - 0.5, 0.9, 0.5);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["valuation-odometer-breakout"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Warm Documentary: One Turns Orange, Then Everyone Learns</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/warm-documentary/theme.css" />
+</head>
+<body>
+<div id="stage" class="wd-stage" data-composition-id="wd-orange-wave" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/warm-documentary/theme.js"></script>
+<script>
+(function () {
+  // edit the words and times here. The photos are generated stand-ins: see WD.PHOTO in theme.js, or put your graded video in the scene
+  const CONFIG = { duration: 3.6, photo: "hall", x: 530, y: 820, one: "when *one* slips", all: "*399 others* learn", steps: [[1.4, 380], [1.95, 640], [2.5, 2100]], out: 3.15 };
+  const tl = gsap.timeline({ paused: true }), C = CONFIG;
+  const a = WD.scene(tl, "#stage", 0); tl.fromTo(WD.photo(a, C.photo), { scale: 1.03 }, { scale: 1, duration: 0.3 }, 0); WD.wave(tl, a, C);
+  WD.cap(tl, a, C.one, { at: 0.5, y: 1330, until: 1.4 }); WD.cap(tl, a, C.all, { at: 1.42, y: 1330 });
+  tl.set({}, {}, C.duration);
+  window.__timelines["wd-orange-wave"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

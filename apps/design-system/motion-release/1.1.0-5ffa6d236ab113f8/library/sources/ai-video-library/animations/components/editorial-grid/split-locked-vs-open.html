@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: Locked for You, Open for Them</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="split-locked-vs-open" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = { duration: 3.4, left: { label: "PUBLIC", state: "LOCKED", used: 34 }, right: { label: "INTERNAL", state: "OPEN" }, rightAt: 0.42, resolveAt: 1.85, resolve: ["NO", "LIMITS"], presenter: "b" };
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter, { shot: { s: 1.07, top: 754, cx: 550 } }), lay = EG.el(A.back, "eg-3d"), r = CONFIG.resolveAt; cam(a, { s: 1.105, top: 758, cx: 545 }, CONFIG.duration, "none", 0);
+  const card = (c, body) => EG.glass(lay, 640, 610, `<div class="eg-anton" style="position:absolute;left:50px;top:52px;font-size:92px">${c.label}</div>${body}`, "border-radius:44px");
+  const L = card(CONFIG.left, `<div class="eg-anton" style="position:absolute;left:50px;top:226px;font-size:150px;color:#ff5a62">${CONFIG.left.state}</div>`), R = card(CONFIG.right, `<div class="eg-anton" style="position:absolute;left:50px;top:226px;font-size:150px;color:var(--eg-lime)">${CONFIG.right.state}</div><svg viewBox="0 0 200 100" style="position:absolute;right:46px;top:246px;width:216px;height:108px;overflow:visible"><path class="inf" pathLength="1" d="M100 50C72 6 14 8 14 50s58 44 86 0 86-42 86 0-58 44-86 0z" fill="none" stroke="#9bff00" stroke-width="17"/></svg>`);
+  gsap.set(L, { "--k": 1 }); const l1 = EG.bar(L, 50, 456, 540, 96, "red"), l2 = EG.bar(R, 50, 456, 690, 96); EG.lock(tl, L, 544, 118, 104, 0.5);
+  const cap = EG.el(L, "", EG.px(50 + 540 * CONFIG.left.used / 100, 434, 12, 140) + "background:#fff;border-radius:3px"); tl.fromTo(cap, { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "back.out(2)" }, 0.6);
+  tl.fromTo(l1, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: `inset(0% ${100 - CONFIG.left.used}% 0% 0%)`, duration: 0.4, ease: "power2.out" }, 0.25); tl.fromTo(l2, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power2.inOut" }, CONFIG.rightAt + 0.2);
+  tl.fromTo(l2, { backgroundPositionX: "0px" }, { backgroundPositionX: "240px", duration: r, ease: "none" }, 0.4); tl.fromTo(".inf", { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: 0.6, ease: "power2.inOut" }, CONFIG.rightAt + 0.2);
+  const p = (g, cx, ry, v = {}) => EG.at3(g, { z: 0, cx, cy: 522, w: 476, rx: -0.05, ry, ...v });
+  tl.fromTo(L, { ...p(L, -260, 0.9), opacity: 0 }, { ...p(L, 288, 0.22), opacity: 1, duration: 0.55, ease: "expo.out" }, 0.02); tl.fromTo(R, { ...p(R, 1340, -0.9), opacity: 0 }, { ...p(R, 792, -0.22), opacity: 1, duration: 0.55, ease: "expo.out" }, CONFIG.rightAt);
+  tl.to(L, { rotationY: 9, duration: r - 0.8, ease: "none" }, 0.6); tl.to(R, { rotationY: -9, duration: r - 1.15, ease: "none" }, 0.98);
+  tl.to(L, { x: -1000, y: -560, rotationY: 50, opacity: 0, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, r - 0.16); tl.to(R, { x: 760, z: 260, opacity: 0, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, r - 0.12);
+  tl.to(S.red, { opacity: 0.55, duration: 0.4 }, 0.1); tl.to(S.red, { opacity: 0, duration: 0.4 }, r - 0.1); tl.to(S.lime, { opacity: 0.95, duration: 0.5 }, r - 0.1);
+  // uncapped bar: it runs past both edges of the frame
+  const B = EG.el(lay, "", "width:1500px;height:150px;border-radius:26px;overflow:hidden;background:rgba(20,18,10,.8);box-shadow:inset 0 0 0 3px rgba(255,246,236,.4),0 0 60px rgba(140,240,0,.4)", '<i style="position:absolute;inset:20px -200px 20px -200px;background:repeating-linear-gradient(90deg,#9bff00 0 42px,transparent 42px 62px)"></i>'); gsap.set(B, EG.at3(B, { z: -140, cx: 540, cy: 654, w: 1500, ry: -0.2, rz: 0.012 }));
+  tl.fromTo(B, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.inOut" }, r + 0.05); tl.fromTo(B.firstChild, { x: -186 }, { x: 186, duration: CONFIG.duration - r, ease: "none" }, r);
+  EG.word(tl, A.back, CONFIG.resolve[0], [72, 296, 262, 238], { at: r + 0.02, st: 0.03 }); EG.word(tl, A.back, CONFIG.resolve[1], [366, 296, 642, 238], { at: r + 0.16, col: "lime" }); EG.ring(tl, S, 540, 560, r + 0.35, "lime");
+  EG.rim(tl, a, "Lred", 0.3, 0.8, 0.3); EG.rim(tl, a, "Rlime", CONFIG.rightAt + 0.3, 0.8, 0.3); EG.rim(tl, a, "Lred", r, 0, 0.3); EG.rim(tl, a, "Llime", r + 0.1, 0.8, 0.3);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["split-locked-vs-open"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

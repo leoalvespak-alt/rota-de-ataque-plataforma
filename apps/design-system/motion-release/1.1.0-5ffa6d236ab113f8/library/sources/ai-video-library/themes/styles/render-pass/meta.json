@@ -1,0 +1,39 @@
+{
+  "id": "theme-style-render-pass",
+  "group": "styles",
+  "slug": "render-pass",
+  "title": "Render Pass",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Model launches, product upgrades, pricing comparisons, and before/after explainers where wireframe = old/unpaid, clay = rival, and glossy accent = winner",
+  "desc": "Talking-head editorial style built on the 3D render pipeline: a wireframe tile grid dissolves into the real room and loops back at the end, twin diagonal seams wipe from wireframe to clay to final render, and Three.js data sets pair matte grey clay rivals against glossy orange clearcoat winners over a reflective dark deck.",
+  "palette": [
+    "#0B0807",
+    "#FF7A2B",
+    "#FFF6EC",
+    "#B9B3AA",
+    "#16100D"
+  ],
+  "how": "Link themes/styles/render-pass/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/render-pass/THEME.md",
+  "preview": "themes/styles/render-pass/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "3d",
+    "wireframe",
+    "clay",
+    "render-pass",
+    "orange",
+    "poppins",
+    "talking-head",
+    "behind-subject",
+    "benchmarks",
+    "launch",
+    "comparison",
+    "loop"
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ember Coin — Coin in the slot switches the colour on</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/ember-coin/theme.css" />
+</head>
+<body>
+<div id="stage" class="ec-stage" data-composition-id="ec-coin-slot-unlock" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/ember-coin/ec-kit.js"></script>
+<script src="../../../themes/styles/ember-coin/ec-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 3.0,
+    face: null,                    // stamped on the coin: null = the bolt, "logo.svg" or "logo.png" = your logo, "AI" = short text
+    small: "Model", big: "5.0", chips: ["Plus", "Pro", "Team", "Business"], img: "../../../themes/styles/ember-coin/assets/curve-close.webp",
+    caption: { text: "for", key: "PAID PLANS ONLY", at: .5, size: 78 },
+  };
+  const tl = gsap.timeline({ paused: true });
+  EC.scene.coinSlot(document.getElementById("stage"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["ec-coin-slot-unlock"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Editorial Warm Grid</title>
+<style>
+  /* u = 1px on a 1080x1920 frame, so the 72px cell keeps its size at any export size. Every loop returns to its start: safe to loop at 24s */
+  :root { --u: min(calc(100vw / 1080), calc(100vh / 1920)); --ground: #0c0907; --amber: 196,92,28; --lime: 140,235,10; --wall: 73.1vh; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--ground); }
+  .bg, .bg div { position: absolute; inset: 0; }
+  .bg { overflow: hidden; background: linear-gradient(180deg, #14100c, #1f1812 34%, #1c1510 62%, #0c0907); }
+  .haze { filter: blur(calc(var(--u) * 40)); mix-blend-mode: screen; }
+  .h1 { background: radial-gradient(ellipse 52% 34% at 4% 44%, rgba(var(--amber),.58), transparent 72%); animation: a 24s ease-in-out infinite; }
+  .h2 { background: radial-gradient(ellipse 60% 24% at 56% 20%, rgba(122,84,52,.42), transparent 74%); animation: b 24s ease-in-out infinite; }
+  .h3 { background: radial-gradient(ellipse 46% 30% at 94% 58%, rgba(150,68,24,.34), transparent 74%); animation: c 24s ease-in-out infinite; }
+  .wall { bottom: calc(100vh - var(--wall)) !important; overflow: hidden; }
+  .wall svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sweep { background: linear-gradient(104deg, transparent 40%, rgba(255,226,190,.10) 50%, transparent 60%); background-size: 260% 100%; animation: s 12s linear infinite; mix-blend-mode: screen; }
+  .stagef { perspective: calc(var(--u) * 1600); perspective-origin: 50% 50%; }
+  .floor { inset: auto !important; left: calc(50% - var(--u) * 2160) !important; top: var(--wall) !important; width: calc(var(--u) * 4320); height: calc(var(--u) * 1500); margin-top: calc(var(--u) * -1); transform-origin: 50% 0; transform: rotateX(72deg);
+    background: radial-gradient(ellipse 22% 40% at 58% 0%, rgba(var(--lime),.24), transparent 78%), radial-gradient(ellipse 30% 60% at 46% 6%, rgba(214,112,36,.34), transparent 78%), linear-gradient(rgba(255,240,222,.34) calc(var(--u) * 3), transparent calc(var(--u) * 3)) 0 0 / calc(var(--u) * 90) calc(var(--u) * 90), linear-gradient(90deg, rgba(255,240,222,.30) calc(var(--u) * 3), transparent calc(var(--u) * 3)) 0 0 / calc(var(--u) * 90) calc(var(--u) * 90);
+    -webkit-mask-image: linear-gradient(180deg, #000 0 34%, transparent 88%); mask-image: linear-gradient(180deg, #000 0 34%, transparent 88%); animation: f 6s linear infinite; }
+  .vig { background: radial-gradient(ellipse 84% 70% at 50% 47%, transparent 44%, rgba(6,4,3,.56)), linear-gradient(180deg, transparent 76%, rgba(8,5,4,.70)); }
+  .grain { inset: -20% !important; opacity: .20; mix-blend-mode: overlay; animation: g 1.2s steps(1) infinite; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.5 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @keyframes a { 50% { transform: translate(5%, -3%) scale(1.14); opacity: .78; } }
+  @keyframes b { 50% { transform: translate(-6%, 3%) scale(1.1); } }
+  @keyframes c { 50% { transform: translate(-5%, 4%) scale(1.18); opacity: .7; } }
+  @keyframes s { from { background-position: 130% 0; } to { background-position: -40% 0; } }
+  @keyframes f { to { background-position: 0 0, 0 0, 0 calc(var(--u) * 90), 0 0; } }
+  @keyframes g { 0% { transform: none; } 10% { transform: translate(-4%, 3%); } 20% { transform: translate(3%, -5%); } 30% { transform: translate(-6%, -2%); } 40% { transform: translate(5%, 4%); } 50% { transform: translate(-2%, 6%); } 60% { transform: translate(6%, -3%); } 70% { transform: translate(-5%, 5%); } 80% { transform: translate(2%, -6%); } 90% { transform: translate(4%, 2%); } }
+  @media (prefers-reduced-motion: reduce) { .bg * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="haze h1"></div><div class="haze h2"></div><div class="haze h3"></div>
+  <div class="wall"><svg aria-hidden="true"><defs><pattern id="cell" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M36 0v72M0 36h72" stroke="#fff0de" stroke-opacity=".14" stroke-width="1.5"/><path d="M29.5 36h13M36 29.5v13" stroke="#fff0de" stroke-opacity=".36" stroke-width="2.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#cell)"/></svg><div class="sweep"></div></div>
+  <div class="stagef"><div class="floor"></div></div>
+  <div class="vig"></div><div class="grain"></div>
+</div>
+<script>
+  // keep the svg cell on the same scale as the css
+  const cell = document.getElementById("cell"), fit = () => cell.setAttribute("patternTransform", `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`);
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

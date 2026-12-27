@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Behind-head price flipping to stamp</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="rl-behind-head-price" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam" style="position:absolute;inset:0;transform-origin:540px 960px">
+    <div class="rl-room" data-rl-bg="a"></div>
+    <div class="rl-shade"></div>
+    <div style="position:absolute;inset:0">
+      <div id="kicker" class="rl-hook" style="top:372px;font-size:62px;line-height:70px;font-weight:600;letter-spacing:-0.02em"></div>
+      <div id="pill" style="position:absolute;left:322px;top:366px;width:436px;height:88px;background:var(--rl-red);border-radius:10px;transform-origin:0 50%"></div>
+      <div id="verdict" class="rl-hook" style="top:376px;font-size:56px;line-height:70px;letter-spacing:-0.02em;text-shadow:none"></div>
+      <div class="rl-hook" style="top:448px;height:256px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;font-size:232px;line-height:232px">
+        <span id="p1" style="display:inline-block"></span><span id="p2" style="display:inline-block;font-size:96px;line-height:152px;margin-left:10px"></span>
+      </div>
+    </div>
+    <img class="rl-subject" data-rl-fg="a" alt="" />
+  </div>
+  <div class="rl-cs"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    kicker: "Pro Plan",
+    price: "$200",
+    unit: "/mo",
+    verdict: "Still blocked"
+  };
+  RL.fill();
+  document.querySelector("#kicker").textContent = CONFIG.kicker;
+  document.querySelector("#p1").textContent = CONFIG.price;
+  document.querySelector("#p2").textContent = CONFIG.unit;
+  document.querySelector("#verdict").textContent = CONFIG.verdict;
+
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#pill", { scaleX: 0 });
+  gsap.set("#verdict", { opacity: 0 });
+  tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.038, y: -22, duration: 2.8, ease: "sine.inOut" }, 0);
+  tl.fromTo("#kicker", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.2);
+  tl.fromTo("#p1", { yPercent: 108 }, { yPercent: 0, duration: 0.36, ease: "power4.out" }, 0.42);
+  tl.fromTo("#p2", { opacity: 0, x: -38 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }, 0.9);
+  tl.to("#kicker", { opacity: 0, duration: 0.1 }, 1.56);
+  tl.fromTo("#pill", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.inOut" }, 1.6);
+  tl.fromTo("#verdict", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, 1.72);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rl-behind-head-price"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

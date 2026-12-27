@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio — 3-Row Summary Outro + CTA</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/amber-studio/theme.css" />
+<style>
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+.cap-hdr { position: absolute; left: 40px; width: 1000px; text-align: center; top: 240px; }
+</style>
+</head>
+<body>
+<div id="stage" class="amber-stage" data-composition-id="amber-summary-outro" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="amber-shade"></div><div class="amber-tint"></div>
+  <div class="cap-hdr">
+    <div class="sm"><span class="w w0">3 habits for</span></div>
+    <div class="big" style="font-size:94px"><span class="w w1">calmer weeks</span></div>
+  </div>
+  <div class="orow" id="o0" style="top:610px"><img src="../../../themes/styles/amber-studio/assets/team.png" alt=""><span class="n">01</span><span class="t">One rulebook</span></div>
+  <div class="orow" id="o1" style="top:860px"><img src="../../../themes/styles/amber-studio/assets/clipboard.png" alt=""><span class="n">02</span><span class="t">Record the job</span></div>
+  <div class="orow" id="o2" style="top:1110px"><img src="../../../themes/styles/amber-studio/assets/calendar.png" style="height:150px;top:36px;left:18px" alt=""><span class="n">03</span><span class="t">Protect Fridays</span></div>
+  <div class="pill" id="cta" style="left:315px;top:1440px;font-size:32px;padding:18px 42px;background:var(--or);color:var(--ink);border:none;box-shadow:0 0 40px rgba(255,138,31,.45)">SAVE THIS FOR LATER</div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const DUR = 3.2;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(".w0", { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out" }, 0.08);
+  tl.fromTo(".w1", { opacity: 0, y: 28, scale: 1.18, filter: "blur(14px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.26);
+  ["#o0", "#o1", "#o2"].forEach((sel, i) => {
+    tl.fromTo(sel, { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: 0.52, ease: "expo.out" }, 0.52 + i * 0.22);
+  });
+  tl.fromTo("#cta", { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, 1.25);
+  tl.set({}, {}, DUR);
+  window.__timelines["amber-summary-outro"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

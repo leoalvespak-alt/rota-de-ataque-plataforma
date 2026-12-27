@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Vertical Motion-Blur Whip-Pan → Centerpiece Prop</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-vertical-whip-diamond" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="vwd-h" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="vwd-h-blur" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      <filter id="vwd-v1" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="vwd-v1-blur" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      <filter id="vwd-v2" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="vwd-v2-blur" in="SourceGraphic" stdDeviation="0 0" /></filter>
+    </defs>
+  </svg>
+
+  <div id="part-a" class="cc-abs" style="inset:0;">
+    <div id="a-top" class="cc-txt-w" style="position:absolute;left:218px;top:752px;font-size:102px;font-weight:600;letter-spacing:-0.052em;"></div>
+    <div id="a-bot" class="cc-txt-w" style="position:absolute;left:208px;top:832px;font-size:166px;letter-spacing:-0.06em;"></div>
+  </div>
+
+  <div id="part-b" class="cc-abs" style="inset:0;transform-origin:50% 55%;">
+    <div id="b-lbl" class="cc-txt-w" style="position:absolute;left:290px;top:790px;font-size:58px;font-weight:600;letter-spacing:-0.045em;"></div>
+    <img id="prop" class="cc-abs" style="left:265px;top:842px;width:550px;filter:drop-shadow(0 0 42px rgba(255,255,255,0.32));" alt="" />
+    <div id="b-val" class="cc-txt-w" style="position:absolute;left:0;width:1080px;top:1240px;text-align:center;font-size:88px;font-weight:600;letter-spacing:-0.048em;"></div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    prop: "../../../themes/styles/chromatic-contrast/assets/diamond-3d.png",
+    line1: "package",
+    line2: "your pitch",
+    topTag: "inside",
+    valueLabel: "[value]"
+  };
+
+  document.getElementById("a-top").textContent = CONFIG.line1;
+  document.getElementById("a-bot").textContent = CONFIG.line2;
+  document.getElementById("b-lbl").textContent = CONFIG.topTag;
+  document.getElementById("prop").src = CONFIG.prop;
+  document.getElementById("b-val").textContent = CONFIG.valueLabel;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#part-a", { x: 1140, y: 0, filter: "none" }, 0);
+  tl.set("#part-b", { y: 1380, scale: 1, filter: "none" }, 0);
+
+  // Horizontal whip-in of setup lines
+  tl.set("#part-a", { filter: "url(#vwd-h)" }, 0);
+  tl.fromTo("#vwd-h-blur", { attr: { stdDeviation: "40 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.42, ease: "power3.out" }, 0.04);
+  tl.fromTo("#part-a", { x: 1140 }, { x: 0, duration: 0.46, ease: "power3.out" }, 0);
+  tl.set("#part-a", { filter: "none" }, 0.50);
+
+  // Vertical whip-up out of frame with vertical directional motion blur
+  tl.set("#part-a", { filter: "url(#vwd-v1)" }, 1.24);
+  tl.fromTo("#vwd-v1-blur", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 44" }, duration: 0.18, ease: "power2.in" }, 1.24);
+  tl.to("#part-a", { y: -1460, duration: 0.36, ease: "power3.inOut" }, 1.24);
+  tl.to("#vwd-v1-blur", { attr: { stdDeviation: "0 0" }, duration: 0.12 }, 1.48);
+  tl.set("#part-a", { filter: "none", opacity: 0 }, 1.62);
+
+  // Centerpiece diamond whips UP from bottom
+  tl.set("#part-b", { filter: "url(#vwd-v2)" }, 1.32);
+  tl.fromTo("#vwd-v2-blur", { attr: { stdDeviation: "0 44" } }, { attr: { stdDeviation: "0 0" }, duration: 0.36, ease: "power3.out" }, 1.34);
+  tl.fromTo("#part-b", { y: 1380 }, { y: 0, duration: 0.38, ease: "power3.out" }, 1.32);
+  tl.set("#part-b", { filter: "none" }, 1.72);
+  tl.fromTo("#part-b", { scale: 1.0 }, { scale: 1.05, duration: 1.25, ease: "none" }, 1.72);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-vertical-whip-diamond"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

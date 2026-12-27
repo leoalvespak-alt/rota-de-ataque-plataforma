@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Floating Prop Sweep + Italic Glow Hook</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-bill-sweep-hook" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="bsh-mb" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="bsh-mb-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <img id="bill-tl" class="cc-prop" style="width:650px;" alt="" />
+  <img id="bill-ml" class="cc-prop" style="width:650px;" alt="" />
+  <img id="bill-br" class="cc-prop" style="width:650px;" alt="" />
+
+  <div id="txt-grp" class="cc-abs" style="inset:0;">
+    <div id="line1" class="cc-txt-w cc-italic" style="position:absolute;left:0;width:1080px;top:882px;text-align:center;font-size:60px;font-weight:600;"></div>
+    <div id="line2" class="cc-txt-w cc-italic" style="position:absolute;left:0;width:1080px;top:932px;text-align:center;font-size:148px;letter-spacing:-0.062em;">
+      <span id="w-left" style="display:inline-block;margin-right:20px;"></span><span id="w-right" style="display:inline-block;"></span>
+    </div>
+  </div>
+
+  <img id="bill-fg" class="cc-prop" style="width:650px;" alt="" />
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    prop: "../../../themes/styles/chromatic-contrast/assets/dollar-bill.png",
+    line1: "if you want to",
+    wordLeft: "sell",
+    wordRight: "online"
+  };
+
+  document.getElementById("line1").textContent = CONFIG.line1;
+  document.getElementById("w-left").textContent = CONFIG.wordLeft;
+  document.getElementById("w-right").textContent = CONFIG.wordRight;
+  ["bill-tl", "bill-ml", "bill-br", "bill-fg"].forEach((id) => { document.getElementById(id).src = CONFIG.prop; });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#txt-grp", { x: 0, filter: "none" }, 0);
+
+  // Foreground bill sweeps down-right past camera
+  tl.fromTo("#bill-fg",
+    { x: 220, y: 765, scale: 1.02, rotation: -17, filter: "blur(0px)", opacity: 1 },
+    { x: -18, y: 1130, scale: 2.08, rotation: -14, filter: "blur(6px)", opacity: 1, duration: 0.42, ease: "power2.out" }, 0);
+  tl.to("#bill-fg", { x: -40, y: 1450, scale: 2.55, rotation: -12, filter: "blur(10px)", opacity: 0, duration: 0.36, ease: "power1.in" }, 0.42);
+
+  // Background bills drift smoothly into 1.35s poster composition
+  tl.fromTo("#bill-tl", { x: 180, y: 160, scale: 0.36, rotation: -22, opacity: 0 }, { x: -180, y: 315, scale: 0.72, rotation: -18, opacity: 1, duration: 1.30, ease: "power1.out" }, 0.05);
+  tl.to("#bill-tl", { x: -720, opacity: 0, duration: 0.35, ease: "power2.in" }, 2.15);
+
+  tl.fromTo("#bill-ml", { x: 20, y: 615, scale: 0.62, rotation: 6, opacity: 0 }, { x: -275, y: 700, scale: 0.86, rotation: 4, opacity: 1, duration: 0.55, ease: "power1.out" }, 0.06);
+  tl.to("#bill-ml", { x: -660, opacity: 0, duration: 0.25 }, 0.62);
+
+  tl.fromTo("#bill-br", { x: 580, y: 1050, scale: 0.62, rotation: 34, opacity: 0 }, { x: 495, y: 1465, scale: 1.06, rotation: 22, opacity: 1, duration: 0.90, ease: "power2.out" }, 0.45);
+  tl.to("#bill-br", { x: -340, y: 1700, opacity: 0, duration: 0.40, ease: "power2.in" }, 2.15);
+
+  // Staggered hook reveal
+  tl.fromTo("#line1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power2.out" }, 0.14);
+  tl.fromTo("#w-left", { opacity: 0, y: 10, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power2.out" }, 0.42);
+  tl.fromTo("#w-right", { opacity: 0, y: 10, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power2.out" }, 0.68);
+
+  // Whip-pan out LEFT with directional SVG blur
+  tl.set("#txt-grp", { filter: "url(#bsh-mb)" }, 2.18);
+  tl.fromTo("#bsh-mb-blur", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "40 0" }, duration: 0.20, ease: "power2.in" }, 2.18);
+  tl.fromTo("#txt-grp", { x: 0 }, { x: -1180, duration: 0.42, ease: "power3.inOut" }, 2.18);
+  tl.to("#bsh-mb-blur", { attr: { stdDeviation: "0 0" }, duration: 0.16 }, 2.44);
+  tl.set("#txt-grp", { filter: "none" }, 2.62);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-bill-sweep-hook"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

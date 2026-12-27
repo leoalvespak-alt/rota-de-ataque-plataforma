@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Average Shape, One Point Stretches Out</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+#os div{position:absolute;left:0;top:880px;width:1080px;text-align:center;font-size:66px;color:#FBF3E6}
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-one-strength" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer"><div class="td-win" style="left:70px;top:190px;width:940px;height:640px"><div class="td-layer td-cam" style="transform:translate(-70px,-420px)"><div class="td-layer" data-room="a"></div><div class="td-layer" data-subject="a"></div></div></div><div id="os"><div id="os-1" class="td-title"></div><div id="os-2" class="td-title"></div></div><svg viewBox="0 0 1080 1920"><g id="os-g"></g></svg></div><div class="td-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { before: "Find the one thing you do best", after: "and stretch it" };
+  const DUR = 3.2, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  const P = (k, r) => { const a = (-90 + k * 72) * Math.PI / 180; return [540 + r * Math.cos(a), 1330 + r * Math.sin(a)]; }, I = [0, 1, 2, 3, 4], poly = (f) => "M" + I.map((k) => P(k, f(k)).map((z) => z.toFixed(1)).join(" ")).join("L") + "Z"; q("#os-g").innerHTML = [.33, .66, 1].map((s) => `<path d="${poly(() => 300 * s)}" fill="none" stroke="#FBF3E6" stroke-opacity=".22" stroke-width="4"/>`).join("") + '<path id="os-p" fill="url(#td-ag)" stroke="#FBF3E6" stroke-width="7" stroke-linejoin="round"/><circle id="os-d" fill="#fff"/>';
+  const A = [.42, .4, .44, .38, .43], D = [.56, -.08, -.1, -.04, -.09]; TD.drive(tl, 0, DUR, (t) => { const a = out((t - .4) / .8), b = back((t - 1.75) / .7), f = (k) => 300 * (A[k] + D[k] * b) * a; q("#os-p").setAttribute("d", poly(f)); const [x, y] = P(0, f(0)); q("#os-d").setAttribute("cx", x); q("#os-d").setAttribute("cy", y); q("#os-d").setAttribute("r", Math.max(0, 20 * b)); });
+  tl.fromTo("#os-g", { opacity: 0, rotation: -40, scale: .7, svgOrigin: "540 1330" }, { opacity: 1, rotation: 0, scale: 1, svgOrigin: "540 1330", duration: .9, ease: "power3.out" }, 0); TD.words(tl, "#os-1", [CONFIG.before], .25, .12); tl.to("#os-1", { opacity: 0, duration: .22 }, 1.5); TD.words(tl, "#os-2", [CONFIG.after], 1.7, .12);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-one-strength"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

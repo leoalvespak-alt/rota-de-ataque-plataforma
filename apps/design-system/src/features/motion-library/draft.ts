@@ -54,21 +54,35 @@ export async function exportMotionZip(selection: MotionSelection) {
 export async function readMotionImport(file: File): Promise<MotionSelection> {
   if (file.size > 128 * 1024 * 1024) throw Error('Arquivo acima do limite de 128 MiB.')
   let json: string
+  let zip: JSZip | undefined
   if (file.name.toLowerCase().endsWith('.zip')) {
-    const zip = await JSZip.loadAsync(file)
+    zip = await JSZip.loadAsync(file)
     const entry = zip.file('proximo-video.json')
     if (!entry) throw Error('O ZIP precisa conter proximo-video.json.')
     json = await entry.async('string')
+  } else json = await file.text()
+  const selection = JSON.parse(json) as MotionSelection
+  if (!selection || !Array.isArray(selection.items)) throw Error('Seleção inválida.')
+  const paths = new Set(selection.items.flatMap(item => Object.values(item.params ?? {}).filter(
+    (value): value is string => typeof value === 'string' && /^midia\/[\w-]+\.[a-z0-9]+$/i.test(value),
+  )))
+  if (zip) {
     let total = 0
+    const files: [string, Blob][] = []
+    for (const path of paths) if (!zip.file(path)) throw Error(`Mídia ausente no ZIP: ${path}`)
     for (const [path, member] of Object.entries(zip.files)) {
       if (!/^midia\/[\w-]+\.[a-z0-9]+$/i.test(path) || member.dir) continue
+      if (!paths.has(path)) continue
       const size = (member as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0
       total += size
       if (size > 64 * 1024 * 1024 || total > 128 * 1024 * 1024) throw Error('Mídias do ZIP acima do limite.')
       const blob = await member.async('blob')
       if (blob.size > 64 * 1024 * 1024) throw Error('Mídia acima do limite.')
-      await set(path, blob, mediaStore)
+      files.push([path, blob])
     }
-  } else json = await file.text()
-  return JSON.parse(json) as MotionSelection
+    for (const [path, blob] of files) await set(path, blob, mediaStore)
+  } else {
+    for (const path of paths) if (!await readMotionFile(path)) throw Error(`Mídia ausente neste navegador: ${path}. Importe o ZIP com mídia.`)
+  }
+  return selection
 }

@@ -1,0 +1,39 @@
+{
+  "id": "theme-style-marigold",
+  "group": "styles",
+  "slug": "marigold",
+  "title": "Marigold",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Advice and teaching talking heads of 30 to 90 seconds where the speaker keeps their own colours and each point is shown as a simple object",
+  "desc": "Natural-colour talking head with captions that mix a small grotesk line, a huge condensed word and one glowing yellow serif-italic word, cut against black and white rooms with parcels, a content machine, 3D frames and glowing pictograms. Film leaks, aperture cuts and whip pans, over a quiet steady beat.",
+  "palette": [
+    "#030303",
+    "#FFCD30",
+    "#FFFFFF",
+    "#FBFBFA",
+    "#F0B000",
+    "#EC1E2C"
+  ],
+  "how": "Link themes/styles/marigold/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/marigold/THEME.md",
+  "preview": "themes/styles/marigold/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "yellow",
+    "serif",
+    "italic",
+    "lockup",
+    "talking-head",
+    "behind-subject",
+    "white-room",
+    "black",
+    "pictogram",
+    "3d",
+    "premium"
+  ]
+}

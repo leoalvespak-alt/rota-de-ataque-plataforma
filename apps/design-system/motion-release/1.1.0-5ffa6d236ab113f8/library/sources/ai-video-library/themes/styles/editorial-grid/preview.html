@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: live preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="theme-editorial-grid" data-start="0" data-duration="18.8" data-fps="30" data-width="1080" data-height="1920">
+<!-- sound cues from the shared kits; data-start is timed so the PEAK of each sound lands on the visual hit -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="theme.js"></script>
+<script>
+(function () {
+  // sample copy about a made-up product. The presenter is a generated, fictional stand-in
+  const CONFIG = {
+    duration: 18.8,
+    hook: ["CANCELLING", "NOVA"], plans: [["Pro", "$199 / mo"], ["Team", "$49 / seat"], ["Basic", "$19 / mo"], ["Studio", "$99 / mo"]],
+    wall: ["NOVA CLOUD", "BLOCKS"],
+    value: { pre: "$", digit: 4, suf: "B", full: "$4,000,000,000", ticks: [[0.25, "$1B"], [0.5, "$2B"], [0.75, ""], [1, ""]] },
+    tier: { price: "$199", per: "/MO", plan: "Nova Pro", sub: "$199 / month", paid: "PAID", blocked: "BLOCKED" },
+    question: ["NO", "LIMITS?"],
+    radar: { nodes: ["RIVAL A", "RIVAL B", "RIVAL C", "RIVAL D"], ask: "NEXT?", close: ["FOLLOW", "ALONG"] },
+  };
+  const D = CONFIG.duration, tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  EG.live(tl, S, D);
+
+  // 1  raw frame, dissolve into the graded set, headline behind the hair, plan rows flip to cancelled
+  const A = EG.scene("#stage", 1), a = EG.who(A.who, "a", { raw: true, shot: { s: 1.2, top: 584, cx: 520 } }), F = EG.frame(A, a, { x: 208, y: 1032, w: 648, h: 600 });
+  cam(a, { s: 1.32, top: 444, cx: 474 }, 0.75, "power2.inOut", 0.35); cam(a, { s: 1.35, top: 436, cx: 470 }, 1.95, "none", 1.1);
+  EG.grade(tl, S, a, 0.5);
+  EG.rows(tl, A.back, CONFIG.plans, { at: 0.95, flip: 1.45, out: 2.98 });
+  EG.word(tl, A.back, CONFIG.hook[0], [72, 300, 936, 238], { at: 0.66, out: 2.98, st: 0.016 });
+  EG.word(tl, A.back, CONFIG.hook[1], [742, 566, 266, 150], { at: 1.24, out: 3.0, col: "lime" });
+
+  // 2  punch in, traffic on the grid, the wall
+  cam(a, { s: 1.39, top: 428, cx: 462 }, 0.3, "expo.out", 3.12); cam(a, { s: 1.42, top: 422, cx: 458 }, 1.8, "none", 3.42);
+  EG.rim(tl, a, "Llime", 3.4, 0.55); EG.signals(tl, S, A.back, { at: 3.18, hit: 4.25, out: 5.2 });
+  EG.word(tl, A.back, CONFIG.wall[0], [78, 300, 924, 238], { at: 3.26, out: 5.12 }); EG.word(tl, A.back, CONFIG.wall[1], [728, 566, 280, 150], { at: 4.22, out: 5.14, col: "lime", d: 0.3, st: 0.008 });
+  EG.rim(tl, a, "Llime", 4.26, 0, 0.1); EG.rim(tl, a, "Rred", 4.26, 1, 0.06); EG.rim(tl, a, "Rred", 4.4, 0.6, 0.5); EG.rim(tl, a, "Rred", 5.2, 0, 0.15);
+
+  // 3  the same shot shrinks into a frame while the number climbs
+  EG.pullBack(tl, F, a, { s: 0.95, top: 928, cx: 532 }, 5.26); cam(a, { s: 0.975, top: 922, cx: 532 }, 2.7, "none", 5.7);
+  EG.valuation(tl, S, A.back, { ...CONFIG.value, at: 5.34, hit: 6.75, end: 8.5 }); EG.rim(tl, a, "Rlime", 6.2, 0.9, 0.5);
+
+  // 4  paid, then blocked anyway
+  const B = EG.scene("#stage", 2), b = EG.who(B.who, "a", { shot: EG.LOW }); EG.push(tl, A.el, B.el, 8.4);
+  EG.floor(tl, S, 0, 8.38, 0.04); tl.to(S.hot, { opacity: 0, duration: 0.1 }, 8.36); tl.to(S.lime, { opacity: 0.25, duration: 0.2 }, 8.36);
+  cam(b, { s: 1.105, top: 746, cx: 546 }, 3.1, "none", 8.4); EG.tier(tl, S, B, b, { ...CONFIG.tier, at: 8.4, paidAt: 9.35, blockAt: 10.3, end: 11.5 });
+
+  // 5  the question, nearly bare
+  const Q = EG.scene("#stage", 3), q = EG.who(Q.who, "b", { shot: { s: 1.34, top: 440, cx: 488 } }); EG.push(tl, B.el, Q.el, 11.5);
+  cam(q, { s: 1.42, top: 428, cx: 484 }, 1.9, "none", 11.5); EG.rim(tl, q, "Rred", 11.5, 0.8, 0.01); EG.rim(tl, q, "Rred", 11.98, 0, 0.3); EG.rim(tl, q, "Rlime", 12.0, 0.9, 0.3);
+  tl.to(S.red, { opacity: 0, duration: 0.4 }, 11.9); tl.to(S.lime, { opacity: 0.95, duration: 0.4 }, 11.95); EG.ring(tl, S, 480, 560, 12.02, "lime");
+  EG.word(tl, Q.back, CONFIG.question[0], [72, 296, 262, 238], { at: 11.62, st: 0.03 }); EG.word(tl, Q.back, CONFIG.question[1], [366, 296, 642, 238], { at: 11.94, col: "lime" });
+
+  // 6  radar over the others, push in, close. Bottom third stays empty for the app's own buttons and caption
+  const R = EG.scene("#stage", 4), r = EG.who(R.who, "c", { shot: EG.LOW }); EG.push(tl, Q.el, R.el, 13.4); tl.to(S.lime, { opacity: 0.35, duration: 0.3 }, 13.4);
+  EG.radar(tl, S, R, r, { ...CONFIG.radar, at: 13.4, askAt: 14.5, follow: 16 }); cam(r, { s: 1.385, top: 430, cx: 487 }, 2.4, "none", 16.36);
+
+  tl.set({}, {}, D);
+  window.__timelines["theme-editorial-grid"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Option Picker Refusal Shake</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#bg { z-index: 0; }
+#pick { position: absolute; left: 100px; top: 240px; width: 880px; height: 300px; z-index: 2; transform-origin: 440px 300px; }
+.row { position: absolute; left: 0; width: 880px; height: 134px; border-radius: 34px; display: flex; align-items: center; gap: 28px; padding: 0 36px; box-shadow: 0 20px 34px rgba(30,40,0,.35); }
+.row .ic { width: 78px; height: 78px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--lt-font-pix); font-size: 56px; }
+.row b { font-size: 58px; font-weight: 800; letter-spacing: -1.2px; flex: 1; white-space: nowrap; }
+.row .rt { width: 74px; height: 74px; }
+#r1 { top: 0; background: var(--lt-mint); } #r1 .ic { background: var(--lt-ink); color: var(--lt-lime); }
+#r2 { top: 150px; background: var(--lt-ink); color: #fff; } #r2 .ic { background: var(--lt-lime); color: var(--lt-ink); } #r2 .rt { color: var(--lt-lime); }
+#cur { position: absolute; left: 640px; top: 226px; width: 92px; height: 100px; }
+#pres { z-index: 3; transform: translateY(190px); }
+#vig { z-index: 4; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-option-picker-locked" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="bg" class="lt-layer" width="1080" height="1920"></canvas>
+  <div id="pick">
+    <div class="row" id="r1">
+      <div class="ic" id="ic1"></div>
+      <b id="lbl1"></b>
+      <div class="rt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.8l5 4.9L19.5 7"/></svg></div>
+    </div>
+    <div class="row" id="r2">
+      <div class="ic" id="ic2"></div>
+      <b id="lbl2"></b>
+      <div class="rt" id="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path id="shk" d="M7.2 11V7.4a4.8 4.8 0 0 1 9.6 0V11"/><rect x="4.2" y="11" width="15.6" height="10.4" rx="2.6" fill="currentColor" stroke="none"/></svg></div>
+    </div>
+    <div id="cur"><svg viewBox="0 0 84 92"><path d="M6 5L78 40 47 49 33 84Z" fill="#fff" stroke="#0c0f07" stroke-width="6" stroke-linejoin="round"/></svg></div>
+  </div>
+  <img id="pres" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-a.webp" alt="" />
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/lime-tv/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    openIcon: "A",
+    openLabel: "Standard Plan",
+    lockedIcon: "B",
+    lockedLabel: "Private Model"
+  };
+
+  document.getElementById("ic1").textContent = CONFIG.openIcon;
+  document.getElementById("lbl1").textContent = CONFIG.openLabel;
+  document.getElementById("ic2").textContent = CONFIG.lockedIcon;
+  document.getElementById("lbl2").textContent = CONFIG.lockedLabel;
+
+  const { drawLime } = window.LT;
+  const B = document.getElementById("bg").getContext("2d");
+
+  const tl = gsap.timeline({ paused: true }), S = { t: 0 };
+  tl.to(S, { t: CONFIG.duration, duration: CONFIG.duration, ease: "none", onUpdate: () => drawLime(B, S.t) }, 0);
+  tl.set("#shk", { y: -3.4 }, 0);
+  tl.fromTo("#r1", { x: -1050 }, { x: 0, duration: 0.48, ease: "expo.out" }, 0.08);
+  tl.fromTo("#r2", { x: 1050 }, { x: 0, duration: 0.48, ease: "expo.out" }, 0.36);
+  tl.fromTo("#cur", { x: 420, y: 420 }, { x: 0, y: 0, duration: 0.68, ease: "power3.inOut" }, 0.92);
+  tl.to("#cur", { scale: 0.8, duration: 0.08 }, 1.66);
+  tl.to("#cur", { scale: 1, duration: 0.16 }, 1.74);
+  tl.to("#r2", { scale: 0.965, duration: 0.08 }, 1.66);
+  tl.to("#r2", { scale: 1, duration: 0.2, ease: "back.out(2)" }, 1.74);
+  [-20, 17, -11, 6, 0].forEach((x, i) => tl.to("#r2", { x, duration: 0.07, ease: "sine.inOut" }, 1.78 + i * 0.07));
+  tl.to("#shk", { y: 0, duration: 0.12, ease: "power3.in" }, 1.68);
+  tl.to("#lock", { scale: 1.42, duration: 0.12, ease: "power2.out" }, 1.78);
+  tl.to("#lock", { scale: 1.12, duration: 0.3, ease: "back.out(2)" }, 1.90);
+  tl.to("#cur", { x: 150, y: 120, duration: 0.5, ease: "power2.inOut" }, 2.18);
+  tl.fromTo("#pick", { rotation: 0.6 }, { rotation: -1.4, duration: 2.5, ease: "sine.inOut" }, 0.1);
+  tl.to("#pick", { scale: 0.2, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.82);
+  tl.set({}, {}, CONFIG.duration);
+
+  drawLime(B, 0);
+  window.__timelines["lt-option-picker-locked"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Two-path redline split comparison</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="rl-split-path-compare" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="rl-persp">
+    <div id="rig" class="rl-rig">
+      <div id="world" class="rl-world">
+        <div class="rl-desk" data-rl-desk></div>
+        <svg style="position:absolute;left:0;top:0;overflow:visible" width="10" height="10" fill="none" stroke="#FF3B1F" stroke-width="17" stroke-linecap="round">
+          <path id="pa" pathLength="1" stroke-dasharray="1" d="M540 -40V220C540 370 262 300 262 470V770"/>
+          <path id="pb" pathLength="1000" stroke-dasharray="1000" d="M540 -40V220C540 370 818 300 818 470V1160"/>
+        </svg>
+        <div id="cpu" class="rl-chip" style="left:42px;top:458px;width:440px">Public users</div>
+        <div id="cin" class="rl-chip" style="left:598px;top:458px;width:440px">Internal teams</div>
+        <div id="wall" class="rl-wall" style="left:-420px;top:760px;width:960px;height:176px">
+          <div style="position:absolute;left:468px;top:0;font-weight:800;font-size:100px;line-height:176px;letter-spacing:-0.04em;color:#fff">Blocked</div>
+        </div>
+        <div id="quote" class="rl-doc rl-doc-body" style="left:82px;top:1148px;width:916px;height:390px;padding:44px 52px">
+          <div class="rl-eyebrow" style="font-size:28px;padding-bottom:16px"><span>INTERNAL POLICY MEMO</span><span>EXEMPTION</span></div>
+          <div class="rl-doc-copy" style="font-size:40px;margin-top:24px;line-height:1.42"><span class="rl-mark-wrap">&ldquo;Our internal research models do not have these limits.&rdquo;<i id="hi" class="rl-hl"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img id="light" class="rl-light" data-rl-light alt="" />
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    leftLabel: "Public users",
+    rightLabel: "Internal teams",
+    blockedText: "Blocked"
+  };
+  RL.fill();
+  document.querySelector("#cpu").textContent = CONFIG.leftLabel;
+  document.querySelector("#cin").textContent = CONFIG.rightLabel;
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#hi", { scaleX: 0 });
+  gsap.set("#pa", { strokeDashoffset: 1 });
+  gsap.set("#pb", { strokeDashoffset: 1000 });
+  gsap.set("#wall", { x: -1020 });
+  gsap.set("#quote", { rotation: 0.9, opacity: 0, y: 40 });
+  tl.set("#rig", { scale: 0.92, rotationX: 12, rotationY: -3 }, 0);
+  tl.to("#rig", { scale: 0.98, rotationX: 4, rotationY: 2, duration: 1.4, ease: "sine.inOut" }, 0);
+  tl.fromTo("#cpu", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.25);
+  tl.fromTo("#cin", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.36);
+  RL.draw(tl, "#pa", 0.35, 0.72, "power2.inOut");
+  tl.to("#pb", { strokeDashoffset: 0, duration: 1.32, ease: "power2.inOut" }, 0.35);
+  tl.to("#wall", { x: 0, duration: 0.22, ease: "power3.in" }, 1.05);
+  tl.to("#world", { y: -80, duration: 0.9, ease: "power3.inOut" }, 1.35);
+  tl.to("#rig", { scale: 1.03, rotationX: 0, rotationY: -1, duration: 1.9, ease: "sine.inOut" }, 1.4);
+  tl.to("#quote", { opacity: 1, y: 0, duration: 0.48, ease: "power4.out" }, 1.5);
+  RL.stroke(tl, "#hi", 1.96, 0.56, "power2.inOut");
+  tl.to("#light", { x: 52, y: 46, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rl-split-path-compare"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

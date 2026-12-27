@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { motionById, motionCatalog, motionIndex, motionReleaseRoot } from '@/server/motion/catalog'
 import { inspectMotionMedia, MAX_MOTION_BYTES } from '@/server/motion/media'
 import { privateMotionStorage } from '@/server/motion/storage'
+import { gsapConfirmed, publicationAudit } from '@/server/motion/publication'
 import { isMediaRule, validateMotion, type MotionSelection } from '@/features/motion-library/contract'
 import { ApiError } from './helpers'
 import { getAuthenticatedUserId, rateLimit } from '../auth'
@@ -30,6 +31,7 @@ const publicJob = (row: Record<string, unknown>) => ({
 })
 function requireRender() {
   if (process.env.MOTION_RENDER_ENABLED !== 'true') throw new ApiError(503, 'Render Motion ainda não liberado.')
+  if (!gsapConfirmed()) throw new ApiError(503, 'Direitos de execução GSAP ainda não confirmados.')
 }
 function mediaReferences(selection: MotionSelection) {
   const refs = new Map<string, string>()
@@ -104,6 +106,7 @@ export const motionRoutes = new Hono()
   })
   .get('/catalog', rateLimit(120, 60_000), c => c.json(motionIndex()))
   .get('/credits', rateLimit(60, 60_000), c => c.text(readFileSync(join(motionReleaseRoot, 'THIRD-PARTY-NOTICES.md'), 'utf8')))
+  .get('/publication', rateLimit(30, 60_000), c => c.json(publicationAudit))
   .get('/catalog/:id', rateLimit(240, 60_000), c => {
     const item = motionById.get(c.req.param('id'))
     if (!item) throw new ApiError(404, 'Recurso Motion não encontrado.')
@@ -114,11 +117,13 @@ export const motionRoutes = new Hono()
       { source: string; upstreamId: string; category: string; status: string; reason: string }[]
     const pending = inventory.filter(item => ['pending', 'duplicate'].includes(item.status))
       .map(({ source, upstreamId, category, status, reason }) => ({ source, upstreamId, category, status, reason }))
-    return c.json({ items: pending })
+    const rights = publicationAudit.items.filter(item => item.decision === 'pending')
+      .map(item => ({ source: item.source, upstreamId: item.id, category: item.category, status: 'pending', reason: item.reason }))
+    return c.json({ items: [...rights, ...pending] })
   })
   .get('/capabilities', c => c.json({
-    preview: process.env.MOTION_PREVIEW_ENABLED === 'true',
-    render: process.env.MOTION_RENDER_ENABLED === 'true',
+    preview: process.env.MOTION_PREVIEW_ENABLED === 'true' && gsapConfirmed(),
+    render: process.env.MOTION_RENDER_ENABLED === 'true' && gsapConfirmed(),
     remotion: process.env.MOTION_REMOTION_LICENSE_CONFIRMED === 'true',
   }))
   .post('/uploads', rateLimit(20, 60_000), bodyLimit({

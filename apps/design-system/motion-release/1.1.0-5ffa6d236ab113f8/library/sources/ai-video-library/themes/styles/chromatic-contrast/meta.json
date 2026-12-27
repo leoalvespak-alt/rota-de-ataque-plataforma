@@ -1,0 +1,40 @@
+{
+  "id": "theme-style-chromatic-contrast",
+  "group": "styles",
+  "slug": "chromatic-contrast",
+  "title": "Chromatic Contrast",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "High-retention faceless marketing, sales psychology, hook explainers and contrast reels alternating dark bloom beats with bright white studio moments",
+  "desc": "Pure black (#000000) alternating with radial-vignette white studio grounds (#F5F5F5 to #5E5E5E), tight-tracked bold Inter typography with subtle cyan/amber RGB chromatic aberration and soft white or neon-mint (#63FF8F) bloom, floating 3D cut-out props, red vs green neon pill callouts, circular iris and diagonal black wipes, and SVG directional motion-blurred whip-pans.",
+  "palette": [
+    "#000000",
+    "#f5f5f5",
+    "#212121",
+    "#63ff8f",
+    "#ff1e1e",
+    "#ffffff"
+  ],
+  "how": "Link themes/styles/chromatic-contrast/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/chromatic-contrast/THEME.md",
+  "preview": "themes/styles/chromatic-contrast/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "dark",
+    "white-vignette",
+    "chromatic-aberration",
+    "glow",
+    "kinetic-type",
+    "whip-pan",
+    "motion-blur",
+    "faceless",
+    "marketing",
+    "psychology",
+    "3d-props",
+    "reusable"
+  ]
+}

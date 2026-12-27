@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Signals Calm Down Both Sides + Breath Bar</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+#sg-b{position:absolute;left:240px;top:1330px;width:600px;height:104px;border-radius:52px;background:rgba(251,243,230,.96);overflow:hidden;box-shadow:0 16px 44px rgba(26,15,4,.3)}#sg-b i{position:absolute;inset:0;background:var(--td-warm);transform-origin:0 50%}#sg-b span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:50px;letter-spacing:-.035em;color:#0B2E33;padding-bottom:4px}
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-side-signals" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-room="c"></div></div>
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="sg"></svg></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-subject="c"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><div id="sg-b"><i></i><span id="sg-1"></span><span id="sg-2"></span></div></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { inhale: "breathe in", exhale: "breathe out" };
+  const DUR = 3.6, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  q("#sg-1").textContent = CONFIG.inhale; q("#sg-2").textContent = CONFIG.exhale; let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, G = Array.from({ length: 10 }, () => Array.from({ length: 62 }, () => rnd() * 2 - 1)), N = G.map((_, k) => TD.el("path", { fill: "none", stroke: k % 5 ? "#fff" : "url(#td-agv)", "stroke-width": k % 5 ? 3.4 : 9, "stroke-opacity": k % 5 ? .62 : 1, "stroke-linejoin": "round", "stroke-linecap": "round" }, q("#sg")));
+  TD.drive(tl, 0, DUR, (t) => { const D = io(t / .9), c = sm((t - 1.1) / 1.1); N.forEach((p, k) => { const i = k % 5, cx = k < 5 ? 120 + i * 14 : 960 - i * 14; let d = ""; for (let y = -20; y <= -20 + 1330 * D; y += 8) { const f = y / 23 + 2, n = Math.floor(f), jag = lerp(G[k][(n + 60) % 60], G[k][(n + 61) % 60], f - n) * (60 + i * 20) * (1 + .25 * Math.sin(t * 10 + n)), calm = Math.sin(y / (120 + i * 7) + t * 1.3 + i * .35) * (44 + i * 13); d += (d ? "L" : "M") + (cx + lerp(jag, calm, c)).toFixed(1) + " " + y; } p.setAttribute("d", d || "M-99 -99"); }); });
+  tl.fromTo("#sg-b", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out" }, .9); tl.fromTo("#sg-b i", { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "sine.inOut" }, 1.05); tl.to("#sg-b i", { scaleX: 0, duration: 1.1, ease: "sine.inOut" }, 2.15); tl.fromTo("#sg-1", { opacity: 1 }, { opacity: 0, duration: .18 }, 2.05); tl.fromTo("#sg-2", { opacity: 0 }, { opacity: 1, duration: .18 }, 2.17); tl.to("#sg,#sg-b", { opacity: 0, duration: .3 }, DUR - .3);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-side-signals"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

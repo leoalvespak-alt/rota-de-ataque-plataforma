@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Minimal Chromatic Word-Pulse Outro + Series Card</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+<style>
+  .ow {
+    position: absolute; left: 0; width: 1080px; text-align: center;
+    font-weight: 600; letter-spacing: -0.048em;
+  }
+  #wm {
+    position: absolute; left: 0; width: 1080px; top: 1330px; text-align: center;
+    color: rgba(205, 205, 205, 0.62); font-size: 34px; font-weight: 500; letter-spacing: -0.02em;
+    text-shadow: -1.2px 0 0.8px rgba(0, 165, 255, 0.30), 1.2px 0 0.8px rgba(255, 115, 0, 0.30);
+  }
+</style>
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-minimal-word-outro" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="w1" class="cc-txt-w ow" style="top:920px;font-size:70px;"></div>
+  <div id="w2" class="cc-txt-w ow" style="top:912px;font-size:88px;"></div>
+  <div id="w3" class="cc-txt-w ow" style="top:922px;font-size:66px;"></div>
+  <div id="series" class="cc-txt-w ow" style="top:916px;font-size:50px;letter-spacing:-0.036em;"></div>
+  <div id="wm"></div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    words: ["and they", "welcome", "in"],
+    seriesTitle: "Marketing Psychology Series",
+    handle: "@yourhandle"
+  };
+
+  document.getElementById("w1").textContent = CONFIG.words[0];
+  document.getElementById("w2").textContent = CONFIG.words[1];
+  document.getElementById("w3").textContent = CONFIG.words[2];
+  document.getElementById("series").textContent = CONFIG.seriesTitle;
+  document.getElementById("wm").textContent = CONFIG.handle;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#wm", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0.06);
+  tl.to("#wm", { opacity: 0, duration: 0.45, ease: "power1.in" }, 2.70);
+
+  tl.fromTo("#w1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14 }, 0.05);
+  tl.to("#w1", { opacity: 0, duration: 0.08 }, 0.42);
+
+  tl.fromTo("#w2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14 }, 0.52);
+  tl.to("#w2", { opacity: 0, duration: 0.08 }, 0.94);
+
+  tl.fromTo("#w3", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12 }, 1.04);
+  tl.to("#w3", { opacity: 0, duration: 0.10 }, 1.44);
+
+  tl.fromTo("#series", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 1.56);
+  tl.to("#series", { opacity: 0, duration: 0.45, ease: "power1.in" }, 2.70);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-minimal-word-outro"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

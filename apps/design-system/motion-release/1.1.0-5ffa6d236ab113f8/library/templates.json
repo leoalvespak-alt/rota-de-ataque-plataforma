@@ -1,0 +1,2966 @@
+[
+  {
+    "id": "rota-template-urgente-plantao",
+    "name": "Plantão de concurso",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Notícia urgente",
+    "proposal": "Plantão",
+    "style": "dark",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "broadcast",
+        "label": "Plantão",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "numbers",
+        "label": "Dados essenciais",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "ticker",
+        "label": "Prazo",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Notícia urgente. Plantão, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Notícia urgente",
+      "Plantão",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "broadcast",
+      "numbers",
+      "ticker",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#171717"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#f5f2ea"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "EDITAL PUBLICADO",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Concurso Alfa • publicação de exemplo",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Saiu o edital do concurso Alfa.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "120 VAGAS",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "R$ 8.400 • nível superior",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Confira as vagas e a remuneração.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "INSCRIÇÕES",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "12 a 28 de março • datas fictícias",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Anote o período de inscrição.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "LEIA O EDITAL",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Salve para consultar depois.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Confira o documento completo.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-urgente-mancha",
+    "name": "Edição extra",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Notícia urgente",
+    "proposal": "Editorial",
+    "style": "paper",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "headline",
+        "label": "Manchete",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "document",
+        "label": "Prova documental",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "grifo e abertura"
+      },
+      {
+        "id": "cena-3",
+        "layout": "split",
+        "label": "Resumo",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Notícia urgente. Editorial, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Notícia urgente",
+      "Editorial",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "headline",
+      "document",
+      "split",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#ece9e1"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#151515"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "ACABA DE SAIR",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Edição extra • Concurso Beta",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "O edital de exemplo acabou de sair.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "PUBLICAÇÃO OFICIAL",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Abertura de concurso • trecho ilustrativo",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Veja onde começa o documento.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "80 VAGAS",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "2 ETAPAS",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Anote os dois dados principais.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "CONFIRA OS PRAZOS",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Salve esta notícia.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Confira os prazos completos.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-edital-lupa",
+    "name": "Edital sob a lupa",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Análise de edital",
+    "proposal": "Investigação",
+    "style": "paper",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "headline",
+        "label": "Gancho",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "document",
+        "label": "Documento grifado",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "grifo e abertura"
+      },
+      {
+        "id": "cena-3",
+        "layout": "quote",
+        "label": "Leitura do trecho",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Análise de edital. Investigação, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Análise de edital",
+      "Investigação",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "headline",
+      "document",
+      "quote",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#ece9e1"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#151515"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "ATENÇÃO AO ITEM 4",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Requisito de exemplo",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Este item merece atenção.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "4.2 REQUISITOS",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Escolaridade • documentação • prazo",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Leia o requisito com cuidado.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "COMPROVAÇÃO NA POSSE",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Trecho inventado para demonstração",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Observe o momento da comprovação.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "MARQUE O TRECHO",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Volte ao edital original.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Verifique no edital oficial.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-edital-dossie",
+    "name": "Dossiê do edital",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Análise de edital",
+    "proposal": "Dossiê",
+    "style": "dark",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "archive",
+        "label": "Contexto",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "document-dark",
+        "label": "Recorte e zoom",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "grifo e abertura"
+      },
+      {
+        "id": "cena-3",
+        "layout": "steps",
+        "label": "Implicações",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Análise de edital. Dossiê, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Análise de edital",
+      "Dossiê",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "archive",
+      "document-dark",
+      "steps",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#171717"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#f5f2ea"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "O QUE MUDOU?",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Edição ilustrativa • versão 02",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Vamos conferir a mudança.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "ITEM 7.1",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Provas e etapas • exemplo fictício",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "O documento traz esta condição.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "LEIA • COMPARE • ANOTE",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Três passos para revisar o trecho.",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Separe os pontos que afetam sua prova.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "GUARDE A FONTE",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Consulte a versão oficial.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Guarde a fonte e a data.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-comparativo-duelo",
+    "name": "Dois concursos, lado a lado",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Comparação",
+    "proposal": "Duelo",
+    "style": "dark",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "split",
+        "label": "Abertura",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "numbers",
+        "label": "Vagas",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "bars",
+        "label": "Remuneração",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Comparação. Duelo, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Comparação",
+      "Duelo",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "split",
+      "numbers",
+      "bars",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#171717"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#f5f2ea"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "CONCURSO ALFA",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "CONCURSO BETA",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Qual deles se encaixa no seu objetivo?",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "120 × 80",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Vagas ilustrativas",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Compare o número de vagas.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "R$ 8.400 × R$ 6.200",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Valores fictícios",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Observe também a remuneração.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "COMPARE OS EDITAIS",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Escolha com base nos requisitos.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "A decisão depende dos requisitos.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-comparativo-ficha",
+    "name": "Ficha comparativa",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Comparação",
+    "proposal": "Ficha",
+    "style": "paper",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "headline",
+        "label": "Gancho",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "table",
+        "label": "Ficha de critérios",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "split",
+        "label": "Critério decisivo",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Comparação. Ficha, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Comparação",
+      "Ficha",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "headline",
+      "table",
+      "split",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#ece9e1"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#151515"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "QUAL É SUA ROTA?",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Duas seleções fictícias",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Vamos comparar as duas opções.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "ALFA × BETA",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Escolaridade e etapas",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Veja os critérios lado a lado.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "2 ETAPAS",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "3 ETAPAS",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Considere sua disponibilidade.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "DEFINA A PRIORIDADE",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Leia ambos os documentos.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Defina sua prioridade com os editais.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-apresentador-painel",
+    "name": "Apresentador com painel de dados",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Apresentador e gráficos",
+    "proposal": "Painel",
+    "style": "dark",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "presenter",
+        "label": "Título atrás do apresentador",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "bars",
+        "label": "Gráfico de barras",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "numbers",
+        "label": "Número em foco",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Apresentador e gráficos. Painel, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Apresentador e gráficos",
+      "Painel",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "presenter",
+      "bars",
+      "numbers",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#171717"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#f5f2ea"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "120 VAGAS",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Concurso de exemplo",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Vamos entender estes números.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "DISTRIBUIÇÃO",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Dados simulados por área",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Esta é a distribuição ilustrativa.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "R$ 8.400",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Remuneração de exemplo",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Confira o valor ilustrativo.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "CONFIRA OS DADOS",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Salve o vídeo.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Confira os dados na fonte.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-apresentador-estudio",
+    "name": "Estúdio analítico",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Apresentador e gráficos",
+    "proposal": "Estúdio",
+    "style": "paper",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "presenter",
+        "label": "Introdução",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "dashboard",
+        "label": "Painel de indicadores",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "quote",
+        "label": "Síntese",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Apresentador e gráficos. Estúdio, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Apresentador e gráficos",
+      "Estúdio",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "presenter",
+      "dashboard",
+      "quote",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#ece9e1"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#151515"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "ENTENDA OS DADOS",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Painel editorial",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Hoje vamos ler os dados.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "3 INDICADORES",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Exemplo de análise",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Estes são os três indicadores.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "FOCO NO REQUISITO",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Uma conclusão ilustrativa",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "O requisito orienta a decisão.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "REVISE SUA ESTRATÉGIA",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Guarde esta análise.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Revise sua estratégia com os dados.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-doc-cronologia",
+    "name": "Cronologia de uma seleção",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Mini-documentário",
+    "proposal": "Arquivo",
+    "style": "dark",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "archive",
+        "label": "Abertura",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "timeline",
+        "label": "Cronologia",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "document-dark",
+        "label": "Documento",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "grifo e abertura"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Mini-documentário. Arquivo, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Mini-documentário",
+      "Arquivo",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "archive",
+      "timeline",
+      "document-dark",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#171717"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#f5f2ea"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "ANTES DO EDITAL",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Linha do tempo de exemplo",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Toda seleção tem uma história.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "DA AUTORIZAÇÃO À PROVA",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Marcos fictícios: autorização, edital, prova",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Veja os marcos da sequência.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "O MARCO PRINCIPAL",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Trecho ilustrativo de publicação",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "A publicação define os próximos passos.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "ACOMPANHE OS MARCOS",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Guarde a cronologia.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Acompanhe os marcos oficiais.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-doc-reportagem",
+    "name": "Reportagem curta",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Mini-documentário",
+    "proposal": "Reportagem",
+    "style": "paper",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "headline",
+        "label": "Abertura",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "archive",
+        "label": "Contexto visual",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "timeline",
+        "label": "Desdobramento",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Mini-documentário. Reportagem, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Mini-documentário",
+      "Reportagem",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "headline",
+      "archive",
+      "timeline",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#ece9e1"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#151515"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "A JORNADA DA VAGA",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Reportagem fictícia",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "O caminho começa com uma oportunidade.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "O CONTEXTO",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Imagem ou gravação de apoio",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "O contexto ajuda a entender o processo.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "TRÊS MOMENTOS",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Planejamento • seleção • resultado",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Há três momentos importantes.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "O PRÓXIMO PASSO",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Consulte as fontes.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Acompanhe o próximo passo.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-plataforma-tour",
+    "name": "Tour guiado da plataforma",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Demonstração de plataforma",
+    "proposal": "Tour",
+    "style": "dark",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "headline",
+        "label": "Gancho",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "screen",
+        "label": "Visão geral",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "steps",
+        "label": "Demonstração guiada",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Demonstração de plataforma. Tour, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Demonstração de plataforma",
+      "Tour",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "headline",
+      "screen",
+      "steps",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#171717"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#f5f2ea"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "SEU ESTUDO EM UM LUGAR",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "Interface fictícia de demonstração",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Veja como organizar os estudos.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "PAINEL DE ESTUDOS",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Substitua pela gravação da plataforma",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Comece pelo painel.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "ESCOLHA • PRATIQUE • REVISE",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Exemplo de percurso",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Escolha, pratique e revise.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "COMECE A MISSÃO",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Acesse a plataforma.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Comece sua próxima missão.",
+        "maxLength": 110
+      }
+    }
+  },
+  {
+    "id": "rota-template-plataforma-fluxo",
+    "name": "Fluxo de estudo em movimento",
+    "category": "Templates completos",
+    "kind": "template",
+    "renderer": "hyperframes",
+    "aspects": [
+      "9:16"
+    ],
+    "duration": 10,
+    "format": "Demonstração de plataforma",
+    "proposal": "Fluxo",
+    "style": "paper",
+    "scenes": [
+      {
+        "id": "cena-1",
+        "layout": "split",
+        "label": "Antes e depois",
+        "duration": 2,
+        "title": "title1",
+        "body": "body1",
+        "caption": "caption1",
+        "transition": "corte seco"
+      },
+      {
+        "id": "cena-2",
+        "layout": "screen-light",
+        "label": "Tela em destaque",
+        "duration": 3,
+        "title": "title2",
+        "body": "body2",
+        "caption": "caption2",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-3",
+        "layout": "dashboard",
+        "label": "Resultado do fluxo",
+        "duration": 3,
+        "title": "title3",
+        "body": "body3",
+        "caption": "caption3",
+        "transition": "corte com deslocamento"
+      },
+      {
+        "id": "cena-4",
+        "layout": "closing",
+        "label": "Encerramento",
+        "duration": 2,
+        "title": "title4",
+        "body": "body4",
+        "caption": "caption4",
+        "transition": "cortina editorial"
+      }
+    ],
+    "description": "Demonstração de plataforma. Fluxo, quatro cenas editáveis com abertura, desenvolvimento e fechamento.",
+    "tags": [
+      "Demonstração de plataforma",
+      "Fluxo",
+      "template",
+      "reels",
+      "roteiro",
+      "legendas",
+      "split",
+      "screen-light",
+      "dashboard",
+      "closing"
+    ],
+    "source": {
+      "label": "Rota Motion Studio",
+      "repository": "local",
+      "revision": "1.4.0",
+      "license": "MIT",
+      "file": "library/templates.json",
+      "upstreamPath": "library/templates.json"
+    },
+    "renderFile": "library/template-scene.js",
+    "previewFile": "library/preview.html",
+    "dependencies": [
+      "library/template-scene.css",
+      "library/scene.js",
+      "library/scene.css",
+      "library/brand/Rajdhani-Bold.ttf",
+      "library/brand/IBMPlexSans.ttf"
+    ],
+    "parameters": {
+      "duration": {
+        "type": "number",
+        "label": "Duração total (s)",
+        "default": 10,
+        "min": 8,
+        "max": 60
+      },
+      "accent": {
+        "type": "color",
+        "label": "Destaque",
+        "default": "#c1121f"
+      },
+      "background": {
+        "type": "color",
+        "label": "Fundo",
+        "default": "#ece9e1"
+      },
+      "foreground": {
+        "type": "color",
+        "label": "Texto",
+        "default": "#151515"
+      },
+      "demo": {
+        "type": "string",
+        "label": "Identificação",
+        "default": "DEMONSTRAÇÃO • DADOS FICTÍCIOS",
+        "maxLength": 70
+      },
+      "media": {
+        "type": "media",
+        "label": "Gravação principal ou imagem",
+        "default": ""
+      },
+      "subjectMedia": {
+        "type": "media",
+        "label": "Recorte do apresentador (PNG/WebP transparente)",
+        "default": "",
+        "accept": "image"
+      },
+      "documentMedia": {
+        "type": "media",
+        "label": "Imagem do documento",
+        "default": "",
+        "accept": "image"
+      },
+      "screenMedia": {
+        "type": "media",
+        "label": "Imagem ou gravação da plataforma",
+        "default": ""
+      },
+      "detailMedia": {
+        "type": "media",
+        "label": "Imagem de apoio",
+        "default": "",
+        "accept": "image"
+      },
+      "narration": {
+        "type": "audio",
+        "label": "Narração local (WAV/MP3/M4A)",
+        "default": ""
+      },
+      "wordsFile": {
+        "type": "words",
+        "label": "palavras-final.json (da edição final)",
+        "default": ""
+      },
+      "firstValue": {
+        "type": "number",
+        "label": "Indicador 1",
+        "default": 72,
+        "min": 0,
+        "max": 100
+      },
+      "secondValue": {
+        "type": "number",
+        "label": "Indicador 2",
+        "default": 49,
+        "min": 0,
+        "max": 100
+      },
+      "thirdValue": {
+        "type": "number",
+        "label": "Indicador 3",
+        "default": 84,
+        "min": 0,
+        "max": 100
+      },
+      "title1": {
+        "type": "string",
+        "label": "Cena 1 • título",
+        "default": "ESTUDO SOLTO",
+        "maxLength": 65
+      },
+      "body1": {
+        "type": "string",
+        "label": "Cena 1 • texto/dados",
+        "default": "ROTINA GUIADA",
+        "maxLength": 150
+      },
+      "caption1": {
+        "type": "string",
+        "label": "Cena 1 • legenda de demonstração",
+        "default": "Veja a diferença de organização.",
+        "maxLength": 110
+      },
+      "title2": {
+        "type": "string",
+        "label": "Cena 2 • título",
+        "default": "ABRA SUA TRILHA",
+        "maxLength": 65
+      },
+      "body2": {
+        "type": "string",
+        "label": "Cena 2 • texto/dados",
+        "default": "Tela fictícia, substitua pela captura real",
+        "maxLength": 150
+      },
+      "caption2": {
+        "type": "string",
+        "label": "Cena 2 • legenda de demonstração",
+        "default": "Abra a trilha de estudo.",
+        "maxLength": 110
+      },
+      "title3": {
+        "type": "string",
+        "label": "Cena 3 • título",
+        "default": "PROGRESSO VISÍVEL",
+        "maxLength": 65
+      },
+      "body3": {
+        "type": "string",
+        "label": "Cena 3 • texto/dados",
+        "default": "Indicadores fictícios",
+        "maxLength": 150
+      },
+      "caption3": {
+        "type": "string",
+        "label": "Cena 3 • legenda de demonstração",
+        "default": "Acompanhe seu avanço.",
+        "maxLength": 110
+      },
+      "title4": {
+        "type": "string",
+        "label": "Cena 4 • título",
+        "default": "EXPERIMENTE A TRILHA",
+        "maxLength": 65
+      },
+      "body4": {
+        "type": "string",
+        "label": "Cena 4 • texto/dados",
+        "default": "Acesse a plataforma.",
+        "maxLength": 150
+      },
+      "caption4": {
+        "type": "string",
+        "label": "Cena 4 • legenda de demonstração",
+        "default": "Experimente a trilha.",
+        "maxLength": 110
+      }
+    }
+  }
+]

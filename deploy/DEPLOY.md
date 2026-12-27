@@ -4,6 +4,12 @@
 
 O workflow inclui a imagem `rota-design-motion`. O Compose inicia o worker e a origem de prévia com flags desligadas por padrão. Antes de liberar, confira direitos, bucket privado, DNS, capacidade e política de rede. Consulte [Biblioteca Motion](../docs/BIBLIOTECA_MOTION.md) para gates, retenção e recuperação. O script local de build inclui a imagem do worker quando a alternativa de release local for autorizada.
 
+A projeção pública contém apenas os IDs liberados em [auditoria](../docs/MOTION-AUDITORIA-PUBLICACAO.md). Confirme os direitos de execução de GSAP antes de definir `MOTION_GSAP_CONFIRMED=true`. Remotion exige confirmação própria e revisão dos itens retidos antes de alterar `MOTION_REMOTION_LICENSE_CONFIRMED`. Configure `MOTION_AUDIENCE=pilot` e `MOTION_ACCESS_USER_IDS` com IDs de contas de teste. Habilite `MOTION_PREVIEW_ENABLED` e `MOTION_RENDER_ENABLED` somente na janela autorizada. O bucket `S3_BUCKET_MOTION` deve ser exclusivo e privado.
+
+Antes da janela, registre a tag ativa e a tag candidata, verifique o backup do banco e o impacto da migração aditiva `0034_motion_library.sql`. Confira DNS, TLS e túnel do host de prévia. Após o deploy autorizado, teste a sessão piloto, a fila, o download privado e o isolamento entre contas. Em falha, desligue novas submissões, retorne à tag anterior pelo runbook e preserve schema, jobs e objetos para diagnóstico. A ampliação da audiência exige aceite e autorização.
+
+Configure `S3_MOTION_ACCESS_KEY_ID` e `S3_MOTION_SECRET_ACCESS_KEY` em segredo no ambiente do serviço. A conta deve ter acesso restrito ao bucket Motion e à leitura da política desse bucket. A aplicação recusa a chave compartilhada do Design.
+
 Este stack tem produção no host WSL2, com imagens construídas pelo GitHub
 Actions e publicadas no GHCR. O WSL2 é o host de produção, não uma cópia de
 desenvolvimento: o Cloudflare Tunnel publica o serviço sem expor PostgreSQL,

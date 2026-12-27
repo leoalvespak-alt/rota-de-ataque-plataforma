@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — White Blinds Cut</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cg-blinds-cut" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+  <div id="a" class="cg-layer"></div><div id="b" class="cg-layer"></div><div id="c" class="cg-layer"></div><div id="fx" class="cg-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 3,
+    cuts: [1, 2.1],                                  // when scene B and scene C take over
+    speaker: "b",                                    // a pose letter or "your-frame.jpg"
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    a: [{ base: 441, cx: 540, words: [{ t: "from the", k: "s", in: "slide", at: .1, d: .17 }] }, { base: 556, cx: 540, words: [{ t: "GRAPHIC", k: "h", f: "blue", at: .28, d: .17 }] }],
+    b: [{ base: 1076, left: 232, words: [{ t: "back to", in: "trail", at: 0 }] }, { base: 1190, left: 232, words: [{ t: "THE FACE", k: "h", f: "sky", at: .35, d: .17 }] }],
+  };
+  const tl = gsap.timeline({ paused: true });
+  const $ = (id) => document.getElementById(id), [c1, c2] = CONFIG.cuts;
+  CG.scene.object($("a"), tl, 0, { still: true, dur: CONFIG.dur, lines: CONFIG.a });
+  CG.scene.talk($("b"), tl, c1, { speaker: CONFIG.speaker, start: 1.25, lines: CONFIG.b });
+  CG.scene.ringed($("c"), tl, c2, { lines: [] });
+  tl.set("#a", { visibility: "visible" }, 0).set("#b, #c", { visibility: "hidden" }, 0);
+  tl.set("#a", { visibility: "hidden" }, c1).set("#b", { visibility: "visible" }, c1);
+  tl.set("#b", { visibility: "hidden" }, c2).set("#c", { visibility: "visible" }, c2);
+  CG.blinds(tl, $("fx"), c1); CG.blinds(tl, $("fx"), c2);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cg-blinds-cut"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

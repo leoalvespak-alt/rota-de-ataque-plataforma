@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Parchment Lime — Lime Badge Pop: Suited Avatar / Shrug</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/parchment-lime/theme.css" />
+<style>
+/* one emoji image cut into body + two forearms that hinge at the elbow */
+.arm { left: 0; top: 0; width: 558px; }
+#al { clip-path: polygon(0 0, 27% 0, 27% 46%, 25.5% 60%, 27% 72%, 20% 80%, 0 80%); transform-origin: 19% 70%; }
+#ar { clip-path: polygon(100% 0, 73% 0, 73% 46%, 74.5% 60%, 73% 72%, 80% 80%, 100% 80%); transform-origin: 79% 70%; }
+#bd { clip-path: polygon(27% 0, 73% 0, 73% 44%, 75.5% 60%, 82% 70%, 92% 62%, 92% 80%, 60% 100%, 30% 100%, 8% 80%, 8% 62%, 18% 70%, 24.5% 60%, 27% 44%); }
+</style>
+</head>
+<body>
+<div id="stage" class="pl-stage" data-composition-id="pl-lime-badge-pop" data-start="0" data-duration="3.0" data-fps="25" data-width="1080" data-height="1920">
+  <div id="s" class="pl-scene"><img class="pl-plate replace-subject" data-src="plate" alt="" />
+    <div id="b1"><div id="d1" class="pl-disc" style="left:527px;top:1248px"></div><div class="pl-abs" style="left:251.5px;top:972.5px;width:551px;height:551px;border-radius:50%;overflow:hidden"><img id="man" class="pl-abs" data-src="avatar" style="left:-4px;top:-4px;width:560px;transform-origin:50% 100%" alt="" /></div></div>
+    <div id="b2" style="visibility:hidden"><div id="d2" class="pl-disc" style="left:539px;top:1235px"></div>
+      <div class="pl-abs" style="left:261px;top:957px;width:558px;height:558px"><img id="al" class="pl-abs arm" data-src="emoji" alt="" /><img id="ar" class="pl-abs arm" data-src="emoji" alt="" /><img id="bd" class="pl-abs arm" data-src="emoji" alt="" /></div></div>
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  // ---- Edit this block. Image names resolve against the theme's assets/ folder unless they contain a slash. ----
+  const CONFIG = {
+    duration: 3.0,
+    plate:  "speaker-frame.jpg",
+    avatar: "pro-avatar.png",
+    emoji:  "shrug-emoji.png",
+    swapAt: 1.60                               // set above `duration` to use the avatar badge only
+  };
+
+  /* ---- Parchment Lime motion kit: curves sampled from the reference at 25fps ---- */
+  const F = 1 / 25, ASSETS = "../../../themes/styles/parchment-lime/assets/";
+  const track = (s) => (t) => { const x = Math.max(0, Math.min(1, t)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(x)); return s[i] + (s[i + 1] - s[i]) * (x - i); };
+  const CURVE = {
+    maskW: [0, .146, .589, .866, 1, 1.06, 1.074, 1.068, 1.023, 1.006, 1],     // window opens: width leads height, 7% overshoot
+    maskH: [0, .075, .283, .54, .795, .995, 1.074, 1.07, 1.023, 1.006, 1],
+    pop: [0, .09, .333, .63, .89, 1, 1.04, 1.053, 1.053, 1.045, 1.02, 1],     // tiles and props
+    disc: [0, .185, .643, .88, .97, 1],                                       // lime disc
+    pill: [0, .09, .35, .605, .91, .895, .84, .85, .907, .983, .985, 1],      // Step pill: lands, dips, settles
+    slide: [0, .053, .29, .59, .765, .87, .935, .972, .993, 1],               // card slides to the corner
+    punch: [0, .09, .33, .573, .74, .85, .92, .965, .987, 1],                 // camera punch-in
+    zoomIn: [.46, .70, .89, .954, .982, .993, 1],                             // incoming side of the zoom-blur cut
+    zoomOut: [1, 1.012, 1.06, 1.19, 1.42]                                     // outgoing side
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const make = (parent, cls, css, html) => { const e = document.createElement("div"); e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+  const BASE = { sans: .864, foil: .864, script: .761, figure: .952 };        // baseline offset per font, in em
+  // Text placed by left edge + baseline. `at` = seconds, or one time per word, or null for "already there".
+  function line(tl, parent, o) {
+    const el = make(parent, "pl-t pl-" + o.style + (o.cls ? " " + o.cls : ""), `left:${o.x}px;top:${o.y - BASE[o.style] * o.size}px;font-size:${o.size}px;` + (o.track != null ? `letter-spacing:${o.track}em;` : "") + (o.z ? `z-index:${o.z};` : ""));
+    const heavy = o.style !== "sans", parts = heavy ? [el] : [];
+    if (heavy) el.textContent = o.text;
+    else o.text.split(" ").forEach((w, i) => { if (i) el.appendChild(document.createTextNode(" ")); const s = document.createElement("span"); s.textContent = w; el.appendChild(s); parts.push(s); });
+    if (o.at == null) return el;
+    const times = Array.isArray(o.at) ? o.at : [o.at];
+    parts.forEach((p, i) => reveal(tl, p, times[Math.min(i, times.length - 1)] + (i >= times.length ? (i - times.length + 1) * .12 : 0), heavy));
+    return el;
+  }
+  // Blur-to-sharp: 7 frames for hero words, 4 for small words. No slide, no scale.
+  function reveal(tl, el, at, heavy) {
+    const d = (heavy ? 7 : 4) * F;
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: track(heavy ? [0, .1, .24, .44, .68, .88, 1, 1] : [0, .38, .75, 1, 1]), immediateRender: true }, at);
+    tl.fromTo(el, { filter: heavy ? "blur(34px)" : "blur(12px)" }, { filter: "blur(0px)", duration: d, ease: track(heavy ? [0, .1, .3, .56, .77, .91, 1, 1] : [0, .35, .75, 1, 1]), immediateRender: true }, at);
+  }
+  function openWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 0 }, { "--mw": 1, duration: 10 * F, ease: track(CURVE.maskW), immediateRender: true }, at);
+    tl.fromTo(el, { "--mh": 0 }, { "--mh": 1, duration: 10 * F, ease: track(CURVE.maskH), immediateRender: true }, at);
+  }
+  // Swells 7% for 3 frames, then snaps shut on its centre.
+  function closeWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 1 }, { "--mw": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.074, -.044, .068, .29, .605, .9, 1]), immediateRender: false }, at);
+    tl.fromTo(el, { "--mh": 1 }, { "--mh": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.075, -.043, .07, .288, .5, .88, 1]), immediateRender: false }, at);
+    tl.set(el, { autoAlpha: 0 }, at + 9 * F);
+  }
+  const pop = (tl, el, at, curve) => tl.fromTo(el, { scale: 0 }, { scale: 1, duration: (curve.length - 1) * F, ease: track(curve), immediateRender: true }, at);
+
+  document.querySelectorAll("[data-src]").forEach((i) => { const v = CONFIG[i.dataset.src], s = v && v.src ? v.src : v; i.src = s.includes("/") ? s : ASSETS + s; });
+  const tl = gsap.timeline({ paused: true });
+  pop(tl, $("#d1"), 0.04, CURVE.disc);
+  tl.fromTo("#man", { scale: 0 }, { scale: 1, duration: 15 * F, ease: track([0, .03, .09, .15, .23, .40, .55, .68, .80, .88, .94, .97, .985, .995, 1, 1]), immediateRender: true }, 0.12);
+  const T = CONFIG.swapAt;
+  tl.set("#b1", { autoAlpha: 0 }, T); tl.set("#b2", { autoAlpha: 1 }, T);
+  // arms start flat out, then fold up while the disc opens behind
+  const fold = track([0, .02, .06, .17, .45, .78, .95, 1]);
+  tl.fromTo("#al", { rotation: -50 }, { rotation: 0, duration: 7 * F, ease: fold, immediateRender: true }, T);
+  tl.fromTo("#ar", { rotation: 50 }, { rotation: 0, duration: 7 * F, ease: fold, immediateRender: true }, T);
+  tl.fromTo("#d2", { scale: 0 }, { scale: 1, duration: 5 * F, ease: track([0, .68, .9, .99, 1, 1]), immediateRender: true }, T + F);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["pl-lime-badge-pop"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

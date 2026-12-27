@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Theme Preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  .ml { display: inline-block; }
+  .gw { display: inline-block; margin: 0 7px; }
+  .gln {
+    font-size: 70px; font-weight: 600; letter-spacing: -0.048em; line-height: 1.12;
+    white-space: nowrap; text-align: center; color: #FFFFFF;
+    text-shadow: -2px 0 1px rgba(0,175,255,0.52), 2px 0 1px rgba(255,115,0,0.52), 0 0 22px rgba(255,255,255,0.38);
+  }
+  #p-wipe {
+    position: absolute; width: 3600px; height: 3600px; left: -1260px; top: -840px;
+    background: linear-gradient(180deg, #000000 0%, #000000 48%, rgba(0,0,0,0) 50.5%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage" class="cc-stage" data-composition-id="chromatic-contrast-preview" data-start="0" data-duration="9.2" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="pv-mb-h" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="pv-mb-h-b" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      <filter id="pv-mb-h2" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="pv-mb-h2-b" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      <filter id="pv-mb-v" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="pv-mb-v-b" in="SourceGraphic" stdDeviation="0 0" /></filter>
+    </defs>
+  </svg>
+
+  <!-- Beat 1: Dark hook + floating bills (0.0 -> 1.7s) -->
+  <div id="b1" class="cc-scene cc-dark">
+    <img id="b1-tl" class="cc-prop" src="assets/dollar-bill.png" style="width:650px;" alt="" />
+    <img id="b1-br" class="cc-prop" src="assets/dollar-bill.png" style="width:650px;" alt="" />
+    <div id="b1-txt" class="cc-abs" style="inset:0;">
+      <div class="cc-txt-w cc-italic" style="position:absolute;left:0;width:1080px;top:882px;text-align:center;font-size:60px;font-weight:600;">if you want to</div>
+      <div class="cc-txt-w cc-italic" style="position:absolute;left:0;width:1080px;top:932px;text-align:center;font-size:148px;letter-spacing:-0.062em;">
+        <span id="b1-sell" style="display:inline-block;margin-right:20px;">sell</span><span id="b1-online" style="display:inline-block;">online</span>
+      </div>
+    </div>
+    <img id="b1-fg" class="cc-prop" src="assets/dollar-bill.png" style="width:650px;" alt="" />
+  </div>
+
+  <!-- Beat 2: Iris reveal into white vignette + emojis + diagonal wipe (1.7 -> 3.4s) -->
+  <div id="b2" class="cc-scene cc-light" style="visibility:hidden;">
+    <img id="b2-joy" class="cc-prop" src="assets/emoji-joy.png" style="width:185px;" alt="" />
+    <img id="b2-melt" class="cc-prop" src="assets/emoji-melting.png" style="width:310px;" alt="" />
+    <img id="b2-diag" class="cc-prop" src="assets/emoji-diagonal.png" style="width:140px;" alt="" />
+    <div id="b2-txt" class="cc-txt-d" style="position:absolute;left:242px;top:912px;font-size:100px;font-weight:600;letter-spacing:-0.048em;">stop acting</div>
+    <div id="p-wipe"></div>
+  </div>
+
+  <!-- Beat 3: Arc mint word -> Trojan horse + bullets (3.4 -> 5.4s) -->
+  <div id="b3" class="cc-scene cc-dark" style="visibility:hidden;">
+    <div id="b3-arc" style="position:absolute;inset:0;">
+      <div class="cc-txt-w" style="position:absolute;left:0;width:1080px;top:950px;text-align:center;font-size:94px;font-weight:600;">think of your</div>
+      <div class="cc-txt-g" style="position:absolute;left:0;width:1080px;top:1016px;text-align:center;font-size:94px;font-weight:600;">
+        <span class="ml" id="b3-m0">m</span><span class="ml" id="b3-m1">a</span><span class="ml" id="b3-m2">r</span><span class="ml" id="b3-m3">k</span><span class="ml" id="b3-m4">e</span><span class="ml" id="b3-m5">t</span><span class="ml" id="b3-m6">i</span><span class="ml" id="b3-m7">n</span><span class="ml" id="b3-m8">g</span>
+      </div>
+    </div>
+    <img id="b3-horse" class="cc-prop" src="assets/trojan-horse.png" style="left:124px;top:524px;width:786px;filter:drop-shadow(0 0 34px rgba(255,240,210,0.34));" alt="" />
+    <div id="b3-list" style="position:absolute;left:245px;top:526px;">
+      <div id="b3-hdr" class="cc-txt-w" style="font-size:90px;margin-bottom:34px;">on the outside :</div>
+      <div id="b3-l1" class="cc-txt-w" style="font-size:90px;margin-left:94px;margin-bottom:34px;">•Value</div>
+      <div id="b3-l2" class="cc-txt-w" style="font-size:90px;margin-left:94px;margin-bottom:34px;">•Entertainment</div>
+      <div id="b3-l3" class="cc-txt-w" style="font-size:90px;margin-left:94px;">•Curiosity</div>
+    </div>
+  </div>
+
+  <!-- Beat 4: Red vs Green neon pills over red sock (5.4 -> 7.3s) -->
+  <div id="b4" class="cc-scene cc-dark" style="visibility:hidden;">
+    <div id="b4-red" style="position:absolute;inset:0;">
+      <img src="assets/red-sock.png" class="cc-abs" style="left:344px;top:582px;width:436px;filter:drop-shadow(0 0 34px rgba(255,255,255,0.24));" alt="" />
+      <div class="cc-pill-red cc-abs" style="left:42px;top:852px;width:996px;height:224px;">
+        <span class="cc-txt-w" style="font-size:92px;font-weight:600;">"buy these socks"</span>
+      </div>
+    </div>
+    <div id="b4-grn" style="position:absolute;inset:0;transform-origin:50% 51%;">
+      <img src="assets/red-sock.png" class="cc-abs" style="left:325px;top:678px;width:415px;filter:drop-shadow(0 0 30px rgba(255,255,255,0.22));" alt="" />
+      <div class="cc-pill-green cc-abs" style="left:144px;top:812px;width:784px;height:312px;padding:18px 36px;">
+        <div class="gln"><span class="gw" id="b4-w0">"ever</span><span class="gw" id="b4-w1">wonder</span><span class="gw" id="b4-w2">why</span></div>
+        <div class="gln"><span class="gw" id="b4-w3">your</span><span class="gw" id="b4-w4">feet</span><span class="gw" id="b4-w5">hurt</span><span class="gw" id="b4-w6">after</span></div>
+        <div class="gln"><span class="gw" id="b4-w7">a</span><span class="gw" id="b4-w8">long</span><span class="gw" id="b4-w9">day?"</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beat 5: Brain zoom-out -> vertical whip into diamond [value] (7.3 -> 9.2s) -->
+  <div id="b5" class="cc-scene cc-dark" style="visibility:hidden;">
+    <div id="b5-a" style="position:absolute;inset:0;">
+      <img id="b5-brain" class="cc-prop" src="assets/brain-3d.png" style="left:88px;top:598px;width:884px;transform-origin:50% 50%;" alt="" />
+      <div id="b5-t1" class="cc-txt-w" style="position:absolute;left:154px;top:1104px;font-size:88px;font-weight:600;">your offer</div>
+      <div id="b5-t2" class="cc-txt-w" style="position:absolute;left:368px;top:1148px;font-size:170px;">unfolds</div>
+      <div id="b5-t3" class="cc-txt-w" style="position:absolute;left:150px;top:1254px;font-size:188px;">naturally</div>
+    </div>
+    <div id="b5-b" style="position:absolute;inset:0;transform-origin:50% 55%;">
+      <div class="cc-txt-w" style="position:absolute;left:290px;top:790px;font-size:58px;font-weight:600;">inside</div>
+      <img src="assets/diamond-3d.png" class="cc-abs" style="left:265px;top:842px;width:550px;filter:drop-shadow(0 0 42px rgba(255,255,255,0.32));" alt="" />
+      <div class="cc-txt-w" style="position:absolute;left:0;width:1080px;top:1240px;text-align:center;font-size:88px;font-weight:600;">[value]</div>
+    </div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const show = (a, b, t) => { if (a) tl.set(a, { autoAlpha: 0 }, t); tl.set(b, { autoAlpha: 1 }, t); };
+
+  // Beat 1 (0.0 -> 1.7s)
+  tl.fromTo("#b1-fg", { x: 220, y: 770, scale: 1.02, rotation: -17, filter: "blur(0px)" }, { x: 20, y: 1220, scale: 2.3, rotation: -13, filter: "blur(6px)", opacity: 0, duration: 0.65, ease: "power2.out" }, 0);
+  tl.fromTo("#b1-tl", { x: 180, y: 180, scale: 0.42, rotation: -22, opacity: 0 }, { x: -200, y: 310, scale: 0.85, rotation: -18, opacity: 1, duration: 1.1, ease: "power1.out" }, 0.06);
+  tl.fromTo("#b1-br", { x: 640, y: 1020, scale: 0.62, rotation: 34, opacity: 0 }, { x: 480, y: 1460, scale: 1.1, rotation: 22, opacity: 1, duration: 0.9, ease: "power2.out" }, 0.25);
+  tl.fromTo("#b1-sell", { opacity: 0, y: 10, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22 }, 0.30);
+  tl.fromTo("#b1-online", { opacity: 0, y: 10, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22 }, 0.56);
+
+  // Beat 2 (1.7 -> 3.4s)
+  tl.set("#b2", { autoAlpha: 1 }, 1.70);
+  tl.fromTo("#b2", { clipPath: "circle(12px at 50% 50%)" }, { clipPath: "circle(1300px at 50% 50%)", duration: 0.30, ease: "sine.in" }, 1.70);
+  tl.fromTo("#b2-txt", { opacity: 0 }, { opacity: 1, duration: 0.20 }, 1.82);
+  tl.fromTo("#b2-joy", { x: 655, y: 365, scale: 0.3, opacity: 0 }, { x: 660, y: 348, scale: 1.04, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }, 1.88);
+  tl.fromTo("#b2-melt", { x: 645, y: 1040, scale: 0.35, opacity: 0 }, { x: 650, y: 1030, scale: 1.18, opacity: 1, duration: 0.36, ease: "back.out(1.5)" }, 1.92);
+  tl.fromTo("#b2-diag", { x: 85, y: 888, scale: 0.25, opacity: 0 }, { x: 75, y: 888, scale: 1.05, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }, 2.02);
+  tl.fromTo("#p-wipe", { rotation: -48, x: -1450, y: -1450 }, { rotation: -48, x: 540, y: 540, duration: 0.30, ease: "power1.inOut" }, 3.10);
+
+  // Beat 3 (3.4 -> 5.4s)
+  show("#b1", "#b3", 3.40);
+  tl.set("#b2", { autoAlpha: 0 }, 3.40);
+  tl.fromTo("#b3-arc", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 3.45);
+  for (let i = 0; i < 9; i++) {
+    tl.fromTo("#b3-m" + i, { opacity: 0, y: 16 + i * 16, rotation: 6 + i * 3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.26, ease: "power3.out" }, 3.50 + i * 0.025);
+  }
+  tl.to("#b3-arc", { opacity: 0, scale: 0.88, filter: "blur(10px)", duration: 0.24 }, 4.02);
+  tl.fromTo("#b3-horse", { opacity: 0, x: 0, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.26, ease: "power2.out" }, 4.08);
+  tl.to("#b3-horse", { x: -640, scale: 1.06, duration: 0.56, ease: "power2.inOut" }, 4.30);
+  tl.fromTo("#b3-hdr", { opacity: 0, x: 260 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 4.34);
+  tl.fromTo("#b3-l1", { opacity: 0, x: 38 }, { opacity: 1, x: 0, duration: 0.20 }, 4.56);
+  tl.fromTo("#b3-l2", { opacity: 0, x: 38 }, { opacity: 1, x: 0, duration: 0.20 }, 4.74);
+  tl.fromTo("#b3-l3", { opacity: 0, x: 38 }, { opacity: 1, x: 0, duration: 0.20 }, 4.92);
+
+  // Beat 4 (5.4 -> 7.3s)
+  show("#b3", "#b4", 5.40);
+  tl.set("#b4-red", { x: 0, filter: "none" }, 5.40);
+  tl.set("#b4-grn", { x: 1140, scale: 1.24, filter: "none" }, 5.40);
+  tl.fromTo("#b4-red", { x: 960 }, { x: 0, duration: 0.26, ease: "power3.out" }, 5.40);
+  tl.set("#b4-red", { filter: "url(#pv-mb-h)" }, 6.02);
+  tl.fromTo("#pv-mb-h-b", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "38 0" }, duration: 0.14 }, 6.02);
+  tl.to("#b4-red", { x: -1160, duration: 0.28, ease: "power3.inOut" }, 6.02);
+  tl.to("#pv-mb-h-b", { attr: { stdDeviation: "0 0" }, duration: 0.10 }, 6.20);
+  tl.set("#b4-red", { filter: "none" }, 6.32);
+
+  tl.set("#b4-grn", { filter: "url(#pv-mb-h2)" }, 6.14);
+  tl.fromTo("#pv-mb-h2-b", { attr: { stdDeviation: "36 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26 }, 6.14);
+  tl.to("#b4-grn", { x: 0, duration: 0.28, ease: "power3.out" }, 6.14);
+  tl.set("#b4-grn", { filter: "none" }, 6.44);
+  tl.to("#b4-grn", { scale: 1.0, duration: 0.72, ease: "power1.inOut" }, 6.44);
+  for (let i = 0; i < 10; i++) {
+    tl.fromTo("#b4-w" + i, { opacity: 0 }, { opacity: 1, duration: 0.10 }, 6.20 + i * 0.065);
+  }
+
+  // Beat 5 (7.3 -> 9.2s)
+  show("#b4", "#b5", 7.30);
+  tl.set("#b5-b", { y: 1380, filter: "none" }, 7.30);
+  tl.fromTo("#b5-brain", { scale: 4.5, y: 0, opacity: 0.35, filter: "blur(18px) brightness(0.45)" }, { scale: 0.94, y: -238, opacity: 1, filter: "blur(0px) brightness(1)", duration: 0.42, ease: "power3.out" }, 7.30);
+  tl.fromTo("#b5-t1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18 }, 7.56);
+  tl.fromTo("#b5-t2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.20 }, 7.72);
+  tl.fromTo("#b5-t3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.22 }, 7.88);
+  tl.set("#b5-a", { filter: "url(#pv-mb-v)" }, 8.36);
+  tl.fromTo("#pv-mb-v-b", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 42" }, duration: 0.16 }, 8.36);
+  tl.to("#b5-a", { y: -1460, duration: 0.32, ease: "power3.inOut" }, 8.36);
+  tl.to("#pv-mb-v-b", { attr: { stdDeviation: "0 0" }, duration: 0.12 }, 8.58);
+  tl.fromTo("#b5-b", { y: 1380 }, { y: 0, duration: 0.34, ease: "power3.out" }, 8.40);
+
+  tl.set({}, {}, 9.2);
+  window.__timelines["chromatic-contrast-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

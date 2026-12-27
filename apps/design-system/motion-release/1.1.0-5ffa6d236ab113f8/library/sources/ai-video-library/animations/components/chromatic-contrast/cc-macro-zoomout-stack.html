@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Macro Blurred Object Zoom-Out + Rising Type Stack</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-macro-zoomout-stack" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="mzs-mb" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="mzs-mb-blur" in="SourceGraphic" stdDeviation="0 0" /></filter>
+    </defs>
+  </svg>
+
+  <div id="setup" class="cc-txt-w" style="position:absolute;left:0;width:1080px;top:920px;text-align:center;font-size:88px;font-weight:600;z-index:4;">
+    <span id="sw1" style="display:inline-block;margin:0 10px;"></span><span id="sw2" style="display:inline-block;margin:0 10px;"></span>
+  </div>
+
+  <div id="main-grp" class="cc-abs" style="inset:0;">
+    <div id="prop-wrap" style="position:absolute;left:88px;top:598px;width:884px;height:800px;transform-origin:50% 50%;">
+      <img id="prop" style="width:100%;height:100%;display:block;" alt="" />
+    </div>
+    <div id="t1" class="cc-txt-w" style="position:absolute;left:154px;top:1106px;font-size:88px;font-weight:600;"></div>
+    <div id="t2" class="cc-txt-w" style="position:absolute;left:370px;top:1148px;font-size:170px;letter-spacing:-0.058em;"></div>
+    <div id="t3" class="cc-txt-w" style="position:absolute;left:150px;top:1256px;font-size:188px;letter-spacing:-0.06em;"></div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    prop: "../../../themes/styles/chromatic-contrast/assets/brain-3d.png",
+    setup1: "Once",
+    setup2: "inside",
+    tier1: "your offer",
+    tier2: "unfolds",
+    tier3: "naturally"
+  };
+
+  document.getElementById("prop").src = CONFIG.prop;
+  document.getElementById("sw1").textContent = CONFIG.setup1;
+  document.getElementById("sw2").textContent = CONFIG.setup2;
+  document.getElementById("t1").textContent = CONFIG.tier1;
+  document.getElementById("t2").textContent = CONFIG.tier2;
+  document.getElementById("t3").textContent = CONFIG.tier3;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#main-grp", { x: 0, filter: "none" }, 0);
+  tl.fromTo("#sw1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16 }, 0.04);
+  tl.fromTo("#sw2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16 }, 0.22);
+
+  // Macro blurred prop texture behind setup text -> rapid zoom-out
+  tl.fromTo("#prop-wrap",
+    { scale: 5.5, y: 0, opacity: 0, filter: "blur(20px) brightness(0.38)" },
+    { scale: 5.2, y: 0, opacity: 0.44, filter: "blur(18px) brightness(0.42)", duration: 0.12, ease: "power2.out" }, 0.38);
+  tl.to("#prop-wrap", { scale: 1.0, y: 0, opacity: 1.0, filter: "blur(0px) brightness(1.0)", duration: 0.32, ease: "power3.out" }, 0.50);
+  tl.to("#setup", { opacity: 0, duration: 0.08 }, 0.50);
+
+  // Lift object slightly as ascending 3-tier stack glides up beneath it
+  tl.to("#prop-wrap", { y: -240, scale: 0.94, duration: 1.35, ease: "power2.inOut" }, 0.96);
+  tl.fromTo("#t1", { opacity: 0, y: 64, filter: "blur(6px)" }, { opacity: 1, y: 64, filter: "blur(0px)", duration: 0.22 }, 1.02);
+  tl.to("#t1", { y: 0, duration: 1.15, ease: "power2.inOut" }, 1.24);
+  tl.fromTo("#t2", { opacity: 0, y: 80, filter: "blur(8px)" }, { opacity: 1, y: 64, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 1.36);
+  tl.to("#t2", { y: 0, duration: 0.80, ease: "power2.inOut" }, 1.58);
+  tl.fromTo("#t3", { opacity: 0, y: 74, filter: "blur(8px)" }, { opacity: 1, y: 38, filter: "blur(0px)", duration: 0.24, ease: "power2.out" }, 1.84);
+  tl.to("#t3", { y: 0, duration: 0.32, ease: "power2.out" }, 2.08);
+
+  // Whip out LEFT
+  tl.set("#main-grp", { filter: "url(#mzs-mb)" }, 2.74);
+  tl.fromTo("#mzs-mb-blur", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: 0.20 }, 2.74);
+  tl.to("#main-grp", { x: -1180, duration: 0.46, ease: "power3.inOut" }, 2.74);
+  tl.to("#mzs-mb-blur", { attr: { stdDeviation: "0 0" }, duration: 0.16 }, 3.00);
+  tl.set("#main-grp", { filter: "none" }, 3.22);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-macro-zoomout-stack"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

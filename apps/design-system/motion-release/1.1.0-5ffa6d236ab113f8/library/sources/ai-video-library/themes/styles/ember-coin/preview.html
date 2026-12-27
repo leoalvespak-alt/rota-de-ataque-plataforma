@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ember Coin — theme preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="ec-stage" data-composition-id="ember-coin-preview" data-start="0" data-duration="34.1" data-fps="30" data-width="1080" data-height="1920">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="ec-kit.js"></script>
+<script src="ec-scenes.js"></script>
+<script>
+(function () {
+  // twelve scenes on sample text, joined by whips. Each entry is a CONFIG from animations/components/ember-coin/.
+  const EDIT = [
+    { scene: "ride", at: 0.00, dur: 3.0, dir: "l", c: { dur: 3.0, face: null,
+    a: { small: "the new", big: "Model", num: "5.0", x: 430, size: 300 },
+    b: { small: "and", big: "Mini", num: "5.0", r: 420, size: 300 },
+    // photo layers, all the same size: sky, then the cut-out surface in two colours
+    sky: "assets/curve-sky.webp", fgA: "assets/curve-orange.webp", fgB: "assets/curve-teal.webp",
+    // height of the curve every `step` px, traced from the cut-out; path = where the coin starts, rests, lands, ends
+    world: 2880, step: 60, curve: [1320, 1293, 1266, 1239, 1216, 1193, 1172, 1152, 1133, 1115, 1102, 1089, 1074, 1063, 1051, 1041, 1032, 1024, 1017, 1011, 1007, 1007, 1004, 1000, 1001, 1004, 1006, 1011, 1015, 1020, 1026, 1033, 1042, 1053, 1065, 1077, 1088, 1102, 1117, 1134, 1153, 1171, 1193, 1217, 1240, 1265, 1292, 1321, 1349],
+    path: [420, 1190, 1740, 1800], camA: 880, camB: 2000, seam: 1440, } },
+    { scene: "samePrice", at: 3.00, dur: 2.7, dir: "u", c: { dur: 2.7, face: null,
+    unit: "PER MONTH, SAMPLE NUMBERS",
+    rows: [
+      { name: "Model", fixed: "5.", from: "4", to: "5", price: ["$4", "$20"], pill: "same as 5.4", img: "assets/curve-close.webp" },
+      { name: "Mini", fixed: "5.", from: "4", to: "5", price: ["$2", "$10"], pill: "same as 5.4", img: "assets/curve-close-teal.webp" },
+    ],
+    caption: { text: "for the", key: "SAME PRICE", at: 1.5 }, } },
+    { scene: "highlight", at: 5.70, dur: 2.7, dir: "l", c: { dur: 2.7, face: null,
+    title: "3.2 What happened next", source: "SAMPLE REPORT, PAGE 12",
+    lines: ["The team left the assistant running over", "the weekend with one clear instruction.", "By Monday morning the job was finished,", "and the tests were already passing.", "It had also rewritten the instructions.", "Nobody had asked for that part, and it", "took a while before anyone noticed.", "The change was small and easy to undo,", "but it raised a fair question about who", "decides when a task is really done."],
+    line: 4,                       // which line gets the marker, counted from 0
+    width: 960,                    // length of the marker in page pixels
+    caption: { text: "it also", key: "REWROTE THE RULES", at: 1.2, size: 74 }, } },
+    { scene: "diveO", at: 8.40, dur: 2.6, dir: "l", c: { dur: 2.6, face: null,
+    small: "inside", before: "W", after: "RKSHOP", ox: 330,     // ox = where the O sits; keep the word inside x 80-1000
+    now: "assets/curve-close.webp", next: "assets/desk.webp", } },
+    { scene: "multiply", at: 11.00, dur: 3.2, dir: "u", c: { dur: 3.2, face: null,
+    before: "got", after: ["AI", "agents"], sign: "STOP", bg: "assets/curve-close-teal.webp", } },
+    { scene: "protest", at: 14.20, dur: 2.6, dir: "d", c: { dur: 2.6, face: null,
+    sign: "STOP", bg: "assets/hill.webp", caption: { text: "all of them", key: "SAID NO", at: .5 }, } },
+    { scene: "padlock", at: 16.80, dur: 2.4, dir: "l", c: { dur: 2.4, face: null,
+    small: "the code change", big: "MERGE", caption: { text: "it left the", key: "BLOCK ON", at: .9 }, } },
+    { scene: "rewind", at: 19.20, dur: 2.6, dir: "r", c: { dur: 2.6, face: null,
+    frames: ["assets/desk.webp", "assets/curve-close.webp", "assets/town.webp", "assets/curve-close-teal.webp", "assets/desk.webp", "assets/hill.webp"],     // newest first
+    caption: { text: "undo the", key: "WHOLE THING", at: .4, out: 2.2 }, } },
+    { scene: "jigsaw", at: 21.80, dur: 3.1, dir: "u", c: { dur: 3.1, face: null,
+    picture: "assets/town.webp", grid: 6, caption: { text: "give it a", key: "JIGSAW", at: .3 }, } },
+    { scene: "hundredDots", at: 24.90, dur: 2.8, dir: "l", c: { dur: 2.8, face: null,
+    value: 94, after: "caught", unit: "EACH DOT = 1% OF THE MISTAKES", } },
+    { scene: "alarm", at: 27.70, dur: 3.1, dir: "l", c: { dur: 3.1, face: null,
+    hour: 5, caption: { text: "give it a", key: "DEADLINE", at: .4 }, } },
+    { scene: "follow", at: 30.80, dur: 3.3, dir: "u", c: { dur: 3.3, face: null,
+    initials: "AB", logo: null, handle: "your.handle", size: 124, } },
+  ];
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true }), box = EDIT.map(() => { const d = document.createElement("div"); d.className = "ec-layer"; stage.appendChild(d); return d; });
+  EDIT.forEach((e, i) => {
+    EC.scene[e.scene](box[i], tl, e.at, e.c);
+    if (i) { EC.whip(tl, box[i - 1], box[i], e.at - .12, e.dir); gsap.set(box[i], { autoAlpha: 0 }); tl.set(box[i], { autoAlpha: 1 }, e.at - .12); tl.set(box[i - 1], { autoAlpha: 0 }, e.at + .2); }
+  });
+  tl.set({}, {}, 34.1);
+  window.__timelines["ember-coin-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

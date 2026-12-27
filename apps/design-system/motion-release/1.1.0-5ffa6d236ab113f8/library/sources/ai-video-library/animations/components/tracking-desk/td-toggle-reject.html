@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tracking Desk — Toggle switch that resists and crosses out</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/tracking-desk/theme.css" />
+<style>
+  .card-photo {
+    position: absolute; left: 72px; top: 260px; width: 936px; height: 790px;
+    border-radius: 44px; overflow: hidden; border: 12px solid var(--td-card);
+    box-shadow: 0 44px 80px rgba(1,6,20,.55), 0 10px 22px rgba(1,6,20,.38);
+    background: #2b2420;
+  }
+  .card-photo img { position: absolute; left: 0; top: -180px; width: 936px; height: 1664px; object-fit: cover; }
+  .toggle-card { left: 70px; top: 1090px; width: 817px; height: 262px; }
+  .title { position: absolute; left: 40px; top: 56px; font: 800 62px/1 var(--td-font); letter-spacing: -.03em; }
+  .sub { position: absolute; left: 40px; top: 146px; font: 600 44px/1 var(--td-font); color: var(--td-sub); }
+  .strike { position: absolute; left: -6px; top: 24px; height: 7px; width: 106%; border-radius: 4px; background: var(--td-ink); transform-origin: 0 50%; transform: scaleX(0); }
+  .tg { position: absolute; right: 44px; top: 66px; width: 232px; height: 130px; border-radius: 65px; background: #c3cad6; }
+  .tg-on { position: absolute; inset: 0; border-radius: 65px; background: var(--td-amber); opacity: 0; }
+  .knob { position: absolute; left: 12px; top: 12px; width: 106px; height: 106px; border-radius: 50%; background: #fff; box-shadow: 0 8px 18px rgba(0,0,0,.32); }
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-toggle-reject" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-mat"></div>
+  <div class="td-light"></div>
+  <div class="card-photo"><img src="../../../themes/styles/tracking-desk/assets/presenter-b-full.webp" alt="" /></div>
+  <div class="td-win toggle-card" id="card">
+    <div class="title" id="tTitle">Eye tracking</div>
+    <div class="sub"><span id="tSub">Built-in feature</span><i class="strike" id="strike"></i></div>
+    <div class="tg" id="tg"><i class="tg-on" id="tgOn"></i><i class="knob" id="knob"></i></div>
+  </div>
+  <div class="td-cursor" id="cursor">
+    <svg viewBox="-6 -6 62 88" width="93" height="132" style="position:absolute;left:-9px;top:-9px;filter:drop-shadow(0 10px 9px rgba(0,0,0,.45))">
+      <path d="M0 0L0 62L15 48L25 72L37 67L27 44L48 44Z" fill="#0b0f18" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="td-vig"></div>
+  <div class="td-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    title: "Eye tracking",
+    subtitle: "Built-in feature"
+  };
+  document.getElementById("tTitle").textContent = CONFIG.title;
+  document.getElementById("tSub").textContent = CONFIG.subtitle;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#card", { y: 120, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, 0.1);
+  tl.fromTo("#cursor", { x: 960, y: 1560, opacity: 0 }, { x: 704, y: 1236, opacity: 1, duration: 0.72, ease: "power3.inOut" }, 0.35);
+
+  // First click attempt: knob pushes halfway then springs back
+  tl.to("#cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 1.15);
+  tl.to("#cursor", { scale: 1, x: 760, duration: 0.16, ease: "power2.out" }, 1.23);
+  tl.to("#knob", { x: 64, duration: 0.16, ease: "power2.out" }, 1.17);
+  tl.to("#tgOn", { opacity: 0.75, duration: 0.16, ease: "power2.out" }, 1.17);
+  tl.to("#knob", { x: 0, duration: 0.30, ease: "elastic.out(1.2, 0.45)" }, 1.38);
+  tl.to("#tgOn", { opacity: 0, duration: 0.22, ease: "power2.in" }, 1.38);
+  tl.to("#tg", { keyframes: [{ x: -6, duration: 0.05 }, { x: 6, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.05 }] }, 1.42);
+
+  // Strikethrough draws across "Built-in feature"
+  tl.to("#strike", { scaleX: 1, duration: 0.36, ease: "power3.inOut" }, 1.65);
+
+  // Second smaller attempt + reject
+  tl.to("#cursor", { x: 712, y: 1240, duration: 0.28, ease: "power2.inOut" }, 1.72);
+  tl.to("#cursor", { scale: 0.84, duration: 0.08 }, 2.02);
+  tl.to("#cursor", { scale: 1, x: 742, duration: 0.16 }, 2.10);
+  tl.to("#knob", { x: 34, duration: 0.14, ease: "power2.out" }, 2.04);
+  tl.to("#tgOn", { opacity: 0.4, duration: 0.14 }, 2.04);
+  tl.to("#knob", { x: 0, duration: 0.28, ease: "elastic.out(1.1, 0.5)" }, 2.22);
+  tl.to("#tgOn", { opacity: 0, duration: 0.2 }, 2.22);
+  tl.to("#cursor", { x: 810, y: 1310, duration: 0.45, ease: "power2.out" }, 2.45);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["td-toggle-reject"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { apiFetch } from '@/lib/api/client'
+import { API_BASE, apiFetch } from '@/lib/api/client'
 import { MotionPreview } from './MotionPreview'
 import {
   isMediaRule, motionDefaults, motionPrompt, normalizeMotion, validateMotion,
@@ -15,19 +15,20 @@ const button = 'rounded-md border border-ui-border bg-ui-panel px-3 py-2 text-sm
 const primary = 'rounded-md bg-brand-red px-3 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-brand-red disabled:opacity-50'
 const field = 'min-w-0 rounded-md border border-ui-border bg-ui-panel px-3 py-2 text-sm text-ui-text'
 const base = '/biblioteca/motion'
-type MotionFilter = 'q' | 'category' | 'source' | 'aspect' | 'renderer' | 'favorites'
+type MotionFilter = 'q' | 'category' | 'source' | 'aspect' | 'renderer' | 'favorites' | 'sort'
 
 function Modal({ title, close, children }: { title: string; close: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const titleId = useId()
   useEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
     return () => dialog?.close()
   }, [])
-  return <dialog ref={ref} onCancel={event => { event.preventDefault(); close() }}
+  return <dialog ref={ref} aria-labelledby={titleId} onCancel={event => { event.preventDefault(); close() }}
     className="fixed inset-0 m-auto max-h-[90vh] w-[min(960px,95vw)] overflow-auto rounded-xl border border-ui-border bg-ui-panel p-4 text-ui-text shadow-xl">
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="text-xl font-semibold">{title}</h2><button className={button} onClick={close}>Fechar</button>
+      <h2 id={titleId} className="text-xl font-semibold">{title}</h2><button className={button} onClick={close}>Fechar</button>
     </div>
     {children}
   </dialog>
@@ -54,7 +55,9 @@ function ItemEditor({ id, releaseId, initial, close, save, editing, validationEr
     {!item && !error && <p>Carregando recurso…</p>}
     {item && <div className="grid gap-5 md:grid-cols-2">
       {previewEnabled ? <MotionPreview item={item} params={params} releaseId={releaseId} /> :
-        <p className="text-sm text-ui-muted">A prévia aguarda a liberação da origem isolada.</p>}
+        <div className="space-y-2">{item.renderer !== 'ffmpeg' && <img alt={`Poster de ${item.name}`}
+          className="aspect-[4/3] w-full rounded-lg bg-[#171717] object-contain" src={`/motion-assets/${releaseId}/${item.id}.webp`} />}
+          <p className="text-sm text-ui-muted">A prévia aguarda a liberação da origem isolada.</p></div>}
       <div className="space-y-3">
         <p>{item.description}</p>
         <p className="text-sm text-ui-muted">{item.category} · {item.renderer} · {item.duration}s · {item.aspects.join(', ')}</p>
@@ -63,6 +66,9 @@ function ItemEditor({ id, releaseId, initial, close, save, editing, validationEr
           <a className="text-sm underline" href={`https://github.com/${item.source.repository}/tree/${item.source.revision}`} target="_blank" rel="noreferrer">Ver origem</a>}
         <a className="text-sm underline" href="/api/motion/credits" target="_blank" rel="noreferrer">Licenças e avisos</a>
         {item.scenes && <p className="text-sm text-ui-muted">{item.scenes.map(s => s.label).join(' / ')}</p>}
+        {(item.parameters.narration || item.parameters.wordsFile) && <p className="text-sm text-ui-muted">
+          Envie a narração já editada. Os tempos das palavras devem corresponder ao áudio final, após cortes e mudanças de velocidade.
+        </p>}
         {Object.entries(item.parameters).map(([key, rule]) => <label key={key} className="flex flex-col gap-1 text-sm">
           <span>{rule.label}</span>
           {isMediaRule(rule) ? <input type="file" className={field}
@@ -134,13 +140,18 @@ export function MotionLibraryView() {
     try { localStorage.setItem('rota-design-motion-favorites-v1', JSON.stringify(next)) } catch { setError('Não foi possível salvar os favoritos.') }
   }
   const filtered = useMemo(() => catalog?.items.filter(item => {
-    const text = normalizeMotion([item.name, item.description, ...item.tags].join(' '))
+    const text = normalizeMotion([item.name, item.description, item.category, item.source.label, ...item.tags].join(' '))
     return text.includes(normalizeMotion(query.get('q') ?? '')) &&
       (!query.get('category') || item.category === query.get('category')) &&
       (!query.get('source') || item.source.label === query.get('source')) &&
       (!query.get('aspect') || item.aspects.includes(query.get('aspect')!)) &&
       (!query.get('renderer') || item.renderer === query.get('renderer')) &&
       (!query.get('favorites') || favorites.includes(item.id))
+  }).sort((a, b) => {
+    const sort = query.get('sort')
+    if (sort === 'nome') return a.name.localeCompare(b.name, 'pt-BR')
+    if (sort === 'duracao') return a.duration - b.duration || a.name.localeCompare(b.name, 'pt-BR')
+    return 0
   }) ?? [], [catalog, query, favorites])
   // Full parameter schemas are fetched only for the selected resources.
   useEffect(() => {
@@ -215,7 +226,10 @@ export function MotionLibraryView() {
       const imported = await readMotionImport(file)
       if (!imported || !Array.isArray(imported.items) || !catalog) throw Error('Seleção inválida.')
       const ids = [...new Set(imported.items.map(entry => entry.id))]
-      const loaded = await Promise.all(ids.map(itemId => apiFetch<{ item: MotionItem }>(`/motion/catalog/${encodeURIComponent(itemId)}`)))
+      const loaded = await Promise.all(ids.map(async itemId => {
+        try { return await apiFetch<{ item: MotionItem }>(`/motion/catalog/${encodeURIComponent(itemId)}`) }
+        catch { throw Error(`Recurso ${itemId} indisponível nesta publicação. Consulte a auditoria. O arquivo original foi preservado.`) }
+      }))
       const full = { ...catalog, items: loaded.map(result => result.item) }
       if (imported.catalogVersion === '1.0.0') {
         imported.items = imported.items.map(entry => ({
@@ -235,6 +249,7 @@ export function MotionLibraryView() {
           <h1 className="mt-2 text-3xl font-semibold">Biblioteca Motion</h1>
           <p className="text-sm text-ui-muted">Recursos de vídeo, prévias e composições do Motion Studio.</p></div>
         <div className="flex flex-wrap gap-2">
+          <a className={button} href={`${API_BASE}/motion/publication`} target="_blank" rel="noreferrer">Auditoria de publicação</a>
           <button className={button} onClick={() => {
             apiFetch<{ items: NonNullable<typeof inventory> }>('/motion/inventory').then(r => setInventory(r.items))
               .catch(e => setError(String(e.message ?? e)))
@@ -243,7 +258,7 @@ export function MotionLibraryView() {
           <button className={primary} onClick={() => setPanel(!panel)}>Próximo vídeo ({draft.items.length})</button>
         </div>
       </div>
-      {error && <p role="alert" className="rounded border border-brand-red p-3">{error} <button className="underline" onClick={() => setError('')}>Fechar</button></p>}
+      {error && !panel && !id && <p role="alert" className="rounded border border-brand-red p-3">{error} <button className="underline" onClick={() => setError('')}>Fechar</button></p>}
       {notice && <p role="status" className="text-sm">{notice} <button className="underline" onClick={() => setNotice('')}>Fechar</button></p>}
       {!catalog && !error && <p>Carregando catálogo…</p>}
       {catalog && <>
@@ -260,6 +275,9 @@ export function MotionLibraryView() {
               <option value="">{label}: todas</option>{options.map(value => <option key={value}>{value}</option>)}
             </select>)}
           <button className={button} aria-pressed={Boolean(query.get('favorites'))} onClick={() => change('favorites', query.get('favorites') ? '' : '1')}>Favoritos</button>
+          <select aria-label="Ordenação" className={field} value={query.get('sort') ?? ''} onChange={e => change('sort', e.target.value)}>
+            <option value="">Ordem do catálogo</option><option value="nome">Nome</option><option value="duracao">Duração</option>
+          </select>
         </div>
         <p className="text-sm text-ui-muted">{filtered.length} de {catalog.items.length} recursos</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">

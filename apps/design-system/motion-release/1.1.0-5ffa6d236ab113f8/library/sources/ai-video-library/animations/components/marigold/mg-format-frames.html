@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Three frames, one after another, then together</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+#v { position: absolute; inset: 0; perspective: 1400px; }
+.fr { position: absolute; left: 210px; top: 300px; width: 660px; height: 1174px; border-radius: 44px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.34); background: #222; }
+.st { position: absolute; inset: 0; }
+.fg { position: absolute; inset: 0; }
+.fr em { position: absolute; left: 38px; top: 36px; font: 800 36px/40px "MgInter"; font-style: normal; display: flex; gap: 12px; align-items: center; } .fr em i { width: 26px; height: 26px; border-radius: 50%; background: var(--mg-red); }
+.cd { font: 470px/1 "MgAnton"; text-align: center; padding-top: 120px; color: #111113; background: linear-gradient(#111113,#111113) 74px 740px/512px 32px no-repeat, linear-gradient(#c9c7c0,#c9c7c0) 74px 812px/512px 32px no-repeat, linear-gradient(#c9c7c0,#c9c7c0) 74px 884px/300px 32px no-repeat, #faf7f0; }
+.k1 { color: var(--mg-yellow); background: linear-gradient(#fff,#fff) 74px 740px/512px 32px no-repeat, linear-gradient(#444,#444) 74px 812px/512px 32px no-repeat, linear-gradient(#444,#444) 74px 884px/300px 32px no-repeat, #111113; }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-format-frames" data-start="0" data-duration="4.2" data-fps="60" data-width="1080" data-height="1920">
+<div class="mg-white"></div><div id="v"><div class="fr" id="f0"><div class="mg-layer" data-room></div><div class="fg" data-subject></div><em><i></i>REC</em></div>
+  <div class="st" id="f1"><div class="fr cd k2">3</div><div class="fr cd k1">2</div><div class="fr cd k0">1</div></div>
+  <div class="fr" id="f2"><div class="mg-layer" data-work style="background-size:cover;background-position:50% 50%"></div><svg viewBox="0 0 660 1174" style="position:absolute;inset:0"><path d="M280 520V654L395 587Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="44" y="1100" width="572" height="8" rx="4" fill="#fff" opacity=".4"/><rect x="44" y="1100" width="330" height="8" rx="4" fill="#fff"/></svg></div></div><div id="cap" class="mg-layer"></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 4.2, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { items: [["VIDEO", "is a", "format"], ["CAROUSELS", "are a", "format"], ["PHOTOS", "are a", "format"]], step: 0.95, all: ["all just", "FORMATS"] };
+  const S = CONFIG.step, pull = S * 3 + 0.05, X = 1180;
+  CONFIG.items.forEach(([a, b, d], k) => MG.lockup(tl, "#cap", [[[a, "k", k * S + 0.12]], MG.row([[b, "g", k * S + 0.3], [d, "sy", k * S + 0.38]], { dy: -14 })], { top: 1500, onWhite: true, size: 0.9, end: (k + 1) * S - 0.12 }));
+  MG.lockup(tl, "#cap", [[[CONFIG.all[0], "g", pull + 0.2]], [[CONFIG.all[1], "k", pull + 0.32]]], { top: 400, onWhite: true, size: 1.35 });
+  ["#f0", "#f1", "#f2"].forEach((e, k) => {
+    gsap.set(e, { x: k * X, rotationY: k ? -30 : 0 });
+    for (let s = 1; s < 3; s++) tl.to(e, { x: (k - s) * X, rotationY: -30 * Math.sign(k - s), duration: 0.42, ease: "expo.inOut" }, s * S - 0.2);
+    tl.to(e, { x: (k - 1) * 345, y: 130, scale: 0.48, rotationY: (1 - k) * 12, duration: 0.6, ease: "expo.inOut" }, pull - 0.1);
+  });
+  tl.fromTo("#f0", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power4.out", immediateRender: true }, 0);
+  [[".k1", 54, 4], [".k2", 100, 8], [".k0", -30, -3]].forEach(([e, x, r]) => tl.fromTo(e, { x: 0, rotation: 0 }, { x, rotation: r, duration: 0.5, ease: "power3.out" }, S + 0.15));
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-format-frames"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

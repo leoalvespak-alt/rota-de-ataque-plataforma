@@ -1,4 +1,4 @@
-FROM node:24-alpine AS runtime
+FROM node:24-alpine AS dependencies
 RUN apk add --no-cache ffmpeg
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
@@ -12,7 +12,14 @@ COPY packages/shared/package.json packages/shared/package.json
 # caminho relativo a partir do Design, por isso o pacote precisa existir na imagem.
 RUN pnpm install --frozen-lockfile --filter @plataforma/design-system... --filter @plataforma/shared...
 
+FROM dependencies AS motion-source
 COPY apps/design-system apps/design-system
+RUN node apps/design-system/scripts/stage-motion-runtime.mjs /tmp/motion-release \
+    && rm -rf apps/design-system/motion-release apps/design-system/public/motion-assets \
+    && mv /tmp/motion-release apps/design-system/motion-release
+
+FROM dependencies AS runtime
+COPY --from=motion-source /workspace/apps/design-system /workspace/apps/design-system
 COPY packages/shared/src packages/shared/src
 WORKDIR /workspace/apps/design-system
 ENV NODE_ENV=production

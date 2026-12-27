@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Stacked Glow Title + Curved-Arc Neon Subword</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+<style>
+  .arc-ch { display: inline-block; will-change: transform, opacity; }
+</style>
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-arc-glow-headline" data-start="0" data-duration="2.8" data-fps="30" data-width="1080" data-height="1920">
+  <div id="grp" class="cc-abs" style="inset:0;">
+    <div id="setup" class="cc-txt-w" style="position:absolute;left:0;width:1080px;top:946px;text-align:center;font-size:94px;font-weight:600;letter-spacing:-0.052em;"></div>
+    <div id="accent" class="cc-txt-g" style="position:absolute;left:0;width:1080px;top:1012px;text-align:center;font-size:94px;font-weight:600;letter-spacing:-0.052em;"></div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 2.8,
+    setup: "think of your",
+    accentWord: "marketing"
+  };
+
+  document.getElementById("setup").textContent = CONFIG.setup;
+  const accentEl = document.getElementById("accent");
+  const chars = [...CONFIG.accentWord].map((ch) => {
+    const s = document.createElement("span");
+    s.className = "arc-ch";
+    s.textContent = ch === " " ? "\u00A0" : ch;
+    accentEl.appendChild(s);
+    return s;
+  });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#setup", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power2.out" }, 0.16);
+  chars.forEach((el, i) => {
+    tl.fromTo(el,
+      { opacity: 0, y: 16 + i * 16, rotation: 6 + i * 3.1 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.34, ease: "power3.out" },
+      0.28 + i * 0.032);
+  });
+  tl.fromTo("#grp", { scale: 1 }, { scale: 1.03, duration: 1.4, ease: "none" }, 0.85);
+  tl.to("#grp", { opacity: 0, scale: 0.86, filter: "blur(14px)", duration: 0.42, ease: "power2.in" }, 2.24);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-arc-glow-headline"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -16,3 +16,4 @@ baseline/package-lock.json.pre-pnpm.bak
 !.env.example
 !.env.production.example
 !baseline/**/*.log
+artifacts/motion-validation/

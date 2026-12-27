@@ -1,3 +1,5 @@
 # O manifesto Motion verifica os bytes exatos de cada arquivo distribuído.
 apps/design-system/motion-release/** -text
+apps/design-system/scripts/motion-preview/vendor/** -text
 apps/design-system/scripts/motion-chromium.sh text eol=lf
+scripts/check-motion-compose.sh text eol=lf

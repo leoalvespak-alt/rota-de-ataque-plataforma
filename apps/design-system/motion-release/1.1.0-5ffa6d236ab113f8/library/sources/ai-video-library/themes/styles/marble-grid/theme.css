@@ -1,0 +1,25 @@
+/* Marble Grid: black ruled board, marble cut-outs, serif headline, one blue text selection */
+@font-face{font-family:"MG Serif";src:url("assets/fonts/NotoSerif.ttf");font-weight:100 900;font-stretch:62.5% 100%;font-style:normal;font-display:block}
+@font-face{font-family:"MG Serif";src:url("assets/fonts/NotoSerif-Italic.ttf");font-weight:100 900;font-stretch:62.5% 100%;font-style:italic;font-display:block}
+@font-face{font-family:"MG Sans";src:url("assets/fonts/Poppins-Regular.ttf");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"MG Sans";src:url("assets/fonts/Poppins-Italic.ttf");font-weight:400;font-style:italic;font-display:block}
+:root{--mg-cell:54px;--mg-blue:#0b6fde;--mg-navy:#062c5e;--mg-white:#fff;--mg-rim:#f6f5f1;--mg-black:#000}
+.mg-stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--mg-black);color:var(--mg-white)}
+/* 54px cells: 20 across. A 20 x 20 block is exactly 400. Oversized so it can tilt around 540,1458 */
+.mg-grid{position:absolute;left:-810px;top:-648px;width:2700px;height:3240px;transform-origin:1350px 2106px;
+  background-image:linear-gradient(rgba(255,255,255,.2) 2.5px,transparent 2.5px),linear-gradient(90deg,rgba(255,255,255,.2) 2.5px,transparent 2.5px);background-size:54px 54px}
+.mg-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 77%,rgba(0,0,0,.4) 91%,rgba(0,0,0,.86) 100%)}
+.mg-h{position:absolute;left:96px;top:286px;width:900px;font:400 142px/1.02 "MG Serif",serif;font-stretch:80%;letter-spacing:-.022em;white-space:nowrap}
+.mg-h.md{font-size:126px;line-height:1.04}.mg-h.s{font-size:114px;line-height:1.05}
+.mg-h .ln{display:block}.mg-h i{font-style:italic}
+.mg-m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .24em .04em;margin:0 -.06em -.24em -.04em}
+.mg-w{display:inline-block}
+.mg-sub{font:400 54px/1.12 "MG Sans",sans-serif;letter-spacing:-.01em;margin-top:40px;white-space:normal}
+/* selection: tween --p from .04 to 1 on .mg-sel; the right handle drags the box open */
+.mg-sel{position:relative;display:inline-block;--p:1}
+.mg-sel>.box{position:absolute;left:-26px;top:.15em;bottom:.12em;width:calc((100% + 60px)*var(--p))}
+.mg-sel>.box>.bg{position:absolute;inset:0;background:var(--mg-navy)}
+.mg-sel>.t{position:relative;font-style:italic;display:inline-block}
+.mg-bar{position:absolute;top:0;bottom:0;width:10px;background:var(--mg-blue)}
+.mg-bar::after{content:"";position:absolute;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--mg-blue)}
+.mg-bar.l{left:0}.mg-bar.l::after{top:-28px}.mg-bar.r{right:-5px}.mg-bar.r::after{bottom:-28px}

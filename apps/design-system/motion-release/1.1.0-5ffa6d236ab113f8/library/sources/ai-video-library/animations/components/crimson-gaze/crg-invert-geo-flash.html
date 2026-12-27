@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Gaze — Invert & Geometric Flash Cut</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-gaze/theme.css" />
+<style>
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .center-title {
+    position: absolute;
+    left: 0;
+    top: 840px;
+    width: 1080px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 132px;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .ast-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage" class="crg-stage" data-composition-id="crg-invert-geo-flash" data-start="0" data-duration="2.8" data-fps="30" data-width="1080" data-height="1920">
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <filter id="lum-inv-f" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0.2942 -1.0363 0.2378 0 0.7556
+                 -0.4990  0.1504 -0.1877 0 0.7441
+                 -0.4938 -0.0757  0.0284 0 0.7418
+                  0       0       0      1 0"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- World A: Dark crimson obsidian -->
+  <div id="world-a" class="crg-layer">
+    <div class="crg-leather"></div>
+    <div class="crg-red-bloom" style="opacity:0.85;"></div>
+    <div id="t-dark" class="center-title crg-glow-red">DARK WORLD</div>
+  </div>
+
+  <!-- World B: Mid dark scene shown after Cut 1 (luminance-invert flash) -->
+  <div id="world-b" class="crg-layer">
+    <div class="crg-leather"></div>
+    <div class="crg-red-bloom" style="opacity:0.55;"></div>
+    <div id="t-mid" class="center-title crg-glow-white">INVERT FLASH</div>
+  </div>
+
+  <!-- World C: Light studio spotlight entered via Cut 2 (3-frame inverted red/cyan geo strobe) -->
+  <div id="world-c" class="crg-layer">
+    <div id="wc-inv" class="crg-layer">
+      <div class="crg-spotlight"></div>
+      <svg class="ast-svg" viewBox="0 0 1080 1920">
+        <g id="ast-tr"><polygon id="ast-tr-p" fill="none" stroke="#111111" stroke-width="3.6"/></g>
+        <g id="ast-bl"><polygon id="ast-bl-p" fill="none" stroke="#111111" stroke-width="3.6"/></g>
+      </svg>
+    </div>
+    <div id="t-end" class="center-title" style="color:#e92c31;">LIGHT WORLD</div>
+    <svg class="ast-svg" viewBox="0 0 1080 1920">
+      <polygon id="geo-tri-red" points="387,858 75,1919 875,1919" fill="#dd1319"/>
+      <polygon id="geo-tri-cyan" points="387,858 75,1919 875,1919" fill="#13dcdc"/>
+      <polygon id="geo-poly-cyan" points="393,0 129,281 600,1175 1079,1094 1079,0" fill="#12dcdc"/>
+    </svg>
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 2.8,
+    darkLabel: "DARK WORLD",
+    midLabel: "INVERT FLASH",
+    endLabel: "LIGHT WORLD",
+    red: "#dd1319",
+    cyan: "#13dcdc",
+  };
+
+  document.getElementById("t-dark").textContent = CONFIG.darkLabel;
+  document.getElementById("t-mid").textContent = CONFIG.midLabel;
+  document.getElementById("t-end").textContent = CONFIG.endLabel;
+  document.getElementById("geo-tri-red").setAttribute("fill", CONFIG.red);
+  document.getElementById("geo-tri-cyan").setAttribute("fill", CONFIG.cyan);
+  document.getElementById("geo-poly-cyan").setAttribute("fill", CONFIG.cyan);
+
+  function astPts(R, hw) {
+    const out = [], ir = hw / Math.sin(Math.PI / 5), tb = Math.sqrt(Math.max(0, R * R - hw * hw));
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 2 * Math.PI) / 5, ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca, va = a + Math.PI / 5;
+      out.push((ca * tb - nx * hw).toFixed(1) + "," + (sa * tb - ny * hw).toFixed(1));
+      out.push((ca * tb + nx * hw).toFixed(1) + "," + (sa * tb + ny * hw).toFixed(1));
+      out.push((Math.cos(va) * ir).toFixed(1) + "," + (Math.sin(va) * ir).toFixed(1));
+    }
+    return out.join(" ");
+  }
+  const ap = astPts(186, 30.75);
+  document.getElementById("ast-tr-p").setAttribute("points", ap);
+  document.getElementById("ast-bl-p").setAttribute("points", ap);
+
+  gsap.set(["#world-b", "#world-c", "#geo-tri-red", "#geo-tri-cyan", "#geo-poly-cyan"], { autoAlpha: 0 });
+  gsap.set("#ast-bl", { x: 150, y: 1605, rotation: 10, svgOrigin: "0 0" });
+  gsap.set("#ast-tr", { x: 878, y: 93, rotation: 4, svgOrigin: "0 0" });
+
+  const tl = gsap.timeline({ paused: true });
+
+  // Cut 1: 4-frame luminance-preserving negative flash (0.85..0.983s)
+  tl.set("#world-a", { autoAlpha: 1, filter: "none" }, 0);
+  tl.fromTo("#t-dark", { scale: 0.94 }, { scale: 1.0, duration: 0.78, ease: "power2.out" }, 0);
+  tl.set("#world-a", { filter: "url(#lum-inv-f)" }, 0.85);
+  tl.set("#world-a", { autoAlpha: 0, filter: "none" }, 0.916667);
+  tl.set("#world-b", { autoAlpha: 1, filter: "url(#lum-inv-f)" }, 0.916667);
+  tl.set("#world-b", { filter: "none" }, 0.983333);
+
+  // Cut 2: 3-frame inverted spotlight + red/cyan geometric flash (1.70..1.80s)
+  tl.set("#world-b", { autoAlpha: 0 }, 1.7);
+  tl.set("#world-c", { autoAlpha: 1 }, 1.7);
+  tl.set("#t-end", { autoAlpha: 0 }, 1.7);
+  tl.set("#wc-inv", { filter: "invert(1)" }, 1.7);
+  tl.set("#geo-tri-red", { autoAlpha: 1 }, 1.7);
+  tl.set("#geo-tri-red", { autoAlpha: 0 }, 1.733333);
+  tl.set("#geo-tri-cyan", { autoAlpha: 1 }, 1.733333);
+  tl.set("#geo-tri-cyan", { autoAlpha: 0 }, 1.766667);
+  tl.set("#geo-poly-cyan", { autoAlpha: 1 }, 1.766667);
+  tl.set("#geo-poly-cyan", { autoAlpha: 0 }, 1.8);
+  tl.set("#wc-inv", { filter: "none" }, 1.8);
+  tl.set("#t-end", { autoAlpha: 1 }, 1.8);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["crg-invert-geo-flash"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

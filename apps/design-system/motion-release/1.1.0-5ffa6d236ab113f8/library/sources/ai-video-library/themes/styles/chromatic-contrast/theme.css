@@ -1,0 +1,100 @@
+/* Chromatic Contrast — alternating pure-black bloom and bright white radial-vignette studio beats (1080x1920).
+   Scaled cleanly from measured 714x1260 60fps master (~1.513x). */
+@font-face { font-family: "InterCC"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: "InterCC"; src: url("../../../assets/fonts/inter-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: block; }
+@font-face { font-family: "InterCC"; src: url("../../../assets/fonts/inter-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+
+:root {
+  --cc-black: #000000;
+  --cc-white: #F5F5F5;
+  --cc-ink: #212121;
+  --cc-mint: #63FF8F;
+  --cc-red: #FF1E1E;
+  --cc-ca-cyan: rgba(0, 175, 255, 0.56);
+  --cc-ca-amber: rgba(255, 115, 0, 0.56);
+  --cc-ca-cyan-soft: rgba(0, 145, 255, 0.45);
+  --cc-ca-amber-soft: rgba(255, 105, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--cc-black);
+  font-family: "InterCC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Grounds ---- */
+.cc-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--cc-black); font-family: "InterCC", system-ui, sans-serif; }
+.cc-scene { position: absolute; inset: 0; overflow: hidden; transform-origin: 540px 960px; }
+.cc-dark { background: var(--cc-black); }
+.cc-light {
+  background: radial-gradient(ellipse 84% 58% at 50% 50%, #F5F5F5 0%, #F2F2F2 46%, #D2D2D2 68%, #9A9A9A 88%, #5E5E5E 100%);
+}
+.cc-abs { position: absolute; display: block; }
+.cc-prop { position: absolute; left: 0; top: 0; display: block; will-change: transform, opacity; }
+
+/* ---- Typography with RGB chromatic aberration + soft bloom ---- */
+.cc-txt-w {
+  color: #FFFFFF;
+  font-family: "InterCC", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    -2.2px 0 1px var(--cc-ca-cyan),
+    2.2px 0 1px var(--cc-ca-amber),
+    0 0 34px rgba(255, 255, 255, 0.58),
+    0 0 78px rgba(255, 255, 255, 0.28);
+}
+
+.cc-txt-d {
+  color: var(--cc-ink);
+  font-family: "InterCC", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    -2px 0 1px var(--cc-ca-cyan-soft),
+    2px 0 1px var(--cc-ca-amber-soft);
+}
+
+.cc-txt-g {
+  color: var(--cc-mint);
+  font-family: "InterCC", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    -1.8px 0 1px rgba(0, 195, 255, 0.45),
+    1.8px 0 1px rgba(255, 165, 0, 0.35),
+    0 0 32px rgba(72, 255, 128, 0.72),
+    0 0 80px rgba(45, 220, 100, 0.36);
+}
+
+.cc-italic { font-style: italic; }
+
+/* ---- Neon comparison pills ---- */
+.cc-pill-red {
+  border: 6px solid var(--cc-red);
+  border-radius: 112px;
+  box-shadow: 0 0 30px rgba(255, 30, 30, 0.48), inset 0 0 22px rgba(255, 30, 30, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-pill-green {
+  border: 6px solid var(--cc-mint);
+  border-radius: 86px;
+  box-shadow: 0 0 28px rgba(80, 255, 135, 0.44), inset 0 0 18px rgba(80, 255, 135, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Mosaic — Background</title>
+  <style>
+    :root {
+      --bg-base: #040404;
+      --seam-color: #000000;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-base);
+    }
+
+    .obsidian-bg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040404;
+      isolation: isolate;
+    }
+
+    .obsidian-bg__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Smooth vertical lighting envelope: soft top dim, crisp lit middle band, deep fade to pure black at bottom */
+    .obsidian-bg__shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.56) 0%,
+          rgba(0, 0, 0, 0.24) 14%,
+          rgba(0, 0, 0, 0.05) 28%,
+          rgba(0, 0, 0, 0.00) 42%,
+          rgba(0, 0, 0, 0.08) 58%,
+          rgba(0, 0, 0, 0.36) 72%,
+          rgba(0, 0, 0, 0.74) 84%,
+          rgba(0, 0, 0, 0.93) 93%,
+          rgba(0, 0, 0, 0.99) 100%
+        ),
+        radial-gradient(
+          ellipse 110% 75% at 50% 42%,
+          rgba(255, 255, 255, 0.02) 0%,
+          rgba(0, 0, 0, 0.00) 64%,
+          rgba(0, 0, 0, 0.16) 100%
+        );
+    }
+  </style>
+</head>
+<body>
+  <div class="obsidian-bg" role="img" aria-label="Matte black geometric rounded polyomino tile mosaic fading into deep black">
+    <svg id="mosaic" class="obsidian-bg__svg" viewBox="0 0 640 1136" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="obsidian-bg__shade"></div>
+  </div>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        width: 640,
+        height: 1136,
+        cell: 37,
+        radius: 9.8,
+        seed: 42071,
+        strokeWidth: 1.25
+      };
+
+      // Deterministic PRNG (Mulberry32)
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rand = mulberry32(CONFIG.seed);
+      const cell = CONFIG.cell;
+      const cols = Math.ceil(CONFIG.width / cell) + 1;
+      const rows = Math.ceil(CONFIG.height / cell) + 1;
+      const offsetX = Math.floor((CONFIG.width - cols * cell) / 2);
+      const offsetY = Math.floor((CONFIG.height - rows * cell) / 2);
+
+      // Partition grid into organic rounded polyominoes (1x1, 1x2, L, T, Z, pentominoes)
+      const owner = Array.from({ length: rows }, () => new Int32Array(cols).fill(-1));
+      const pieces = [];
+      const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+      function pickTargetSize() {
+        const u = rand();
+        if (u < 0.28) return 1;
+        if (u < 0.54) return 2;
+        if (u < 0.76) return 3;
+        if (u < 0.91) return 4;
+        return 5;
+      }
+
+      const order = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) order.push([r, c]);
+      }
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = order[i];
+        order[i] = order[j];
+        order[j] = tmp;
+      }
+
+      for (const [sr, sc] of order) {
+        if (owner[sr][sc] !== -1) continue;
+        const id = pieces.length;
+        const target = pickTargetSize();
+        const cells = [[sr, sc]];
+        owner[sr][sc] = id;
+
+        while (cells.length < target) {
+          const candidates = [];
+          for (const [r, c] of cells) {
+            for (const [dr, dc] of DIRS) {
+              const nr = r + dr;
+              const nc = c + dc;
+              if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && owner[nr][nc] === -1) {
+                candidates.push([nr, nc]);
+              }
+            }
+          }
+          if (!candidates.length) break;
+          const [nr, nc] = candidates[Math.floor(rand() * candidates.length)];
+          owner[nr][nc] = id;
+          cells.push([nr, nc]);
+        }
+        pieces.push(cells);
+      }
+
+      // Trace boundary loops of each polyomino and fillet every 90-degree corner
+      function buildPolyominoPath(cells) {
+        const set = new Set(cells.map(([r, c]) => r + "," + c));
+        const nextMap = new Map();
+
+        function addEdge(x1, y1, x2, y2) {
+          const k = x1 + "," + y1;
+          let arr = nextMap.get(k);
+          if (!arr) { arr = []; nextMap.set(k, arr); }
+          arr.push([x2, y2]);
+        }
+
+        for (const [r, c] of cells) {
+          if (!set.has((r - 1) + "," + c)) addEdge(c, r, c + 1, r);
+          if (!set.has(r + "," + (c + 1))) addEdge(c + 1, r, c + 1, r + 1);
+          if (!set.has((r + 1) + "," + c)) addEdge(c + 1, r + 1, c, r + 1);
+          if (!set.has(r + "," + (c - 1))) addEdge(c, r + 1, c, r);
+        }
+
+        const used = new Set();
+        const loops = [];
+
+        for (const [startKey, outs] of nextMap.entries()) {
+          for (const [nx, ny] of outs) {
+            const eKey = startKey + ">" + nx + "," + ny;
+            if (used.has(eKey)) continue;
+
+            const [sx, sy] = startKey.split(",").map(Number);
+            const pts = [[sx, sy]];
+            let cx = sx, cy = sy;
+            let tx = nx, ty = ny;
+            used.add(eKey);
+
+            while (!(tx === sx && ty === sy)) {
+              pts.push([tx, ty]);
+              const dx = tx - cx;
+              const dy = ty - cy;
+              const curKey = tx + "," + ty;
+              const cand = (nextMap.get(curKey) || []).filter(([ax, ay]) => !used.has(curKey + ">" + ax + "," + ay));
+              if (!cand.length) break;
+
+              let chosen = cand[0];
+              if (cand.length > 1) {
+                const rightDx = -dy, rightDy = dx;
+                const found = cand.find(([ax, ay]) => (ax - tx) === rightDx && (ay - ty) === rightDy);
+                if (found) chosen = found;
+              }
+              cx = tx; cy = ty;
+              tx = chosen[0]; ty = chosen[1];
+              used.add(curKey + ">" + tx + "," + ty);
+            }
+
+            const simp = [];
+            const n = pts.length;
+            for (let i = 0; i < n; i++) {
+              const p0 = pts[(i - 1 + n) % n];
+              const p1 = pts[i];
+              const p2 = pts[(i + 1) % n];
+              if ((p1[0] - p0[0]) * (p2[1] - p1[1]) - (p1[1] - p0[1]) * (p2[0] - p1[0]) !== 0) simp.push(p1);
+            }
+            if (simp.length >= 4) loops.push(simp);
+          }
+        }
+
+        const rRad = CONFIG.radius;
+        let d = "";
+        for (const loop of loops) {
+          const n = loop.length;
+          for (let i = 0; i < n; i++) {
+            const prev = loop[(i - 1 + n) % n];
+            const curr = loop[i];
+            const next = loop[(i + 1) % n];
+
+            const px = offsetX + prev[0] * cell;
+            const py = offsetY + prev[1] * cell;
+            const x = offsetX + curr[0] * cell;
+            const y = offsetY + curr[1] * cell;
+            const nx = offsetX + next[0] * cell;
+            const ny = offsetY + next[1] * cell;
+
+            const v1x = x - px, v1y = y - py;
+            const v2x = nx - x, v2y = ny - y;
+            const l1 = Math.hypot(v1x, v1y);
+            const l2 = Math.hypot(v2x, v2y);
+            const rad = Math.min(rRad, l1 * 0.45, l2 * 0.45);
+
+            const ux1 = v1x / l1, uy1 = v1y / l1;
+            const ux2 = v2x / l2, uy2 = v2y / l2;
+
+            const bx = x - ux1 * rad;
+            const by = y - uy1 * rad;
+            const ax = x + ux2 * rad;
+            const ay = y + uy2 * rad;
+
+            const sweep = (ux1 * uy2 - uy1 * ux2) > 0 ? 1 : 0;
+
+            d += (i === 0 ? `M ${bx.toFixed(1)} ${by.toFixed(1)} ` : `L ${bx.toFixed(1)} ${by.toFixed(1)} `)
+              + `A ${rad.toFixed(1)} ${rad.toFixed(1)} 0 0 ${sweep} ${ax.toFixed(1)} ${ay.toFixed(1)} `;
+          }
+          d += "Z ";
+        }
+        return d.trim();
+      }
+
+      // Matte charcoal tonal distribution matching deep obsidian graphite
+      function pickShade(size) {
+        const u = rand();
+        let v;
+        if (u < 0.14) v = 12 + rand() * 6;
+        else if (u < 0.72) v = 19 + rand() * 12;
+        else if (u < 0.93) v = 31 + rand() * 11;
+        else v = 42 + rand() * 13;
+        if (size === 1 && rand() < 0.22) v += 5;
+        const g = Math.max(8, Math.min(56, Math.round(v)));
+        return `rgb(${g},${g},${g})`;
+      }
+
+      // Single-pass SVG commit: lightweight patterned base grid + rounded polyomino paths
+      const parts = [
+        `<defs><pattern id="base-grid" x="${offsetX}" y="${offsetY}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse">`,
+        `<rect width="${cell}" height="${cell}" fill="#141414" stroke="#000" stroke-width="0.9"/>`,
+        `</pattern></defs>`,
+        `<rect width="${CONFIG.width}" height="${CONFIG.height}" fill="url(#base-grid)"/>`,
+        `<g fill-rule="evenodd" stroke="#000" stroke-width="${CONFIG.strokeWidth}" stroke-linejoin="round">`
+      ];
+
+      for (const cells of pieces) {
+        const d = buildPolyominoPath(cells);
+        if (d) parts.push(`<path d="${d}" fill="${pickShade(cells.length)}"/>`);
+      }
+      parts.push("</g>");
+
+      document.getElementById("mosaic").innerHTML = parts.join("");
+    })();
+  </script>
+</body>
+</html>

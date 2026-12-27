@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Hourglass Year Counter</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#hg{background-size:cover;background-position:center}
+#y{top:700px;font-weight:800;font-size:400px;letter-spacing:-.06em;text-shadow:0 0 60px rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-year-counter" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+<div id="hg" class="cn-layer"></div><div class="cn-vig"></div>
+  <div id="y" class="cn-line cn-fade"></div>
+  <div class="cn-line cn-l" style="top:1262px;margin-left:-60px"><span id="a"></span></div>
+  <div class="cn-line cn-x" style="top:1334px;font-size:200px"><span id="b"></span></div>
+  <div class="cn-line cn-l" style="top:1520px;margin-left:40px"><span id="c"></span></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { from: 2026, to: 2071, setup: "before it's", hero: "TOO LATE", tail: "to start again.", image: "../../../themes/styles/crimson-noir/assets/hourglass.jpg" };
+  const DUR = 3.2, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#hg").style.backgroundImage = `url(${CONFIG.image})`; $("#a").textContent = CONFIG.setup; $("#b").textContent = CONFIG.hero; $("#c").textContent = CONFIG.tail;
+  const v = { y: CONFIG.from }, put = () => ($("#y").textContent = Math.round(v.y)); put();
+  tl.fromTo("#hg", { scale: 1 }, { scale: 1.16, duration: DUR, ease: "none" }, 0);
+  tl.fromTo("#y", { opacity: 0, scale: 1.5, filter: "blur(26px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0.08);
+  tl.fromTo(v, { y: CONFIG.from }, { y: CONFIG.to, duration: 1.75, ease: "power3.inOut", onUpdate: put }, 0.35);
+  CN.letters(tl, "#a", 0.25); CN.letters(tl, "#b", 0.7); CN.letters(tl, "#c", 1.35);
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-year-counter"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

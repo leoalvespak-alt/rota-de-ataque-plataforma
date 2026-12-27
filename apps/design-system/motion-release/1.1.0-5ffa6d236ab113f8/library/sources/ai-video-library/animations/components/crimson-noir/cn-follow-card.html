@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Follow Card With Cursor Tap</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#card{position:absolute;left:100px;top:1250px;width:880px;height:196px;border-radius:98px;background:rgba(22,22,26,.96);box-shadow:0 18px 70px rgba(0,0,0,.6)}
+#av{position:absolute;left:18px;top:18px;width:160px;height:160px;border-radius:50%;border:5px solid var(--cr);background:linear-gradient(140deg,#8d7a6b,#2c211b);display:grid;place-items:center;font-weight:800;font-size:72px}
+#nm{position:absolute;left:204px;top:52px;font-weight:700;font-size:46px;letter-spacing:-.03em}#sb{position:absolute;left:204px;top:112px;font-weight:300;font-size:34px;color:#bebec4;letter-spacing:-.03em}
+#bt{position:absolute;right:26px;top:54px;width:236px;height:88px;border-radius:44px;background:var(--cr);display:grid;place-items:center;font-weight:700;font-size:40px;letter-spacing:-.03em}
+#cu{position:absolute;left:0;top:0}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-follow-card" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="e"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="e"></div></div>
+  <div class="cn-vig"></div><div class="cn-fall"></div>
+  <div id="card"><div id="av"></div><div id="nm"></div><div id="sb"></div><div id="bt"><span id="bl">Follow</span></div></div>
+  <svg id="cu" width="60" height="86" viewBox="-4 -4 60 86"><path d="M0 0V62L15 48 26 74 38 69 27 43H48Z" fill="#fff" stroke="#000" stroke-width="4"/></svg>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { handle: "yourhandle", line: "Running 3 studios", tap: 1.25 };
+  const DUR = 3.0, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#av").style.background = `url("${CN.avatar}") center/cover`; $("#nm").textContent = CONFIG.handle; $("#sb").textContent = CONFIG.line;
+  const set = (on) => { $("#bl").textContent = on ? "Following" : "Follow"; $("#bt").style.background = on ? "#3a3a40" : "var(--cr)"; }, s = { v: 0 };
+  tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.14, duration: DUR, ease: "none" }, 0);
+  tl.fromTo("#card", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.5)" }, 0.25);
+  tl.fromTo("#cu", { opacity: 0, x: 1010, y: 1560 }, { opacity: 1, x: 862, y: 1362, duration: 0.6, ease: "power3.inOut" }, 0.4);
+  tl.to(["#bt", "#cu"], { scale: 0.92, duration: 0.06, yoyo: true, repeat: 1 }, CONFIG.tap);
+  tl.fromTo(s, { v: 0 }, { v: 1, duration: 0.02, onUpdate: () => set(s.v > 0.5) }, CONFIG.tap + 0.05); tl.eventCallback("onUpdate", () => set(tl.time() > CONFIG.tap + 0.05));
+  tl.to(["#card", "#cu"], { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 2.7);
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-follow-card"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

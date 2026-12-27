@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Romance Comic: Speech balloon grows out of the speaker</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/romance-comic/theme.css" />
+</head>
+<body>
+<div id="stage" class="rc-stage" data-composition-id="rc-speech-balloon" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+<div id="pages" class="rc-fill"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/romance-comic/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { art: "../../../themes/styles/romance-comic/assets/art-coworkers.webp", at: 0.5, text: "Did you just…<br>reply all?!" };
+  const DUR = 3.0, tl = gsap.timeline({ paused: true }), S = document.querySelector("#pages");
+  const p = RC.page(S), g = RC.el(p, "rc-fill"); RC.pic(g, CONFIG.art, 1080, 0, 0); RC.push(tl, g, 0, DUR, 1.1, 1.0, "50% 60%");
+  RC.balloon(tl, p, CONFIG.at, 150, 270, 700, 250, CONFIG.text, 420, 760, 66);
+  RC.grain(S); tl.set({}, {}, DUR);
+  window.__timelines["rc-speech-balloon"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

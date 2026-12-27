@@ -64,7 +64,9 @@ export function MotionPreview({ item, params, releaseId }: {
       src={`${previewOrigin}/motion-runtime/${releaseId}/library/preview-online.html`}
       onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
       className="mx-auto block aspect-[9/16] max-h-[48vh] w-full rounded-lg border border-ui-border bg-[#171717]" />
-    {failed && <p role="alert">A prévia não pôde ser carregada.</p>}
+    {failed && <div><p role="alert">A prévia não pôde ser carregada. Você ainda pode adicionar o recurso à seleção.</p>
+      <img alt={`Poster de ${item.name}`} className="aspect-[4/3] w-full object-contain"
+        src={`/motion-assets/${releaseId}/${item.id}.webp`} /></div>}
     <div className="flex flex-wrap items-center gap-2">
       <button disabled={!ready} onClick={() => send('play')} className="rounded border border-ui-border px-3 py-1">Reproduzir</button>
       <button disabled={!ready} onClick={() => send('pause')} className="rounded border border-ui-border px-3 py-1">Pausar</button>

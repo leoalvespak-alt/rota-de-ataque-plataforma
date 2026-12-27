@@ -1,0 +1,61 @@
+/* Ember Coin: dark grid ground, glossy slabs and marker type, with one coin that drives every change.
+   Canvas 1080x1920. Keep text inside x 70-1010, y 250-1535; Instagram's buttons cover x > 832 below y 860. */
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "PMarker"; src: url("../../../assets/fonts/permanent-marker-latin-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "JBMono"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+:root {
+  --ec-cream: #f4f1ea; --ec-orange: #ff7a1a; --ec-ink: #1d140c; --ec-muted: #9b958a; --ec-mark: #c9480a;
+  --ec-slab: linear-gradient(#fffaf1, #efe6d4); --ec-oslab: linear-gradient(#ffa25a, #ff7a1a 55%, #e65f08); --ec-gslab: linear-gradient(#35373b, #1f2023);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #111213; }
+.ec-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111213; font-family: InterV, Inter, sans-serif; color: var(--ec-cream); }
+.ec-layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.ec-ground { background-color: #17130f; background-image: linear-gradient(rgba(244,241,234,.05) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(244,241,234,.05) 1.5px, transparent 1.5px), linear-gradient(180deg, #111213 0%, #1a1310 70%, #24170d 100%); background-size: 64px 64px, 64px 64px, 1080px 1920px; }
+.ec-photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }
+.ec-top { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; background: linear-gradient(rgba(12,8,6,.86), rgba(12,8,6,.66) 45%, transparent); }
+.ec-abs { position: absolute; left: 0; top: 0; }
+.ec-or { color: var(--ec-orange); }
+
+/* the coin: a glossy cream slab turned into a wheel. --s is its size; x / y in GSAP are its centre */
+.ec-coin { --s: 230px; position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); will-change: transform; }
+.ec-coin.mini { --s: 184px; }
+.ec-coin > i { position: absolute; inset: 0; border-radius: 50%; background: var(--ec-slab); box-shadow: inset 0 4px 0 #fff, inset 0 -12px 0 rgba(90,50,20,.14), 0 22px 34px rgba(0,0,0,.45); }
+.ec-coin.mini > i { box-shadow: inset 0 3px 0 #fff, inset 0 -10px 0 rgba(90,50,20,.14), 0 14px 22px rgba(0,0,0,.4); }
+.ec-coin > span { position: absolute; inset: 17%; display: flex; align-items: center; justify-content: center; }
+.ec-coin svg, .ec-coin img { width: 100%; height: 100%; display: block; object-fit: contain; fill: var(--ec-mark); }
+.ec-coin b { font-size: calc(var(--s) * .5); font-weight: 900; letter-spacing: -.05em; line-height: 1; color: var(--ec-mark); }
+
+/* slabs */
+.ec-slab { position: absolute; border-radius: 34px; background: var(--ec-slab); color: var(--ec-ink); box-shadow: inset 0 3px 0 #fff, inset 0 -10px 0 rgba(90,50,20,.13), 0 24px 36px rgba(0,0,0,.45); will-change: transform; }
+.ec-slab.o { background: var(--ec-oslab); color: #fff; box-shadow: inset 0 3px 0 rgba(255,255,255,.5), inset 0 -10px 0 rgba(90,30,0,.2), 0 24px 36px rgba(0,0,0,.45); }
+.ec-slab.g { background: var(--ec-gslab); color: var(--ec-cream); box-shadow: inset 0 3px 0 rgba(255,255,255,.2), inset 0 -10px 0 rgba(0,0,0,.25), 0 24px 36px rgba(0,0,0,.45); }
+.ec-chip { height: 78px; padding: 0 24px; border-radius: 20px; background: #2a1f15; color: #fff; font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 76px; white-space: nowrap; }
+
+/* type: thin next to black, one marker word */
+.ec-thin { position: absolute; font-weight: 300; font-size: 96px; letter-spacing: -4px; line-height: 1; white-space: nowrap; }
+.ec-num { position: absolute; font-weight: 900; font-size: 400px; letter-spacing: -30px; line-height: .82; color: var(--ec-orange); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ec-mono { position: absolute; white-space: nowrap; font: 500 26px/1 JBMono, monospace; color: var(--ec-muted); }
+.ec-cap { position: absolute; z-index: 5; left: 80px; top: 280px; width: 940px; font-weight: 300; font-size: 80px; line-height: 1.12; letter-spacing: -3px; white-space: nowrap; }
+.ec-cap .w { display: inline-block; }
+.ec-cap .k { display: inline-block; font: 400 1.24em/1 PMarker, cursive; letter-spacing: 0; color: var(--ec-orange); margin-left: 4px; }
+.ec-mk { position: absolute; border-radius: 10px; background: #ff7a1a; opacity: .5; mix-blend-mode: multiply; transform-origin: 0 50%; }
+.ec-strip { position: absolute; padding: 26px 46px 30px; background: #fff; color: #17120d; font-size: 66px; font-weight: 500; letter-spacing: -2.4px; line-height: 1.1; white-space: nowrap; }
+.ec-strip.torn { clip-path: polygon(0 8%, 3% 3%, 7% 8%, 12% 2%, 18% 7%, 25% 3%, 32% 8%, 40% 2%, 48% 7%, 56% 3%, 64% 8%, 72% 2%, 80% 7%, 88% 3%, 95% 8%, 100% 4%, 99% 50%, 100% 94%, 94% 98%, 87% 93%, 79% 98%, 71% 93%, 63% 98%, 55% 93%, 47% 98%, 39% 93%, 31% 98%, 23% 93%, 15% 98%, 8% 93%, 0 97%, 1% 50%); }
+
+/* small parts */
+.ec-bub { position: absolute; left: 0; top: 0; width: 86px; height: 64px; margin: -32px 0 0 -43px; border-radius: 20px; background: var(--ec-slab); box-shadow: 0 8px 14px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ec-bub i { width: 11px; height: 11px; border-radius: 50%; background: var(--ec-ink); }
+.ec-disc { position: absolute; left: 0; top: 0; width: 190px; height: 190px; margin: -95px 0 0 -95px; }
+.ec-disc i, .ec-disc b { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(#4a4d52, #2a2b2e); }
+.ec-disc b { background: var(--ec-oslab); }
+.ec-disc svg { position: absolute; left: 45px; top: 40px; width: 100px; height: 104px; fill: #fffaf1; }
+.ec-tape { position: absolute; left: -260px; width: 1600px; height: 112px; font-weight: 900; font-size: 74px; line-height: 110px; letter-spacing: -2px; white-space: nowrap; overflow: hidden; text-align: center; background: var(--ec-slab); color: var(--ec-ink); }
+.ec-tape.o { background: linear-gradient(#ff9a4a, #ff7a1a); }
+.ec-tape.g { background: var(--ec-gslab); color: var(--ec-orange); }
+.ec-tick { position: absolute; left: 0; top: 0; width: 164px; height: 150px; margin: -75px 0 0 -82px; border-radius: 30px; background: var(--ec-slab); box-shadow: inset 0 -8px 0 rgba(90,50,20,.13), 0 12px 18px rgba(0,0,0,.4); }
+.ec-tick svg { position: absolute; left: 22px; top: 25px; width: 120px; height: 100px; overflow: visible; fill: none; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+.ec-dot { position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+.ec-dot i, .ec-dot b { position: absolute; inset: 0; border-radius: 50%; background: #e5342b; }
+.ec-dot b { background: #ff8a2e; }
+.ec-dot b:after { content: ""; position: absolute; left: 16px; top: 9px; width: 13px; height: 24px; border: solid #fff; border-width: 0 7px 7px 0; transform: rotate(42deg); }

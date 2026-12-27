@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+<meta charset="utf-8" />
+<title>Warm Documentary: Drawn Ring and Tick</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/warm-documentary/theme.css" />
+</head>
+<body>
+<div id="stage" class="wd-stage" data-composition-id="wd-teacher-tick" data-start="0" data-duration="2.2" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../../../native-runtime/gsap.min.js"></script>
+<script src="../../../themes/styles/warm-documentary/theme.js"></script>
+<script>
+(function () {
+  // edit the words and times here. The photos are generated stand-ins: see WD.PHOTO in theme.js, or put your graded video in the scene
+  const CONFIG = { duration: 2.2, text: "a score, *like a teacher.*", mark: 0.95 };
+  const tl = gsap.timeline({ paused: true }), C = CONFIG;
+  const s = WD.scene(tl, "#stage", 0, undefined, "paper"); WD.cap(tl, s, C.text, { at: 0.1, y: 470, times: [0.1, 0.22, 0.55, 0.7, 0.85] }); WD.tick(tl, s, 0.1, { mark: C.mark });
+  tl.set({}, {}, C.duration);
+  window.__timelines["wd-teacher-tick"] = tl;
+})();
+</script>
+
+
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

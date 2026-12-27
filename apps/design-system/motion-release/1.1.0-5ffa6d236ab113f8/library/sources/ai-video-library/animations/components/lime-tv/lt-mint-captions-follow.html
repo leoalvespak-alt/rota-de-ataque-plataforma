@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Mint Pill Captions + Follow Click Bar</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#room { z-index: 0; }
+#fol { position: absolute; left: 110px; top: 1030px; width: 860px; height: 156px; border-radius: 78px; background: var(--lt-ink); box-shadow: 0 26px 50px rgba(0,0,0,.4); z-index: 2; }
+#fol img { position: absolute; left: 18px; top: 18px; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 50% 24%; border: 5px solid var(--lt-lime); }
+#fol b { position: absolute; left: 162px; top: 50px; font-weight: 800; font-size: 40px; line-height: 58px; color: #fff; letter-spacing: -0.8px; }
+#fbt { position: absolute; right: 22px; top: 24px; width: 254px; height: 108px; border-radius: 54px; background: var(--lt-lime); display: flex; align-items: center; justify-content: center; font-size: 44px; }
+#fb1 { position: absolute; }
+#fbt2 { position: absolute; inset: 0; border-radius: 54px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 38px; letter-spacing: -0.6px; }
+#cap { top: 1236px; z-index: 3; }
+#vig { z-index: 4; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-mint-captions-follow" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <img id="room" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-a-full.webp" alt="" />
+  <div id="fol">
+    <img src="../../../themes/styles/lime-tv/assets/presenter-a-full.webp" alt="" />
+    <b id="handle"></b>
+    <div id="fbt"><span id="fb1"></span><div id="fbt2"></div></div>
+  </div>
+  <div class="lt-cap" id="cap"><div class="lt-cap-box" id="capBox"></div></div>
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    handle: "@signallab",
+    buttonBefore: "Follow",
+    buttonAfter: "Following",
+    lines: [
+      [{ text: "So", kw: false, at: 0.28 }, { text: "hit", kw: false, at: 0.48 }, { text: "follow", kw: true, at: 0.72 }],
+      [{ text: "so", kw: false, at: 1.05 }, { text: "you", kw: false, at: 1.25 }, { text: "don't", kw: false, at: 1.48 }, { text: "miss", kw: true, at: 1.72 }, { text: "it.", kw: false, at: 1.98 }]
+    ]
+  };
+
+  document.getElementById("handle").textContent = CONFIG.handle;
+  document.getElementById("fb1").textContent = CONFIG.buttonBefore;
+  document.getElementById("fbt2").textContent = CONFIG.buttonAfter;
+
+  const box = document.getElementById("capBox");
+  const words = [];
+  CONFIG.lines.forEach((line, li) => {
+    const row = document.createElement("div");
+    row.className = "lt-cap-line";
+    line.forEach((w, wi) => {
+      const sp = document.createElement("span");
+      const id = `cw_${li}_${wi}`;
+      sp.id = id;
+      sp.className = w.kw ? "lt-word lt-kw" : "lt-word";
+      sp.textContent = w.text;
+      row.appendChild(sp);
+      words.push({ id, at: w.at, kw: w.kw });
+    });
+    box.appendChild(row);
+  });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#room", { scale: 1.0 }, { scale: 1.05, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+  tl.set("#fbt2", { opacity: 0 }, 0);
+  tl.fromTo("#fol", { y: 36, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.48, ease: "back.out(1.5)" }, 0.15);
+  tl.to("#fbt", { scale: 1.07, duration: 0.14, ease: "power2.out" }, 1.25);
+  tl.to("#fbt", { scale: 0.88, duration: 0.09, ease: "power2.in" }, 1.46);
+  tl.to("#fbt", { scale: 1, duration: 0.30, ease: "back.out(2.4)" }, 1.55);
+  tl.to("#fbt2", { opacity: 1, duration: 0.08 }, 1.55);
+  tl.set("#fb1", { opacity: 0 }, 1.63);
+  tl.to("#fol", { rotation: -1.4, duration: 0.10, ease: "power2.out" }, 1.48);
+  tl.to("#fol", { rotation: 0, duration: 0.36, ease: "back.out(3)" }, 1.58);
+
+  tl.fromTo("#cap", { y: 65, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.4)" }, 0.16);
+  words.forEach(({ id, at, kw }) => {
+    tl.set("#" + id, kw ? { backgroundColor: "#0c0f07", color: "#d3f528" } : { color: "#0c0f07" }, at);
+    if (kw) tl.fromTo("#" + id, { scale: 0.86 }, { scale: 1, duration: 0.26, ease: "back.out(2.6)" }, at);
+    else tl.fromTo("#" + id, { y: 9 }, { y: 0, duration: 0.16, ease: "power3.out" }, at);
+  });
+  tl.set({}, {}, CONFIG.duration);
+
+  window.__timelines["lt-mint-captions-follow"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

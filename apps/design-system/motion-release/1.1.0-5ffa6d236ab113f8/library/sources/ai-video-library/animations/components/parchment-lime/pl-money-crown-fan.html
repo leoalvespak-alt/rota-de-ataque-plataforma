@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Parchment Lime — Banknote Halo Behind Head + “pay”</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/parchment-lime/theme.css" />
+</head>
+<body>
+<div id="stage" class="pl-stage" data-composition-id="pl-money-crown-fan" data-start="0" data-duration="3.0" data-fps="25" data-width="1080" data-height="1920">
+  <div id="s" class="pl-scene">
+    <img class="cam pl-plate replace-subject" data-src="plate" alt="" />
+    <div id="halo" class="pl-abs" style="left:514px;top:546px"></div>
+    <img class="cam pl-abs replace-subject" data-src="cutout" style="left:0;top:0;width:1080px;transform-origin:0 0" alt="" />
+  </div>
+  <div id="white" class="pl-scene" style="background:#FBF9F4;opacity:0"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  // ---- Edit this block. Image names resolve against the theme's assets/ folder unless they contain a slash. ----
+  const CONFIG = {
+    duration: 3.0,
+    plate:  "speaker-wide.jpg",                // frame
+    cutout: "speaker-cutout.png",              // same frame, head and shoulders matted
+    note:   "note-halo.png",
+    step: 20.9, count: 17,                    // degrees between notes, number of notes
+    whiteOutAt: 2.74,
+    lines: [
+      { text: "kya",          style: "sans", size: 150,  x: 328.5, y: 1095, at: 0.28, track: -0.03, z: 2 },
+      { text: "pay",          style: "foil", size: 387,  x: 200.6, y: 1329, at: 0.48, track: -0.05 },
+      { text: "kar rahi hai", style: "sans", size: 67.5, x: 294,   y: 1408, at: [0.64, 0.74, 0.86], track: -0.02, z: 2 }
+    ]
+  };
+
+  /* ---- Parchment Lime motion kit: curves sampled from the reference at 25fps ---- */
+  const F = 1 / 25, ASSETS = "../../../themes/styles/parchment-lime/assets/";
+  const track = (s) => (t) => { const x = Math.max(0, Math.min(1, t)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(x)); return s[i] + (s[i + 1] - s[i]) * (x - i); };
+  const CURVE = {
+    maskW: [0, .146, .589, .866, 1, 1.06, 1.074, 1.068, 1.023, 1.006, 1],     // window opens: width leads height, 7% overshoot
+    maskH: [0, .075, .283, .54, .795, .995, 1.074, 1.07, 1.023, 1.006, 1],
+    pop: [0, .09, .333, .63, .89, 1, 1.04, 1.053, 1.053, 1.045, 1.02, 1],     // tiles and props
+    disc: [0, .185, .643, .88, .97, 1],                                       // lime disc
+    pill: [0, .09, .35, .605, .91, .895, .84, .85, .907, .983, .985, 1],      // Step pill: lands, dips, settles
+    slide: [0, .053, .29, .59, .765, .87, .935, .972, .993, 1],               // card slides to the corner
+    punch: [0, .09, .33, .573, .74, .85, .92, .965, .987, 1],                 // camera punch-in
+    zoomIn: [.46, .70, .89, .954, .982, .993, 1],                             // incoming side of the zoom-blur cut
+    zoomOut: [1, 1.012, 1.06, 1.19, 1.42]                                     // outgoing side
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const make = (parent, cls, css, html) => { const e = document.createElement("div"); e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+  const BASE = { sans: .864, foil: .864, script: .761, figure: .952 };        // baseline offset per font, in em
+  // Text placed by left edge + baseline. `at` = seconds, or one time per word, or null for "already there".
+  function line(tl, parent, o) {
+    const el = make(parent, "pl-t pl-" + o.style + (o.cls ? " " + o.cls : ""), `left:${o.x}px;top:${o.y - BASE[o.style] * o.size}px;font-size:${o.size}px;` + (o.track != null ? `letter-spacing:${o.track}em;` : "") + (o.z ? `z-index:${o.z};` : ""));
+    const heavy = o.style !== "sans", parts = heavy ? [el] : [];
+    if (heavy) el.textContent = o.text;
+    else o.text.split(" ").forEach((w, i) => { if (i) el.appendChild(document.createTextNode(" ")); const s = document.createElement("span"); s.textContent = w; el.appendChild(s); parts.push(s); });
+    if (o.at == null) return el;
+    const times = Array.isArray(o.at) ? o.at : [o.at];
+    parts.forEach((p, i) => reveal(tl, p, times[Math.min(i, times.length - 1)] + (i >= times.length ? (i - times.length + 1) * .12 : 0), heavy));
+    return el;
+  }
+  // Blur-to-sharp: 7 frames for hero words, 4 for small words. No slide, no scale.
+  function reveal(tl, el, at, heavy) {
+    const d = (heavy ? 7 : 4) * F;
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: track(heavy ? [0, .1, .24, .44, .68, .88, 1, 1] : [0, .38, .75, 1, 1]), immediateRender: true }, at);
+    tl.fromTo(el, { filter: heavy ? "blur(34px)" : "blur(12px)" }, { filter: "blur(0px)", duration: d, ease: track(heavy ? [0, .1, .3, .56, .77, .91, 1, 1] : [0, .35, .75, 1, 1]), immediateRender: true }, at);
+  }
+  function openWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 0 }, { "--mw": 1, duration: 10 * F, ease: track(CURVE.maskW), immediateRender: true }, at);
+    tl.fromTo(el, { "--mh": 0 }, { "--mh": 1, duration: 10 * F, ease: track(CURVE.maskH), immediateRender: true }, at);
+  }
+  // Swells 7% for 3 frames, then snaps shut on its centre.
+  function closeWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 1 }, { "--mw": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.074, -.044, .068, .29, .605, .9, 1]), immediateRender: false }, at);
+    tl.fromTo(el, { "--mh": 1 }, { "--mh": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.075, -.043, .07, .288, .5, .88, 1]), immediateRender: false }, at);
+    tl.set(el, { autoAlpha: 0 }, at + 9 * F);
+  }
+  const pop = (tl, el, at, curve) => tl.fromTo(el, { scale: 0 }, { scale: 1, duration: (curve.length - 1) * F, ease: track(curve), immediateRender: true }, at);
+
+  document.querySelectorAll("[data-src]").forEach((i) => { const v = CONFIG[i.dataset.src], s = v && v.src ? v.src : v; i.src = s.includes("/") ? s : ASSETS + s; });
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s .cam", { x: 0, y: 0, scale: 1 }, { x: -140, y: -76, scale: 1.2586, duration: 6 * F, ease: track([0, .13, .44, .68, .86, .96, 1]), immediateRender: true }, 0);
+  const halo = $("#halo"), lead = { a: 205 }, notes = [];
+  for (let i = 0; i < CONFIG.count; i++) {
+    const n = new Image(); n.src = ASSETS + CONFIG.note;
+    n.style.cssText = "position:absolute;left:6.5px;top:-391px;width:157px;height:354px;transform-origin:-6.5px 391px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))";
+    halo.appendChild(n); notes.push(n);
+  }
+  // every note rides the leading note until it reaches its own slot, so the fan unrolls clockwise
+  const lay = () => notes.forEach((n, i) => { n.style.transform = `rotate(${Math.min(i * CONFIG.step, lead.a)}deg)`; });
+  lay();
+  tl.fromTo(halo, { opacity: 0 }, { opacity: 1, duration: 3 * F, ease: "none", immediateRender: true }, 0.06);
+  tl.fromTo(lead, { a: 205 }, { a: (CONFIG.count - 1) * CONFIG.step, duration: 28 * F, ease: track([0, .06, .14, .20, .25, .29, .33, .37, .41, .45, .49, .525, .565, .60, .64, .68, .72, .755, .79, .82, .85, .875, .90, .92, .945, .965, .985, 1]), onUpdate: lay, immediateRender: true }, 0.06);
+  CONFIG.lines.forEach((l) => line(tl, $("#s"), l));
+  tl.to("#white", { opacity: 1, duration: 5 * F, ease: track([0, .12, .35, .62, .9, 1]) }, CONFIG.whiteOutAt);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["pl-money-crown-fan"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

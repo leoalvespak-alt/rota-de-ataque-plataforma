@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio — SVG Growth Curve + Milestone Pills</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/amber-studio/theme.css" />
+<style>
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+</style>
+</head>
+<body>
+<div id="stage" class="amber-stage" data-composition-id="amber-growth-chart" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="as-push" style="position:absolute;inset:0;transform-origin:34% 40%"><div data-speaker="c" data-shot="left"></div></div>
+  <div class="amber-shade"></div><div class="amber-tint"></div>
+  <div style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(600px,150px) scale(0.475)">
+  <div class="glass" id="panel" style="left:110px;top:490px;width:860px;height:860px;padding:48px 52px;overflow:hidden">
+    <div class="lbl" style="font-size:24px">Time on ideas</div>
+    <svg style="position:absolute;left:0;top:140px" width="860" height="720" viewBox="0 0 470 420" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="af" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FF8A1F" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path id="area" d="M24 365 C 120 352, 168 302, 224 260 S 332 168, 374 108 S 424 48, 448 36 L448 420 L24 420 Z" fill="url(#af)"/>
+      <path id="cl" d="M24 365 C 120 352, 168 302, 224 260 S 332 168, 374 108 S 424 48, 448 36" fill="none" stroke="#FF8A1F" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <div class="pill mp" style="left:60px;top:520px;font-size:30px;padding:14px 28px">Ideas</div>
+    <div class="pill mp" style="left:285px;top:380px;font-size:30px;padding:14px 28px">Plans</div>
+    <div class="pill mp" style="left:450px;top:215px;font-size:30px;padding:14px 28px;color:var(--or);border-color:rgba(255,138,31,.65)">Big bets</div>
+  </div>
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/amber-studio/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.2;
+  const cl = document.getElementById("cl");
+  const len = cl.getTotalLength();
+  gsap.set(cl, { strokeDasharray: len, strokeDashoffset: len });
+  gsap.set("#area", { opacity: 0 });
+
+  AS.fill(); // stand-in photos: swap for your footage and its cutout
+  const tl = gsap.timeline({ paused: true });
+  AS.push(tl, 3.2);
+  AS.cap(tl, "#stage", "to work on", "ideas", 0.5, { end: 3.0 });
+  tl.fromTo("#panel",
+    { opacity: 0, x: 80, scale: 0.94, filter: "blur(10px)" },
+    { opacity: 1, x: 0, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" },
+    0.10);
+  tl.to(cl, { strokeDashoffset: 0, duration: 1.35, ease: "power2.out" }, 0.35);
+  tl.to("#area", { opacity: 1, duration: 1.1, ease: "power2.out" }, 0.55);
+  tl.fromTo(".mp",
+    { opacity: 0, y: 26, scale: 0.9 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)", stagger: 0.25 },
+    0.65);
+  tl.to("#panel", { opacity: 0, y: -30, duration: 0.28, ease: "power2.in" }, 2.85);
+  tl.set({}, {}, DUR);
+  window.__timelines["amber-growth-chart"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

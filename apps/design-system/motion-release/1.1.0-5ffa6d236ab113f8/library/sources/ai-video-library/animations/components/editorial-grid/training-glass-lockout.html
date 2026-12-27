@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: Live Dashboard Scanned Red and Locked</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+<style>
+.hd { position: absolute; inset: 0 0 auto; height: 96px; padding: 24px 0 0 150px; font: 500 46px/1 "EgMono"; background: rgba(255,246,236,.10); border-bottom: 2px solid rgba(255,246,236,.30); }
+.hd b { position: absolute; right: 40px; top: 32px; width: 30px; height: 30px; border-radius: 50%; background: var(--a); }
+.win { position: absolute; inset: 100px 10px 12px; overflow: hidden; } .roll { padding: 20px 0 0 140px; }
+.roll p { position: relative; font: 500 50px/78px "EgMono"; color: rgba(255,246,236,.90); white-space: pre; } .roll em { font-style: normal; color: var(--a); } .roll p i { position: absolute; left: 430px; top: 22px; height: 36px; background: var(--a); }
+.eg-glass svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="training-glass-lockout" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = {
+    duration: 3.4, job: "training nova_2", name: "NOVA 2", from: 12, to: 87, scanAt: 1.75, lockAt: 2.3, headline: ["API", "LOCKED"], presenter: "a",
+    file: "train.py", code: ["model = Nova()", "data  = load()", "for step in run:", "  loss = learn()", "  model.save()"],
+  };
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter, { shot: { s: 1.27, top: 510, cx: 478 } }), sc = CONFIG.scanAt, lk = CONFIG.lockAt, end = CONFIG.duration;
+  cam(a, { s: 1.31, top: 492, cx: 474 }, sc, "none", 0); cam(a, { s: 1.37, top: 440, cx: 470 }, 0.3, "power2.inOut", lk - 0.22); cam(a, { s: 1.4, top: 434, cx: 468 }, end - lk - 0.08, "none", lk + 0.08);
+  // every pane exists twice, live and frozen; the scanner uncovers the frozen copy from the top down
+  const lay = EG.el(A.back, "eg-3d"), epochs = Array.from({ length: 30 }, (_, i) => { const v = 2.9 * Math.exp(-(i + 1) * 0.055) + 0.21; return `<p>epoch ${String(i + 1).padStart(2, "0")} <em>${v.toFixed(2)}</em><i style="width:${Math.round(300 * (1 - v / 3.1))}px"></i></p>`; }).join("");
+  const curve = Array.from({ length: 91 }, (_, i) => { const u = i / 90; return `${i ? "L" : "M"}${(60 + u * 780).toFixed(1)} ${(150 + 620 * (1 - Math.exp(-u * 3.4)) + 30 * Math.sin(u * 31) * Math.exp(-u * 3) + 7 * Math.sin(u * 83)).toFixed(1)}`; }).join("");
+  const code = `<div class="hd">${CONFIG.file}<b></b></div><div class="win"><div class="roll">${CONFIG.code.map((l) => `<p>${l}</p>`).join("")}${epochs}</div></div>`, loss = `<div class="hd">loss<b></b></div><svg viewBox="0 0 900 1000">${[1, 2, 3, 4, 5].map((i) => `<path d="M40 ${130 + i * 140}H860" stroke="#fff6ec" stroke-opacity=".16" stroke-width="3"/>`).join("")}<path class="cv" pathLength="1" d="${curve}" fill="none" stroke="var(--a)" stroke-width="13" stroke-linejoin="round" stroke-dasharray="1"/></svg>`;
+  const head = `<div class="eg-mono" style="position:absolute;left:60px;top:54px;font-size:62px">${CONFIG.job}</div><div class="eg-anton" style="position:absolute;left:60px;top:158px;font-size:172px">${CONFIG.name}</div><div class="eg-anton pc" style="position:absolute;right:60px;top:92px;font-size:240px;color:var(--a)"></div>`;
+  const pane = (w, h, html, o, at) => ["#9bff00", "#ff4650"].map((c, k) => { const g = EG.glass(lay, w, h, html, `--a:${c};--k:${k}`); tl.fromTo(g, { ...EG.at3(g, { ...o, ...o.from }), opacity: 0 }, { ...EG.at3(g, o), opacity: k ? 1 : 0.96, duration: 0.6, ease: "expo.out" }, at); return g; });
+  const R = pane(900, 1160, code, { z: -170, cx: 880, cy: 900, w: 560, rx: 0.03, ry: -0.36, rz: 0.012, from: { cx: 1330 } }, 0), L = pane(900, 1000, loss, { z: -250, cx: 196, cy: 890, w: 510, rx: 0.03, ry: 0.5, rz: -0.012, from: { cx: -300 } }, 0.08), H = pane(1400, 480, head, { z: -240, cx: 528, cy: 412, w: 860, rx: -0.12, ry: 0.1, rz: -0.012, from: { cy: 100, rx: -0.5 } }, 0.16);
+  const fills = H.map((g, k) => EG.bar(g, 60, 354, 1280, 74, k ? "red" : ""));
+  for (const g of [R[1], L[1], H[1]]) tl.fromTo(g, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: lk - sc - 0.1, ease: "none" }, sc + (g === H[1] ? -0.02 : 0.1));
+  tl.fromTo("#stage .roll", { y: 0 }, { y: -900, duration: sc + 0.15, ease: "power1.in" }, 0); tl.to("#stage .roll", { y: -960, duration: 0.3, ease: "expo.out" }, sc + 0.15);
+  tl.fromTo("#stage .cv", { strokeDashoffset: 1 }, { strokeDashoffset: 0.12, duration: sc, ease: "power1.inOut" }, 0.1);
+  tl.fromTo(fills, { clipPath: `inset(0% ${100 - CONFIG.from}% 0% 0%)` }, { clipPath: `inset(0% ${100 - CONFIG.to}% 0% 0%)`, duration: sc + 0.1, ease: "none" }, 0);
+  const pc = document.querySelectorAll("#stage .pc"); EG.drive(tl, 0, sc + 0.1, (t) => pc.forEach((e) => { e.textContent = Math.round(EG.mix(CONFIG.from, CONFIG.to, t / (sc + 0.1))) + "%"; }));
+  // scanner line sits behind the head too
+  const s = EG.el(A.back, "", "position:absolute;left:0;top:0;width:1080px;height:340px;margin-top:-334px;background:linear-gradient(180deg,transparent,rgba(255,34,40,.30));border-bottom:6px solid #fff0e6;box-shadow:0 5px 0 rgba(155,255,0,.9),0 0 60px rgba(255,50,60,.7);opacity:0");
+  tl.to(s, { opacity: 1, duration: 0.05 }, sc - 0.02); tl.fromTo(s, { y: 180 }, { y: 1500, duration: lk - sc + 0.12, ease: "none", immediateRender: false }, sc - 0.02); tl.to(s, { opacity: 0, duration: 0.12 }, lk);
+  // lock
+  tl.to(H, { opacity: 0, duration: 0.12, ease: "power2.in" }, lk - 0.14); EG.word(tl, A.back, CONFIG.headline[0], [84, 306, 278, 226], { at: lk - 0.05, punch: 1 }); EG.word(tl, A.back, CONFIG.headline[1], [396, 306, 600, 226], { at: lk + 0.02, punch: 1, col: "red" });
+  EG.lock(tl, A.back, 884, 826, 210, lk + 0.1); EG.ring(tl, S, 884, 826, lk + 0.08, "red"); tl.to(S.red, { opacity: 0.9, duration: 0.1 }, lk);
+  EG.rim(tl, a, "Rlime", 0.4, 0.5, 0.4); EG.rim(tl, a, "Rlime", sc + 0.2, 0, 0.2); EG.rim(tl, a, "Rred", lk, 1, 0.08); EG.rim(tl, a, "Lred", lk, 0.45, 0.08);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["training-glass-lockout"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

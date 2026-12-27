@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio — Orbital Request Ring</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/amber-studio/theme.css" />
+<style>
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+.pip {
+  position: absolute; left: 380px; top: 700px; width: 320px; height: 320px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #3d2414, #140b06 78%);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.pill, .glass { backdrop-filter: none; -webkit-backdrop-filter: none; } /* plain dark scene: the blur is invisible and slow */
+</style>
+</head>
+<body>
+<div id="stage" class="amber-stage" data-composition-id="amber-request-orbit" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="amber-shade"></div><div class="amber-tint"></div>
+  <svg style="position:absolute;left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <circle cx="540" cy="860" r="290" fill="none" stroke="rgba(255,138,31,.38)" stroke-width="2" stroke-dasharray="6 10"/>
+    <circle cx="540" cy="860" r="445" fill="none" stroke="rgba(255,138,31,.22)" stroke-width="2" stroke-dasharray="4 12"/>
+  </svg>
+  <div class="pip" id="pip">
+    <div data-speaker="c" data-shot="pip"></div>
+  </div>
+  <div class="amber-ring" id="ring" style="left:375px;top:695px;width:330px;height:330px"></div>
+  <div id="orb" style="position:absolute;left:540px;top:860px;width:0;height:0"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/amber-studio/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    requests: ["Approve invoice?", "Which logo?", "Refund client?", "Pricing OK?", "Who ships this?", "Can I hire her?"],
+  };
+
+  const orb = document.getElementById("orb");
+  CONFIG.requests.forEach((label, k) => {
+    const r = k % 2 ? 430 : 285;
+    const a = (k / CONFIG.requests.length) * Math.PI * 2 - Math.PI / 2 + (k % 2 ? 0.3 : 0);
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    orb.insertAdjacentHTML("beforeend",
+      `<svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1">
+         <line class="cn" x1="0" y1="0" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="rgba(255,138,31,.55)" stroke-width="2"/>
+       </svg>
+       <div class="pill rq" style="left:${(x - 148).toFixed(0)}px;top:${(y - 36).toFixed(0)}px;font-size:26px;padding:12px 24px 12px 12px">
+         <span class="b" style="width:44px;height:44px;font-size:21px">!</span>${label}
+       </div>`);
+  });
+
+  AS.fill(); // stand-in photo: swap for your footage
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(["#pip", "#ring"], { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.05);
+  tl.fromTo(".rq", { opacity: 0, scale: 0.85, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out", stagger: 0.1 }, 0.15);
+  tl.fromTo(".cn", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.1 }, 0.45);
+  // Continuous counter-rotation so labels remain level
+  tl.fromTo("#orb", { rotation: -9 }, { rotation: 11, duration: 3.1, ease: "none" }, 0.15);
+  tl.fromTo(".rq", { rotation: 9 }, { rotation: -11, duration: 3.1, ease: "none", immediateRender: false }, 0.15);
+  tl.to(["#orb", "#pip", "#ring"], { opacity: 0, duration: 0.25 }, 3.15);
+  AS.cap(tl, "#stage", "stop being the answer to", "every question", 0.7, { top: 1440, end: 3.2, size: 104 });
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["amber-request-orbit"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — 3D CRT TV Corridor Fly-Through</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#roomW { z-index: 0; }
+#room { position: absolute; left: -120px; top: -90px; width: 1320px; height: 2347px; object-fit: cover; }
+#dust { position: absolute; left: -80px; top: -60px; width: 1240px; height: 2100px; opacity: 0.6; }
+#spill { position: absolute; left: -160px; top: -60px; width: 1400px; height: 1400px; background: radial-gradient(closest-side, rgba(205,240,40,.34), rgba(190,230,40,.12) 55%, transparent); }
+#tvs { z-index: 1; perspective: 1200px; perspective-origin: 540px 640px; }
+#camR, #camT { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 640px; }
+.tv { position: absolute; left: 54px; top: 276px; width: 972px; height: 729px; }
+.gl { position: absolute; left: 100px; top: 92px; width: 772px; height: 553px; overflow: hidden; border-radius: 44px; background: radial-gradient(110% 110% at 50% 45%, #e4ff4c, #c9ee1e 60%, #a5cb0c); }
+.gl .bn { position: absolute; left: -10px; right: -10px; top: -160px; height: 160px; background: linear-gradient(transparent, rgba(255,255,220,.45), transparent); }
+.gl .sl { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(60,80,0,.15) 0 3px, transparent 3px 9px); }
+.gl .ct { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--lt-ink); font-family: var(--lt-font-pix); font-size: 204px; line-height: 142px; text-align: center; }
+.tv > img { position: absolute; inset: 0; width: 972px; height: 729px; }
+#vig { z-index: 2; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-crt-corridor-flythrough" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920">
+  <div id="roomW" class="lt-layer">
+    <img id="room" src="../../../themes/styles/lime-tv/assets/room.webp" alt="" />
+    <img id="dust" src="../../../themes/styles/lime-tv/assets/dust.webp" alt="" />
+    <div id="spill"></div>
+  </div>
+  <div id="tvs" class="lt-layer">
+    <div id="camR"><div id="camT">
+      <div class="tv" id="tv0"><div class="gl"><div class="ct" id="ct0"></div><div class="sl"></div><div class="bn" id="hb0"></div></div><img src="../../../themes/styles/lime-tv/assets/tv-frame.webp" alt="" /></div>
+      <div class="tv" id="tv1"><div class="gl"><div class="ct" id="ct1"></div><div class="sl"></div><div class="bn" id="hb1"></div></div><img src="../../../themes/styles/lime-tv/assets/tv-frame.webp" alt="" /></div>
+      <div class="tv" id="tv2"><div class="gl"><div class="ct" id="ct2"></div><div class="sl"></div><div class="bn" id="hb2"></div></div><img src="../../../themes/styles/lime-tv/assets/tv-frame.webp" alt="" /></div>
+      <div class="tv" id="tv3"><div class="gl"><div class="ct" id="ct3"></div><div class="sl"></div><div class="bn" id="hb3"></div></div><img src="../../../themes/styles/lime-tv/assets/tv-frame.webp" alt="" /></div>
+    </div></div>
+  </div>
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.6,
+    screens: ["PARTNERS<br>ONLY", "BRAND<br>01", "BRAND<br>02", "BRAND<br>03"]
+  };
+
+  CONFIG.screens.forEach((html, i) => { document.getElementById("ct" + i).innerHTML = html; });
+
+  const tl = gsap.timeline({ paused: true });
+  const TV = [[0, -140, 0, 0], [760, 0, -1700, -22], [-680, 40, -3400, 20], [260, -20, -5100, -12]];
+  TV.forEach((v, i) => tl.set("#tv" + i, { x: v[0], y: v[1], z: v[2], rotationY: v[3] }, 0));
+
+  tl.fromTo("#roomW", { scale: 1.32, x: 0 }, { scale: 1.08, duration: 0.85, ease: "power3.out" }, 0);
+  [[1.0, 1.2, -60], [1.85, 1.3, 60], [2.7, 1.42, -30]].forEach(([a, s, x]) => tl.to("#roomW", { scale: s, x, duration: 0.45, ease: "power3.inOut" }, a));
+  tl.fromTo("#dust", { y: 50, x: -20 }, { y: -50, x: 30, duration: CONFIG.duration, ease: "none" }, 0);
+
+  tl.fromTo("#camT", { x: 0, y: 140, z: 920 }, { y: 0, z: 0, duration: 0.78, ease: "power3.inOut" }, 0);
+  tl.fromTo("#camR", { rotationY: 0, rotationZ: 0 }, { rotationZ: -2.2, duration: 0.78, ease: "power3.inOut" }, 0);
+  tl.fromTo("#ct0", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.36);
+
+  [[1, 0.98, 1.80], [2, 1.84, 2.66], [3, 2.70, 3.45]].forEach(([i, a, b]) => {
+    const v = TV[i], o = i % 2 ? 1 : -1;
+    tl.to("#camT", { x: -v[0], y: -v[1], z: -v[2] + 40, duration: 0.44, ease: "power3.inOut" }, a);
+    tl.to("#camR", { rotationY: -v[3] + 7 * o, rotationZ: 2.4 * o, duration: 0.44, ease: "power3.inOut" }, a);
+    tl.to("#camT", { z: -v[2] + 170, duration: b - a - 0.46, ease: "none" }, a + 0.45);
+    tl.to("#camR", { rotationY: -v[3] - 5 * o, duration: b - a - 0.46, ease: "none" }, a + 0.45);
+    tl.to("#tv" + (i - 1), { opacity: 0, duration: 0.12 }, a + 0.22);
+    tl.fromTo("#ct" + i, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.7)" }, a + 0.08);
+  });
+  [0.1, 1.1, 1.95, 2.8].forEach((a, i) => tl.fromTo("#hb" + i, { y: 0 }, { y: 800, duration: 0.9, ease: "none" }, a));
+  tl.set({}, {}, CONFIG.duration);
+
+  window.__timelines["lt-crt-corridor-flythrough"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

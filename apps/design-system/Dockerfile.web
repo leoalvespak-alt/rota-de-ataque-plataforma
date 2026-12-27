@@ -11,11 +11,14 @@ RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
 COPY apps/design-system/ ./apps/design-system/
 RUN corepack enable pnpm && pnpm --filter design-system run build
+RUN node apps/design-system/scripts/stage-motion-public.mjs /tmp/motion-public \
+    && rm -rf apps/design-system/dist/motion-assets
 
 # Stage 2: Serve static files with Nginx + SPA fallback
 FROM nginx:alpine
 COPY --from=build /app/apps/design-system/dist /usr/share/nginx/html
-COPY --from=build /app/apps/design-system/motion-release /usr/share/nginx/motion-runtime/motion-runtime
+COPY --from=build /tmp/motion-public/assets /usr/share/nginx/html/motion-assets
+COPY --from=build /tmp/motion-public/runtime /usr/share/nginx/motion-runtime/motion-runtime
 COPY apps/design-system/nginx.conf /etc/nginx/conf.d/default.conf
 COPY apps/design-system/nginx-motion-preview.conf /etc/nginx/motion-preview.conf
 COPY apps/design-system/nginx-motion-preview-off.conf /etc/nginx/motion-preview-off.conf

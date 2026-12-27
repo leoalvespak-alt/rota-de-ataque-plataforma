@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim
+FROM node:24-bookworm-slim AS dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends chromium ffmpeg fonts-liberation ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && corepack enable && corepack prepare pnpm@9.15.9 --activate
@@ -9,7 +9,14 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY apps/design-system/package.json apps/design-system/package.json
 COPY packages/shared/package.json packages/shared/package.json
 RUN pnpm install --frozen-lockfile --filter @plataforma/design-system... --filter @plataforma/shared...
+FROM dependencies AS motion-source
 COPY apps/design-system apps/design-system
+RUN node apps/design-system/scripts/stage-motion-runtime.mjs /tmp/motion-release \
+    && rm -rf apps/design-system/motion-release apps/design-system/public/motion-assets \
+    && mv /tmp/motion-release apps/design-system/motion-release
+
+FROM dependencies AS runtime
+COPY --from=motion-source /workspace/apps/design-system /workspace/apps/design-system
 RUN chmod 755 apps/design-system/scripts/motion-chromium.sh \
     && ln -s /workspace/apps/design-system/scripts/motion-chromium.sh /usr/local/bin/motion-chromium
 COPY packages/shared/src packages/shared/src

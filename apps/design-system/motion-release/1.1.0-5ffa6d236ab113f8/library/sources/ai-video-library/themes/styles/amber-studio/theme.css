@@ -1,0 +1,188 @@
+/* Amber Studio — reusable theme tokens & UI primitives (1080x1920 9:16 stage)
+   Swap --or, --or2, --or-rgb to re-skin to any accent color. */
+:root {
+  --or: #FF8A1F;
+  --or2: #FFB25C;
+  --or-rgb: 255, 138, 31;
+  --cream: #FFF3E6;
+  --ink: #0D0906;
+  --oglow: 0 0 22px rgba(var(--or-rgb), .45), 0 4px 18px rgba(0, 0, 0, .55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--ink);
+  font-family: "InterV", system-ui, sans-serif;
+  color: var(--cream);
+}
+
+.amber-stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 42%, rgba(var(--or-rgb), .18), rgba(var(--or-rgb), 0) 70%),
+    var(--ink);
+}
+
+.amber-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 62% at 50% 42%, rgba(0, 0, 0, 0) 50%, rgba(45, 16, 0, .55) 100%);
+}
+
+.amber-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 900px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(20, 8, 0, .55));
+}
+
+.amber-ring {
+  position: absolute;
+  border: 5px solid var(--or);
+  box-shadow: 0 0 40px rgba(var(--or-rgb), .5);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.amber-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(var(--or-rgb), 0) 30%,
+    rgba(255, 160, 60, .9) 48%,
+    rgba(255, 120, 20, .55) 55%,
+    rgba(var(--or-rgb), 0) 72%
+  );
+  background-size: 320% 100%;
+  background-position: 100% 0;
+}
+
+/* Typography */
+.sm {
+  font-weight: 650;
+  font-size: 48px;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+}
+
+.big {
+  font-weight: 900;
+  font-size: 116px;
+  letter-spacing: -0.04em;
+  line-height: .92;
+  text-transform: uppercase;
+  color: var(--or);
+  text-shadow: var(--oglow);
+  transform: skewX(-9deg);
+}
+
+.w { display: inline-block; margin: 0 .07em; }
+.mono { font-family: "JBM", ui-monospace, monospace; font-weight: 500; }
+
+.lbl {
+  font-family: "JBM", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 243, 230, .58);
+}
+
+/* Frosted dark-glass primitives */
+.pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 28px 16px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(22, 14, 9, .82);
+  border: 1.5px solid rgba(255, 170, 90, .38);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 220, 180, .12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+}
+
+.pill .b {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 25px;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--or2), var(--or));
+}
+
+.pill .b.av { color: #fff; font-size: 24px; }
+.pill small { display: block; font-size: 22px; font-weight: 600; color: rgba(255, 243, 230, .62); letter-spacing: 0; }
+.pill .ck { margin-left: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--or); display: flex; align-items: center; justify-content: center; }
+
+.glass {
+  position: absolute;
+  border-radius: 34px;
+  background: rgba(22, 14, 9, .78);
+  border: 1.5px solid rgba(255, 170, 90, .35);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card {
+  position: absolute;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 170, 90, .55);
+  box-shadow: 0 0 50px rgba(var(--or-rgb), .35), 0 30px 60px rgba(0, 0, 0, .5);
+}
+
+.orow {
+  position: absolute;
+  left: 90px;
+  width: 900px;
+  height: 220px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 170, 90, .25);
+}
+.orow img { position: absolute; left: 24px; top: 15px; height: 190px; }
+.orow .n { position: absolute; left: 250px; top: 48px; font-family: "JBM", monospace; font-size: 28px; color: var(--or); }
+.orow .t { position: absolute; left: 250px; top: 96px; font-weight: 900; font-size: 52px; letter-spacing: -0.04em; text-transform: uppercase; transform: skewX(-8deg); white-space: nowrap; }
+
+/* Speaker: photographic stand-in, warm grade already in the photos (grade real footage as in THEME.md). Shots keep the photo covering the frame. */
+.as-spk { position: absolute; inset: 0; overflow: hidden; }
+.as-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.as-ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.as-wide { transform: none; }
+.as-close { transform: translate(-138px, -127px) scale(1.22); }
+.as-left { transform: translate(-453px, -360px) scale(1.42); }
+.as-right { transform: translate(-2px, -360px) scale(1.42); }
+.as-pip { transform: translate(-140px, -248px) scale(.54); }
+.as-pip-sm { transform: translate(-95px, -168px) scale(.36); }

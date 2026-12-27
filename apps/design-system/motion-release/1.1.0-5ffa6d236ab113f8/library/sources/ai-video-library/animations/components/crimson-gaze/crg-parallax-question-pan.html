@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Gaze — Parallax Question Pan</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-gaze/theme.css" />
+<style>
+  #glow-a { position: absolute; left: 0; top: 690px; width: 1080px; height: 600px; background: radial-gradient(ellipse 52% 38% at 50% 50%, rgba(205,10,10,.34) 0%, rgba(0,0,0,0) 100%); }
+  #hero-a { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-weight: 700; font-size: 177px; line-height: 1; letter-spacing: -.02em; color: #dc0a0a; text-shadow: 0 0 36px rgba(225,10,10,.72), 0 0 81px rgba(165,0,0,.42); white-space: nowrap; }
+  #glow-b { position: absolute; left: 0; top: 570px; width: 1080px; height: 780px; background: radial-gradient(ellipse 62% 46% at 50% 50%, rgba(200,12,12,.44) 0%, rgba(120,4,4,.16) 55%, rgba(0,0,0,0) 100%); }
+  .q-svg { position: absolute; overflow: visible; pointer-events: none; }
+  #hero-b { position: absolute; left: 0; top: 801px; font-weight: 700; font-size: 264px; line-height: 1; letter-spacing: -.028em; color: #d40808; text-shadow: 0 0 42px rgba(220,10,10,.58), 0 0 90px rgba(155,0,0,.34); white-space: nowrap; }
+  #sub { position: absolute; left: 399px; top: 1053px; font-weight: 500; font-size: 87px; line-height: 1.05; letter-spacing: -.01em; white-space: nowrap; }
+  .ch { display: inline-block; }
+</style>
+</head>
+<body>
+<div id="stage" class="crg-stage" data-composition-id="crg-parallax-question-pan" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <div class="crg-leather"></div>
+
+  <div id="pa" class="crg-layer">
+    <div id="glow-a"></div>
+    <div id="hero-a">nobody</div>
+  </div>
+
+  <div id="pb" class="crg-layer">
+    <div id="glow-b"></div>
+    <svg id="q-tl" class="q-svg" width="420" height="510" viewBox="0 0 280 340" style="left:0;top:132px;"><text class="q-txt" x="0" y="286" font-family="InterV, sans-serif" font-weight="700" font-size="355" fill="none" stroke="rgba(220,220,220,.48)" stroke-width="2">?</text></svg>
+    <svg id="q-mr" class="q-svg" width="480" height="600" viewBox="0 0 320 400" style="left:0;top:438px;"><text class="q-txt" x="0" y="318" font-family="InterV, sans-serif" font-weight="700" font-size="385" fill="none" stroke="rgba(220,220,220,.46)" stroke-width="2">?</text></svg>
+    <div id="hero-b">nobody</div>
+    <div id="sub" class="crg-glow-white"></div>
+    <svg id="q-bl" class="q-svg" width="600" height="780" viewBox="0 0 400 520" style="left:0;top:1437px;filter:blur(8px);"><text class="q-txt" x="0" y="400" font-family="InterV, sans-serif" font-weight="700" font-size="495" fill="none" stroke="rgba(220,220,220,.42)" stroke-width="3.2">?</text></svg>
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    hero: "nobody",
+    sub: "tells you",
+    glyph: "?",
+    cutAt: 0.72,
+  };
+
+  document.getElementById("hero-a").textContent = CONFIG.hero;
+  document.getElementById("hero-b").textContent = CONFIG.hero;
+  document.querySelectorAll(".q-txt").forEach(el => { el.textContent = CONFIG.glyph; });
+
+  const subEl = document.getElementById("sub");
+  subEl.innerHTML = "";
+  for (const ch of CONFIG.sub) {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.innerHTML = ch === " " ? "&nbsp;" : ch;
+    subEl.appendChild(s);
+  }
+  const chars = subEl.querySelectorAll(".ch");
+
+  gsap.set("#pb", { autoAlpha: 0 });
+  gsap.set(chars, { opacity: 0, filter: "blur(9px)" });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#pa", { autoAlpha: 1 }, 0);
+  tl.fromTo("#hero-a", { y: 1020 }, { y: 864, duration: CONFIG.cutAt - 0.04, ease: "power2.out" }, 0);
+
+  // Hard cut into giant panning word + 3 parallax outlined glyphs
+  tl.set("#pa", { autoAlpha: 0 }, CONFIG.cutAt);
+  tl.set("#pb", { autoAlpha: 1 }, CONFIG.cutAt);
+  tl.fromTo("#hero-b", { x: 460 }, { x: 63, duration: 1.55, ease: "power2.out", immediateRender: false }, CONFIG.cutAt);
+  tl.fromTo("#q-tl", { x: 340 }, { x: 81, duration: 1.75, ease: "power2.out", immediateRender: false }, CONFIG.cutAt);
+  tl.fromTo("#q-mr", { x: 990 }, { x: 828, duration: 1.75, ease: "power2.out", immediateRender: false }, CONFIG.cutAt);
+  tl.fromTo("#q-bl", { x: 220 }, { x: -153, duration: 1.75, ease: "power2.out", immediateRender: false }, CONFIG.cutAt);
+
+  chars.forEach((c, idx) => {
+    tl.to(c, { opacity: 1, filter: "blur(0px)", duration: 0.09, ease: "power2.out" }, CONFIG.cutAt + 0.34 + idx * 0.032);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["crg-parallax-question-pan"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

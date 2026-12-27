@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Protected Block, Then The Inbox Floods</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-inbox-day" data-start="0" data-duration="4.0" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer"><div class="td-win" style="left:480px;top:440px;width:540px;height:1060px"><div class="td-layer td-cam" style="transform:translate(-302px,-354px) scale(1.06)"><div class="td-layer" data-room="a"></div><div class="td-layer" data-subject="a"></div></div></div><svg viewBox="0 0 1080 1920" id="dy"></svg><div id="dy-t" class="td-title" style="left:60px;top:190px;font-size:76px;color:#FBF3E6"></div></div><div class="td-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { title: ["Before the messages", "take your day"], block: ["Deep", "work"], hours: ["8 am", "10", "12", "2", "4", "6 pm"] };
+  const DUR = 4.0, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  const M = Array.from({ length: 15 }, (_, k) => [214 + k % 3 * 92 + (k * 7) % 11 - 5, 1432 - Math.floor(k / 3) * 112 + (k * 5) % 11 - 5, (k * 13) % 21 - 10]), N = [1, 2, 4, 6, 9, 12, 16, 21, 27, 34, 42, 55, 68, 83, 99];
+  q("#dy").innerHTML = `<g id="dy-h">${CONFIG.hours.map((h, k) => `${TD.tx(h, 64, 470 + k * 205, 34, "#8FB0AE", "start", 500)}<path d="M160 ${458 + k * 205}H440" stroke="#FBF3E6" stroke-opacity=".14" stroke-width="3"/>`).join("")}</g><g id="dy-b"><rect x="160" y="444" width="290" height="242" rx="34" fill="url(#td-ag)"/>${CONFIG.block.map((s, k) => TD.tx(s, 305, 556 + k * 60, 58, TD.K)).join("")}</g>${M.map(() => '<g class="dy-m"><rect x="-54" y="-38" width="108" height="76" rx="14" fill="#FBF3E6"/><path d="M-40 -22L0 8L40 -22" fill="none" stroke="#0D3A3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>').join("")}<g id="dy-c"><rect x="250" y="1508" width="200" height="80" rx="40" fill="#FBF3E6"/><text id="dy-n" x="350" y="1563" font-size="44" font-weight="600" fill="#0B2E33" text-anchor="middle" letter-spacing="-1"></text></g>`; const E = TD.qq(".dy-m");
+  TD.drive(tl, 0, DUR, (t) => { let n = 0; E.forEach((e, k) => { const a = (t - 1.3 - k * .13) / .55, u = 1 - Math.pow(1 - cl(a), 2), [x, y, r] = M[k]; e.style.opacity = a > 0 ? 1 : 0; e.setAttribute("transform", `translate(${lerp(-140, x, u).toFixed(1)} ${lerp(y - 150 - k % 3 * 40, y, u).toFixed(1)}) rotate(${lerp(-60, r, u).toFixed(1)})`); if (a >= .9) n = N[k]; }); q("#dy-n").textContent = n + " new"; });
+  TD.words(tl, "#dy-t", CONFIG.title, .2, .16); tl.fromTo("#dy-h", { opacity: 0 }, { opacity: 1, duration: .4 }, 0); tl.fromTo("#dy-b", { opacity: 0, x: -420 }, { opacity: 1, x: 0, duration: .65, ease: "power3.out" }, .45); tl.fromTo("#dy-c", { opacity: 0, scale: .6, svgOrigin: "350 1548" }, { opacity: 1, scale: 1, svgOrigin: "350 1548", duration: .4, ease: "back.out(1.8)" }, 1.4);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-inbox-day"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "id": "theme-style-editorial-grid",
+  "group": "styles",
+  "slug": "editorial-grid",
+  "title": "Editorial Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "News and explainer talking heads of 20 to 60 seconds about pricing, access, limits or rivalry, where one speaker stays on screen and each line has a number, a product name or something being cut off",
+  "desc": "The clip opens raw, then the room drops to warm charcoal with a 72px crosshair grid and a 3D floor. Huge Anton words in white and lime sit behind the speaker's head, angled glass panels show the proof, and everything lime turns crimson when something is blocked.",
+  "palette": [
+    "#0c0907",
+    "#9bff00",
+    "#ffffff",
+    "#ff3342",
+    "#261c15",
+    "#1c1714"
+  ],
+  "how": "Link themes/styles/editorial-grid/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/editorial-grid/THEME.md",
+  "preview": "themes/styles/editorial-grid/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "lime",
+    "crimson",
+    "charcoal",
+    "warm-dark",
+    "grid",
+    "crosshair",
+    "anton",
+    "behind-subject",
+    "talking-head",
+    "glass",
+    "3d",
+    "news",
+    "premium"
+  ]
+}

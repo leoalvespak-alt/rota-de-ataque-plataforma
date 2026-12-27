@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Text Hook With Highlight Sweep</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+#hk{position:absolute;left:0;top:176px;width:1080px;text-align:center;font-weight:700;font-size:115px;line-height:1.12;letter-spacing:-.055em;color:#fff;white-space:nowrap;text-shadow:0 3px 30px rgba(50,28,8,.45)}
+.hk-hl{position:relative;display:inline-block;padding:0 26px;margin-left:-14px}.hk-hl i{position:absolute;left:0;right:0;top:8px;bottom:2px;border-radius:34px;background:var(--td-warm);transform-origin:0 50%;box-shadow:0 16px 40px rgba(50,28,8,.3)}.hk-hl b{position:relative;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-text-hook" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-room="a"></div></div>
+  <div class="td-layer"></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-subject="a"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><div id="hk"><div id="hk-a"></div><div><span id="hk-b"></span> <span class="hk-hl"><i></i><b id="hk-c"></b></span></div></div></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { line1: "10 rules of trust", lead: "in", highlight: "60 seconds", hit: 1.0 };
+  const DUR = 3.0, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  q("#hk-a").textContent = CONFIG.line1; q("#hk-b").textContent = CONFIG.lead; q("#hk-c").textContent = CONFIG.highlight;
+  tl.fromTo("#hk", { scale: 1.035 }, { scale: 1, duration: 2.6, ease: "sine.out" }, 0); tl.fromTo(".hk-hl i", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power3.inOut" }, CONFIG.hit);
+  tl.fromTo("#hk-c", { color: "#ffffff" }, { color: "#0B2E33", textShadow: "0 0 0px rgba(0,0,0,0)", duration: .25 }, CONFIG.hit + .2); tl.to("#hk", { y: -70, opacity: 0, filter: "blur(10px)", duration: .35, ease: "power2.in" }, 2.6);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-text-hook"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

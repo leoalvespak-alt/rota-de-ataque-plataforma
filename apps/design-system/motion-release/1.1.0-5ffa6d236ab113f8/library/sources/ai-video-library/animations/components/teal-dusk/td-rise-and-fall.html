@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Curve Climbs, Then Falls To A Tag</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-rise-and-fall" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-room="b"></div></div>
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="rf-b"><path id="rf-a" fill="url(#td-agf)"/><path id="rf-l" fill="none" stroke="#FBF3E6" stroke-width="12" stroke-linecap="round"/></svg></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-subject="b"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="rf-f"><g id="rf-d"><circle r="26" fill="url(#td-ag)" stroke="#fff" stroke-width="9"/><g id="rf-u"></g><g id="rf-v"></g></g></svg></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { up: "Sold", down: "Refund" };
+  const DUR = 3.0, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  q("#rf-u").innerHTML = '<rect x="-120" y="-142" width="240" height="96" rx="48" fill="#0D3A3E"/>' + TD.tx(CONFIG.up, 0, -76, 56); q("#rf-v").innerHTML = '<rect x="-330" y="54" width="350" height="120" rx="60" fill="url(#td-ag)"/>' + TD.tx(CONFIG.down, -155, 136, 74, TD.K);
+  const P = [[-20, 900], [120, 850], [260, 660], [400, 420], [520, 290], [620, 260], [720, 330], [800, 520], [860, 780], [930, 1010]];
+  const at = (u) => { const f = u * (P.length - 1), i = Math.min(P.length - 2, Math.floor(f)), t = f - i, g = (k) => P[Math.max(0, Math.min(P.length - 1, k))], a = g(i - 1), b = g(i), c = g(i + 1), e = g(i + 2), h = (n) => .5 * (2 * b[n] + (-a[n] + c[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - e[n]) * t * t + (-a[n] + 3 * b[n] - 3 * c[n] + e[n]) * t * t * t); return [h(0), h(1)]; };
+  TD.drive(tl, 0, DUR, (t) => { const u = .02 + .54 * (1 - Math.pow(1 - cl((t - .1) / .6), 2)) + .44 * Math.pow(cl((t - .8) / .95), 1.5); let d = ""; for (let k = 0; k <= 90; k++) { const p = at(u * k / 90); d += (d ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); } const e = at(u); q("#rf-l").setAttribute("d", d); q("#rf-a").setAttribute("d", d + `L${e[0].toFixed(1)} 1240L-20 1240Z`); q("#rf-d").setAttribute("transform", `translate(${e[0].toFixed(1)} ${e[1].toFixed(1)})`); });
+  tl.fromTo("#rf-b,#rf-f", { opacity: 0 }, { opacity: 1, duration: .25 }, 0); tl.to("#rf-u", { opacity: 0, duration: .2 }, .85); tl.fromTo("#rf-v", { opacity: 0 }, { opacity: 1, duration: .22 }, 1.6); tl.to("#rf-b,#rf-f", { opacity: 0, duration: .3 }, DUR - .3);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-rise-and-fall"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

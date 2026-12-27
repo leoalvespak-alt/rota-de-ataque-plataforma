@@ -7,6 +7,8 @@ import { promisify } from 'node:util'
 import { Readable } from 'node:stream'
 import { Pool } from 'pg'
 import { privateMotionStorage } from './storage'
+import { uploadMotionOutput } from './output'
+import { gsapConfirmed, publishedIdsForRelease } from './publication'
 import { validateMotion, type MotionCatalog, type MotionSelection } from '../../features/motion-library/contract'
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3 })
@@ -82,6 +84,8 @@ async function processJob(job: Job) {
     const release = join(root, job.release_id)
     const raw = JSON.parse(await readFile(join(release, 'library/catalog.json'), 'utf8')) as MotionCatalog
     const catalog = { ...raw, releaseId: job.release_id }
+    const allowed = publishedIdsForRelease(job.release_id)
+    if (!gsapConfirmed() || job.selection.items.some(item => !allowed.has(item.id))) throw Error('Publicação pendente.')
     if (validateMotion(job.selection, catalog).length) throw Error('Seleção inválida.')
     if (job.selection.renderer === 'remotion' && process.env.MOTION_REMOTION_LICENSE_CONFIRMED !== 'true') throw Error('Licença Remotion pendente.')
     const { client, bucket } = await privateMotionStorage()
@@ -128,6 +132,7 @@ async function processJob(job: Job) {
     const catalogById = new Map(catalog.items.map(item => [item.id, item]))
     const tracks: { path: string; start: number; duration: number; volume: number }[] = []
     const words: { start: number; end: number; text: string }[] = []
+    let needsCaptionBurn = false
     let cursor = 0, previousStart = 0, previousDuration = 0
     for (const entry of job.selection.items) {
       const item = catalogById.get(entry.id)!
@@ -151,6 +156,8 @@ async function processJob(job: Job) {
             const lines = JSON.parse(await readFile(path, 'utf8')) as typeof words
             if (lines.some(w => w.end > duration)) throw Error('Palavras fora da duração.')
             words.push(...lines.map(w => ({ start: cursor + w.start, end: cursor + w.end, text: w.text })))
+            // O template HyperFrames já desenha as palavras na própria cena.
+            if (item.kind !== 'template' || job.selection.renderer !== 'hyperframes') needsCaptionBurn = true
           }
         }
         cursor += duration
@@ -174,7 +181,8 @@ async function processJob(job: Job) {
       const vtt = 'WEBVTT\n\n' + words.map(w => `${stamp(w.start, '.')} --> ${stamp(w.end, '.')}\n${safeText(w.text)}\n`).join('\n')
       await writeFile(join(dir, 'captions.srt'), srt)
       await writeFile(join(dir, 'captions.vtt'), vtt)
-      args.push('-vf', `subtitles=${join(dir, 'captions.srt')}`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20')
+      if (needsCaptionBurn) args.push('-vf', `subtitles=${join(dir, 'captions.srt')}`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20')
+      else args.push('-c:v', 'copy')
       captionFiles.push('srt', 'vtt')
     } else args.push('-c:v', 'copy')
     args.push('-movflags', '+faststart', '-t', String(cursor), finalVideo)
@@ -190,16 +198,12 @@ async function processJob(job: Job) {
     if (size > 512 * 1024 * 1024) throw Error('MP4 acima do limite.')
     const checksum = hash(await readFile(finalVideo))
     const key = `motion/jobs/${job.id}/${job.lease_token}.mp4`
-    await client.fPutObject(bucket, key, finalVideo, { 'Content-Type': 'video/mp4' })
-    for (const extension of captionFiles) {
-      await client.fPutObject(bucket, key.replace(/\.mp4$/, `.${extension}`), join(dir, `captions.${extension}`),
-        { 'Content-Type': extension === 'srt' ? 'application/x-subrip' : 'text/vtt' })
-    }
+    const removeUploads = await uploadMotionOutput(client, bucket, key, finalVideo, dir, captionFiles)
     const saved = await pool.query(`UPDATE ${table('motion_jobs')} SET status='ready', output_key=$1,
       output_sha256=$2, result=$3, lease_token=NULL, lease_until=NULL, updated_at=now()
       WHERE id=$4 AND lease_token=$5 AND NOT cancel_requested`,
     [key, checksum, { duration, width: 1080, height: 1920, size, checksum, captions: Boolean(captionFiles.length) }, job.id, job.lease_token])
-    if (!saved.rowCount) await client.removeObject(bucket, key)
+    if (!saved.rowCount) await removeUploads()
   } catch {
     await pool.query(`UPDATE ${table('motion_jobs')} SET status=CASE WHEN cancel_requested THEN 'canceled' ELSE 'failed' END,
       error=$1, lease_token=NULL, lease_until=NULL, updated_at=now() WHERE id=$2 AND lease_token=$3`,
@@ -246,11 +250,13 @@ async function main() {
   let nextCleanup = 0
   while (!stopping) {
     try {
-      if (process.env.MOTION_RENDER_ENABLED === 'true') {
-        if (Date.now() >= nextCleanup) {
-          await cleanup()
-          nextCleanup = Date.now() + 3600_000
-        }
+      const renderingEnabled = process.env.MOTION_RENDER_ENABLED === 'true'
+      // A retenção continua após desligar novas submissões quando o bucket está configurado.
+      if ((renderingEnabled || process.env.S3_BUCKET_MOTION?.trim()) && Date.now() >= nextCleanup) {
+        await cleanup()
+        nextCleanup = Date.now() + 3600_000
+      }
+      if (renderingEnabled) {
         const job = await claim()
         if (job) { await processJob(job); continue }
       }

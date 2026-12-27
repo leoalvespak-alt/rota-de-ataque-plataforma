@@ -1,0 +1,35 @@
+{
+  "skill": "rota-motion-studio",
+  "skillVersion": "1.4.0",
+  "catalogVersion": "1.1.0",
+  "catalogSha256": "0e09121e3ea640a90dc73e84daf364cc720f24d18175226b9c64bd814269bada",
+  "skillMarkdownSha256": "383194c3204d7718cdeca08abd2010512d6797fa6ca1153ade7169a0e8d8a1ba",
+  "skillPluginManifestSha256": "a327fb36b3975defc5b461279a8216224b25031911bb1c71d4520e7329d1e402",
+  "codexPluginManifestSha256": "8c72a234381c5660c0cfe740c775d0c0b08b75e3efd371ea0cc0620b71aee71e",
+  "pluginArchiveSha256": "dd4b047b6960ebbca8232606e038aeba2d9e67a78ed6c7c9fe2ac0b551980acc",
+  "canonicalCliSha256": "b84d72e67f1ee85cc0b7f9b6045f077c07a3a3e61bf254a815c1dc08049aa1da",
+  "releaseId": "1.1.0-5ffa6d236ab113f8",
+  "runtimePackages": {
+    "gsap": {
+      "version": "3.15.0",
+      "url": "https://www.npmjs.com/package/gsap/v/3.15.0",
+      "licenseUrl": "https://gsap.com/standard-license",
+      "integrity": "sha512-dMW4CWBTUK1AEEDeZc1g4xpPGIrSf9fJF960qbTZmN/QwZIWY5wgliS6JWl9/25fpTGJrMRtSjGtOmPnfjZB+A==",
+      "decision": "Confirmação do uso no serviço pendente."
+    },
+    "hyperframes": {
+      "version": "0.10.58",
+      "url": "https://www.npmjs.com/package/hyperframes/v/0.10.58",
+      "license": "Apache-2.0",
+      "integrity": "sha512-D8KrRnraelm9kBA3v8+vPy6YtXfy6SSyjRzjgymS4R6/7Kf2VM+Jg+Tg2i6oGBmA9Z/g/BpB47owhQ5z+wNsxA=="
+    },
+    "remotion": {
+      "version": "4.0.540",
+      "url": "https://www.npmjs.com/package/remotion/v/4.0.540",
+      "licenseUrl": "https://www.remotion.dev/docs/license/faq",
+      "integrity": "sha512-u5rYj4x0eT6FXuj6yVQf85f5y7YONLcF/FqiGSaOR4b0dp+Byjsbtm3/6sOL/RWgL/Rk3ECvQahTL6VvEf+N+w==",
+      "decision": "Execução no serviço pendente de confirmação."
+    }
+  },
+  "verification": "Catálogo e SKILL.md idênticos na pasta canônica e no ZIP do plugin. O catálogo da release tem o mesmo SHA-256. O exportador adapta o CLI e os arquivos de prévia para execução local."
+}

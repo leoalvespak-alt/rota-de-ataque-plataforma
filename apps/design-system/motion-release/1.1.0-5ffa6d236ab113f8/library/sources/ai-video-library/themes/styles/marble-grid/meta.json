@@ -1,0 +1,43 @@
+{
+  "id": "theme-style-marble-grid",
+  "group": "styles",
+  "slug": "marble-grid",
+  "title": "Marble Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Faceless news and explainer reels of 25 to 45 seconds where a myth, a proverb or an old human habit explains something new, with real footage dropped in as proof",
+  "desc": "A black board ruled in thin grey squares. White marble Greek statues with a sticker rim do modern things, a condensed white serif headline ends in one italic phrase, and a blue text-selection box with round handles drags across it. The grid itself acts: it tilts into a hill and splits into a 400-cell fleet.",
+  "palette": [
+    "#000000",
+    "#ffffff",
+    "#0b6fde",
+    "#062c5e",
+    "#f6f5f1",
+    "#333333"
+  ],
+  "how": "Link themes/styles/marble-grid/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/marble-grid/THEME.md",
+  "preview": "themes/styles/marble-grid/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "marble",
+    "greek",
+    "statue",
+    "sisyphus",
+    "grid",
+    "black",
+    "blue",
+    "text-selection",
+    "serif",
+    "cutout",
+    "sticker",
+    "collage",
+    "stop-motion",
+    "faceless",
+    "editorial"
+  ]
+}

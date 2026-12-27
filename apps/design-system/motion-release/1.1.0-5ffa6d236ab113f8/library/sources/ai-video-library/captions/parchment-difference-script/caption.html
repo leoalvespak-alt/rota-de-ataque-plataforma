@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Parchment Lime — Stacked White & Difference-Blend Script Captions</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/parchment-lime/theme.css" />
+</head>
+<body>
+<div id="stage" class="pl-stage" data-composition-id="parchment-difference-script" data-start="0" data-duration="3.2" data-fps="25" data-width="1080" data-height="1920">
+  <div id="sc" class="pl-scene">
+    <img id="plate" class="pl-plate" src="../../themes/styles/parchment-lime/assets/speaker-card.jpg" alt="" />
+  </div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  // White sans lines + Edwardian Script hero word in mix-blend-mode: difference (turns gold over blue denim).
+  const CONFIG = {
+    duration: 3.2,
+    groups: [
+      {
+        out: 1.58,
+        lines: [
+          { text: "use the", style: "sans",   size: 69,  x: 307,   y: 1146, at: [0.16, 0.30], track: -0.03, z: 2 },
+          { text: "review",  style: "script", size: 348, x: 229.5, y: 1254, at: 0.48 },
+          { text: "pivot",   style: "sans",   size: 147, x: 391,   y: 1368, at: 0.84, z: 2 }
+        ]
+      },
+      {
+        out: null,
+        lines: [
+          { text: "90%",       style: "foil", size: 288, x: 204, y: 1170, at: 1.66 },
+          { text: "of people", style: "sans", size: 69,  x: 506, y: 1236, at: [1.96, 2.10], track: -0.05 },
+          { text: "accept",    style: "sans", size: 178, x: 238, y: 1368, at: 2.28, track: -0.05 },
+          { text: "first offer", style: "sans", size: 68, x: 430, y: 1438, at: [2.52, 2.66] }
+        ]
+      }
+    ]
+  };
+
+  const F = 1 / 25;
+  const BASE = { sans: 0.864, foil: 0.864, script: 0.761 };
+  const track = (s) => (t) => { const x = Math.max(0, Math.min(1, t)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(x)); return s[i] + (s[i + 1] - s[i]) * (x - i); };
+  const sc = document.getElementById("sc");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#plate", { scale: 1.0 }, { scale: 1.04, duration: CONFIG.duration, ease: "none" }, 0);
+
+  function reveal(el, at, heavy) {
+    const d = (heavy ? 7 : 4) * F;
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: track(heavy ? [0, .1, .24, .44, .68, .88, 1, 1] : [0, .38, .75, 1, 1]), immediateRender: true }, at);
+    tl.fromTo(el, { filter: heavy ? "blur(34px)" : "blur(12px)" }, { filter: "blur(0px)", duration: d, ease: track(heavy ? [0, .1, .3, .56, .77, .91, 1, 1] : [0, .35, .75, 1, 1]), immediateRender: true }, at);
+  }
+
+  CONFIG.groups.forEach((g) => {
+    const els = [];
+    g.lines.forEach((o) => {
+      const el = document.createElement("div");
+      el.className = "pl-t pl-" + o.style;
+      el.style.cssText = `left:${o.x}px;top:${o.y - BASE[o.style] * o.size}px;font-size:${o.size}px;` + (o.track != null ? `letter-spacing:${o.track}em;` : "") + (o.z ? `z-index:${o.z};` : "");
+      sc.appendChild(el);
+      els.push(el);
+      const heavy = o.style !== "sans";
+      const parts = heavy ? [el] : [];
+      if (heavy) {
+        el.textContent = o.text;
+      } else {
+        o.text.split(" ").forEach((w, i) => {
+          if (i) el.appendChild(document.createTextNode(" "));
+          const s = document.createElement("span");
+          s.textContent = w;
+          el.appendChild(s);
+          parts.push(s);
+        });
+      }
+      const times = Array.isArray(o.at) ? o.at : [o.at];
+      parts.forEach((p, i) => reveal(p, times[Math.min(i, times.length - 1)] + (i >= times.length ? (i - times.length + 1) * 0.12 : 0), heavy));
+    });
+    if (g.out != null) tl.set(els, { autoAlpha: 0 }, g.out);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["parchment-difference-script"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

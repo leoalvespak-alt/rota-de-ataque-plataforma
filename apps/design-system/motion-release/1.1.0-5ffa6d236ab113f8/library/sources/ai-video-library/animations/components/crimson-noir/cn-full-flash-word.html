@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Full-Frame Crimson Flash Word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#r{background:radial-gradient(circle at 50% 50%,#ee1c36,#b80f24)}
+#w{top:800px;font-weight:900;font-size:310px;letter-spacing:-.06em}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-full-flash-word" data-start="0" data-duration="2.4" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="b"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="b"></div></div>
+  <div class="cn-vig"></div><div class="cn-fall"></div>
+  <div id="r" class="cn-layer"><div id="w" class="cn-line"></div></div><div id="f" class="cn-layer" style="background:#fff;opacity:0"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { word: "TODAY" };
+  const DUR = 2.4, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#w").textContent = CONFIG.word;
+  tl.fromTo("#cam", { scale: 1 }, { scale: 1.5, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }, 0.1);
+  tl.set("#r", { opacity: 0 }, 0); tl.set("#r", { opacity: 1 }, 0.55);
+  tl.fromTo("#f", { opacity: 0.6 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.55);
+  tl.fromTo("#w", { scale: 1.5, filter: "blur(26px)", opacity: 0 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.3, ease: "power4.out" }, 0.55);
+  tl.to("#w", { scale: 1.05, duration: 0.8, ease: "none" }, 0.86);
+  tl.to("#w", { scale: 1.5, opacity: 0, filter: "blur(24px)", duration: 0.18, ease: "power2.in" }, 1.6); tl.set("#r", { opacity: 0 }, 1.74);
+  tl.fromTo("#cam", { scale: 1.9, filter: "blur(16px)" }, { scale: 1.1, filter: "blur(0px)", duration: 0.45, ease: "expo.out", immediateRender: false }, 1.74);
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-full-flash-word"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

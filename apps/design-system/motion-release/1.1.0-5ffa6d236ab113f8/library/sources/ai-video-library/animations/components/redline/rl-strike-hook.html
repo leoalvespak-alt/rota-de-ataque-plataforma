@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Behind-head headline with vermilion strike</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="rl-strike-hook" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam" style="position:absolute;inset:0;transform-origin:540px 960px">
+    <div class="rl-room" data-rl-bg="a"></div>
+    <div class="rl-shade"></div>
+    <div id="hook" style="position:absolute;inset:0">
+      <div id="line1" class="rl-hook" style="top:382px;font-size:146px;line-height:146px"></div>
+      <div id="line2" class="rl-hook" style="top:492px;font-size:196px;line-height:200px"></div>
+      <i id="strike" class="rl-strike" style="left:130px;top:586px;width:820px"></i>
+    </div>
+    <img class="rl-subject" data-rl-fg="a" alt="" />
+  </div>
+  <div class="rl-cs"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    line1: "Dropping",
+    line2: "Meridian",
+    strikeAt: 1.05,
+    caption: [
+      { mode: "raw", y: 1502, end: 1.5, words: [["So", 0.0, 0], ["many", 0.35, 0], ["teams", 0.62, 0]] },
+      { mode: "raw", y: 1502, end: 3.0, words: [["are", 0.92, 0], ["dropping", 1.05, 1], ["it", 1.48, 0], ["right", 1.72, 0], ["now.", 2.02, 0]] }
+    ]
+  };
+  RL.fill();
+  document.querySelector("#line1").textContent = CONFIG.line1;
+  document.querySelector("#line2").textContent = CONFIG.line2;
+
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#strike", { scaleX: 0 });
+  tl.fromTo("#cam", { scale: 1.0, y: 0 }, { scale: 1.015, y: -10, duration: 1.0, ease: "sine.inOut" }, 0);
+  tl.to("#cam", { scale: 1.036, y: -26, duration: 0.42, ease: "expo.out" }, 1.0);
+  tl.to("#cam", { scale: 1.046, y: -32, duration: 1.58, ease: "sine.inOut" }, 1.42);
+  tl.fromTo("#line1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.08);
+  tl.fromTo("#line2", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.40, ease: "power4.out" }, 0.22);
+  RL.stroke(tl, "#strike", CONFIG.strikeAt, 0.36, "power3.inOut");
+  RL.captions(tl, "#caps", CONFIG.caption, CONFIG.duration);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rl-strike-hook"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

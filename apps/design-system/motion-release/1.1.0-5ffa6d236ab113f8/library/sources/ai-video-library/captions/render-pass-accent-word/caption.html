@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Render Pass — Bold Poppins Word-Timed with Orange Keyword</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/render-pass/theme.css" />
+<style>
+.rp-cap { opacity: 0; }
+.rp-cap .w { display: inline-block; margin: 0 7px; opacity: 0; }
+.rp-cap .w.hi { color: var(--rp-accent); }
+</style>
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="render-pass-accent-word" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <img id="bg" class="rp-full" src="../../themes/styles/render-pass/assets/presenter-a-full.webp" alt="" />
+  <div class="rp-foot"></div>
+  <div id="caps"></div>
+  <div class="rp-grain"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    y: 1398,
+    groups: [
+      {
+        start: 0.08, end: 1.58,
+        words: [
+          ["Wireframe", 0.12, 0], ["dissolves", 0.36, 0], ["into", 0.62, 0],
+          ["full", 0.86, 1], ["colour", 1.10, 1]
+        ]
+      },
+      {
+        start: 1.66, end: 3.16,
+        words: [
+          ["Same", 1.72, 0], ["pricing,", 1.98, 0], ["bigger", 2.28, 1], ["leap", 2.56, 1]
+        ]
+      }
+    ]
+  };
+
+  const capsEl = document.getElementById("caps");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.045, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+
+  CONFIG.groups.forEach((g, gi) => {
+    const d = document.createElement("div");
+    d.className = "rp-cap";
+    d.id = "rc" + gi;
+    d.style.top = CONFIG.y + "px";
+    d.innerHTML = g.words.map(([text, , hi], wi) => `<span id="rw_${gi}_${wi}" class="w${hi ? " hi" : ""}">${text}</span>`).join("");
+    capsEl.appendChild(d);
+
+    tl.set("#rc" + gi, { opacity: 1 }, g.start);
+    g.words.forEach(([, at, hi], wi) => {
+      if (hi) {
+        tl.fromTo(`#rw_${gi}_${wi}`, { opacity: 0, y: 18, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(2.2)" }, at);
+      } else {
+        tl.fromTo(`#rw_${gi}_${wi}`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, at);
+      }
+    });
+    if (gi < CONFIG.groups.length - 1) {
+      tl.set("#rc" + gi, { opacity: 0 }, g.end);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["render-pass-accent-word"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

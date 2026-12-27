@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — 3D Checkmark Parallax Drift + Italic Title</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-checkmark-drift-title" data-start="0" data-duration="2.8" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cdt-mb" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="cdt-mb-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="chks" class="cc-abs" style="inset:0;overflow:hidden;">
+    <img id="ck1" class="cc-prop" style="width:400px;" alt="" />
+    <img id="ck2" class="cc-prop" style="width:325px;" alt="" />
+    <img id="ck3" class="cc-prop" style="width:355px;" alt="" />
+    <img id="ck4" class="cc-prop" style="width:650px;" alt="" />
+    <img id="ck5" class="cc-prop" style="width:340px;" alt="" />
+    <img id="ck6" class="cc-prop" style="width:390px;" alt="" />
+    <img id="ck7" class="cc-prop" style="width:310px;" alt="" />
+  </div>
+
+  <div id="title-grp" class="cc-abs" style="inset:0;">
+    <div id="line1" class="cc-txt-w cc-italic" style="position:absolute;left:0;width:1080px;top:936px;text-align:center;font-size:58px;font-weight:600;letter-spacing:-0.05em;"></div>
+    <div id="line2" class="cc-txt-w cc-italic" style="position:absolute;left:0;width:1080px;top:976px;text-align:center;font-size:108px;letter-spacing:-0.06em;"></div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 2.8,
+    icon: "../../../themes/styles/chromatic-contrast/assets/checkmark-3d.png",
+    line1: "without",
+    line2: "resistance"
+  };
+
+  document.getElementById("line1").textContent = CONFIG.line1;
+  document.getElementById("line2").textContent = CONFIG.line2;
+  for (let i = 1; i <= 7; i++) document.getElementById("ck" + i).src = CONFIG.icon;
+
+  const tl = gsap.timeline({ paused: true });
+  const chks = [
+    ["#ck1", 210, 45, -55, 390, -4, 0],
+    ["#ck2", 825, 225, 620, 610, -2, 0],
+    ["#ck3", 965, 930, 700, 1295, -2, 0],
+    ["#ck4", 195, 1085, -230, 1545, -5, 2.2],
+    ["#ck5", 660, 1500, 415, 1840, -2, 0.8],
+    ["#ck6", 920, -250, 665, 80, -3, 0],
+    ["#ck7", 1140, 340, 920, 690, -2, 0]
+  ];
+  tl.fromTo("#chks", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 0.05);
+  chks.forEach(([sel, x0, y0, x1, y1, rot, b]) => {
+    tl.fromTo(sel,
+      { x: x0, y: y0, rotation: rot, filter: b > 0 ? `blur(${b}px)` : "none" },
+      { x: x1, y: y1, rotation: rot, filter: b > 0 ? `blur(${b}px)` : "none", duration: CONFIG.duration, ease: "none" }, 0);
+  });
+
+  tl.set("#title-grp", { filter: "url(#cdt-mb)" }, 0);
+  tl.fromTo("#cdt-mb-blur", { attr: { stdDeviation: "40 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.36, ease: "power3.out" }, 0.04);
+  tl.fromTo("#title-grp", { x: 1140 }, { x: 0, duration: 0.38, ease: "power3.out" }, 0);
+  tl.set("#title-grp", { filter: "none" }, 0.42);
+  tl.to("#title-grp", { scale: 0.96, duration: 2.0, ease: "none" }, 0.42);
+  tl.to("#title-grp", { opacity: 0, duration: 0.22 }, 2.46);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-checkmark-drift-title"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

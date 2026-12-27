@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Good Question, Bad Question Replies</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-question-replies" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-room="c"></div></div>
+  <div class="td-layer"></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-subject="c"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="qr"></svg></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { good: "What changed?", bad: "Why?", reply: "Okay." };
+  const DUR = 3.6, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  const W = (s, z) => Math.round(s.length * z * .56 + 100), g = W(CONFIG.good, 80), b = W(CONFIG.bad, 88); q("#qr").innerHTML = `<g id="qr-1"><rect x="${1020 - g}" y="1140" width="${g}" height="150" rx="60" fill="url(#td-ag)" filter="url(#td-sh)"/>${TD.tx(CONFIG.good, 1020 - g / 2, 1240, 80, TD.K)}</g><g id="qr-2"><rect x="26" y="1330" width="700" height="320" rx="60" fill="#FBF3E6" filter="url(#td-sh)"/>${[520, 590, 470, 560, 350].map((w, k) => `<rect class="qr-l" x="60" y="${1398 + k * 44}" width="${w}" height="20" rx="10" fill="#0D3A3E" fill-opacity=".8"/>`).join("")}</g><g id="qr-3"><rect x="${1020 - b}" y="1140" width="${b}" height="150" rx="60" fill="#0D3A3E" filter="url(#td-sh)"/>${TD.tx(CONFIG.bad, 1020 - b / 2, 1240, 88)}</g><g id="qr-4"><rect x="26" y="1330" width="300" height="130" rx="60" fill="#D7DEDC" filter="url(#td-sh)"/>${TD.tx(CONFIG.reply, 176, 1415, 62, "#5E7472")}</g>`;
+  const pop = (s, t, x, y) => tl.fromTo(s, { opacity: 0, scale: .7, y: 60, svgOrigin: `${x} ${y}` }, { opacity: 1, scale: 1, y: 0, svgOrigin: `${x} ${y}`, duration: .45, ease: "back.out(1.4)" }, t); pop("#qr-1", .1, 1020, 1290); pop("#qr-2", .5, 26, 1650); TD.qq(".qr-l").forEach((r, k) => tl.fromTo(r, { scaleX: 0, svgOrigin: "60 0" }, { scaleX: 1, svgOrigin: "60 0", duration: .35, ease: "power3.out" }, .62 + k * .08));
+  tl.to("#qr-1,#qr-2", { opacity: 0, y: -40, duration: .3, ease: "power2.in" }, 1.65); pop("#qr-3", 1.95, 1020, 1290); pop("#qr-4", 2.5, 26, 1460); tl.to("#qr-3,#qr-4", { opacity: 0, y: 40, duration: .3, ease: "power2.in" }, DUR - .3);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-question-replies"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+<meta charset="utf-8" />
+<title>Render Pass — Bold Poppins Word-Timed with Orange Keyword</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/render-pass/theme.css" />
+<style>
+.rp-cap { opacity: 0; }
+.rp-cap .w { display: inline-block; margin: 0 7px; opacity: 0; }
+.rp-cap .w.hi { color: var(--rp-accent); }
+</style>
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="render-pass-accent-word" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <img id="bg" class="rp-full" src="../../themes/styles/render-pass/assets/presenter-a-full.webp" alt="" />
+  <div class="rp-foot"></div>
+  <div id="caps"></div>
+  <div class="rp-grain"></div>
+</div>
+<script src="../../../../native-runtime/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    y: 1398,
+    groups: [
+      {
+        start: 0.08, end: 1.58,
+        words: [
+          ["Wireframe", 0.12, 0], ["dissolves", 0.36, 0], ["into", 0.62, 0],
+          ["full", 0.86, 1], ["colour", 1.10, 1]
+        ]
+      },
+      {
+        start: 1.66, end: 3.16,
+        words: [
+          ["Same", 1.72, 0], ["pricing,", 1.98, 0], ["bigger", 2.28, 1], ["leap", 2.56, 1]
+        ]
+      }
+    ]
+  };
+window.ROTA_NATIVE_DEFAULTS=JSON.parse(JSON.stringify(CONFIG)); Object.assign(CONFIG,window.ROTA_NATIVE_PARAMS);
+
+  const capsEl = document.getElementById("caps");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.045, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+
+  CONFIG.groups.forEach((g, gi) => {
+    const d = document.createElement("div");
+    d.className = "rp-cap";
+    d.id = "rc" + gi;
+    d.style.top = CONFIG.y + "px";
+    d.innerHTML = g.words.map(([text, , hi], wi) => `<span id="rw_${gi}_${wi}" class="w${hi ? " hi" : ""}">${text}</span>`).join("");
+    capsEl.appendChild(d);
+
+    tl.set("#rc" + gi, { opacity: 1 }, g.start);
+    g.words.forEach(([, at, hi], wi) => {
+      if (hi) {
+        tl.fromTo(`#rw_${gi}_${wi}`, { opacity: 0, y: 18, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(2.2)" }, at);
+      } else {
+        tl.fromTo(`#rw_${gi}_${wi}`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, at);
+      }
+    });
+    if (gi < CONFIG.groups.length - 1) {
+      tl.set("#rc" + gi, { opacity: 0 }, g.end);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["render-pass-accent-word"] = tl;
+})();
+</script>
+
+
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "id": "theme-style-lime-tv",
+  "group": "styles",
+  "slug": "lime-tv",
+  "title": "Lime TV",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "High-contrast AI, tech, and product-news talking-head reels (30-70s) that open on natural video with a bold hook, flood into a living acid-lime halftone world, and animate a fresh tactile object every beat",
+  "desc": "Opens on natural-colour talking-head footage with stacked hook bars that expand to flood the screen into a pulsing acid-lime (#d3f528) and deep-ink (#0c0f07) halftone broadcast world. Pairs Poppins ExtraBold with Jersey 10 pixel display type, mint-cream (#e2fae6) word-by-word caption pills, brief 3D CRT monitor fly-throughs (~5s, never static), split-flap boards, swinging lanyard passes, printing receipts, and corrugated roller shutters over sparse mechanical SFX.",
+  "palette": [
+    "#d3f528",
+    "#0c0f07",
+    "#e2fae6",
+    "#0b0e08",
+    "#a9cf0d",
+    "#54695b"
+  ],
+  "how": "Link themes/styles/lime-tv/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/lime-tv/THEME.md",
+  "preview": "themes/styles/lime-tv/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "lime",
+    "acid-lime",
+    "crt",
+    "tv",
+    "retro",
+    "pixel",
+    "halftone",
+    "tech",
+    "talking-head",
+    "dynamic",
+    "ui",
+    "reusable"
+  ]
+}

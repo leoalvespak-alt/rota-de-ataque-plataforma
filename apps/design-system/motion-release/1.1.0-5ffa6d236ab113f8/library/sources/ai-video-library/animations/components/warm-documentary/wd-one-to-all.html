@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Warm Documentary: Pull Out from One to All of Them</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/warm-documentary/theme.css" />
+</head>
+<body>
+<div id="stage" class="wd-stage" data-composition-id="wd-one-to-all" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/warm-documentary/theme.js"></script>
+<script>
+(function () {
+  // edit the words and times here. The photos are generated stand-ins: see WD.PHOTO in theme.js, or put your graded video in the scene
+  const CONFIG = { duration: 3.0, photo: "hall", origin: "49% 64%", hold: 0.8, one: "just *one*", all: "*400 of them.*" };
+  const tl = gsap.timeline({ paused: true }), C = CONFIG;
+  const a = WD.scene(tl, "#stage", 0), p = WD.photo(a, C.photo); WD.pullOut(tl, p, 0, { hold: C.hold, origin: C.origin }); tl.to(p, { scale: 1.07, duration: C.duration - C.hold - 0.62, ease: "none" }, C.hold + 0.62);
+  WD.cap(tl, a, C.one, { at: 0.1, y: 1240, until: C.hold + 0.2 }); WD.cap(tl, a, C.all, { at: C.hold + 0.6, y: 1240 });
+  tl.set({}, {}, C.duration);
+  window.__timelines["wd-one-to-all"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

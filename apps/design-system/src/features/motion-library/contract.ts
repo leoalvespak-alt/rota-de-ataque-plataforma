@@ -104,7 +104,7 @@ export function safeMotionJson(value: unknown): boolean {
 
 export function motionPrompt(provider: 'codex' | 'claude', selection: MotionSelection): string {
   const instruction = provider === 'codex'
-    ? 'Use $rota-motion-studio para produzir o vídeo a partir da seleção abaixo.'
-    : 'Leia a skill Rota Motion Studio disponível no projeto e produza o vídeo com a seleção abaixo.'
-  return `${instruction} Valide versão, IDs, ordem, motor, mídias e parâmetros com library.mjs validate. Adapte ao briefing e à marca, confira as fontes e exporte o MP4. Se houver cortes ou mudança de velocidade, mantenha uma linha do tempo canônica de palavras e confira a sincronização no MP4. Use Firecrawl, yt-dlp ou Gemini TTS quando o briefing exigir e houver acesso. Forneça a pasta midia/ junto do JSON quando houver arquivos locais.\n\n${JSON.stringify(selection, null, 2)}`
+    ? 'Abra $rota-motion-studio e leia o SKILL.md da skill canônica para produzir o vídeo com a seleção abaixo.'
+    : 'Abra a skill canônica rota-motion-studio e leia seu SKILL.md para produzir o vídeo com a seleção abaixo.'
+  return `${instruction} Reaproveite este JSON e a pasta midia/ sem reescrever os dados. Valide versão, IDs, ordem, motor, mídias e parâmetros com scripts/library.mjs validate, depois execute prepare conforme a skill. Adapte ao briefing e à marca, confira as fontes e exporte o MP4. Se houver cortes ou mudança de velocidade, mantenha uma linha do tempo canônica de palavras e confira a sincronização no MP4. Use Firecrawl, yt-dlp ou Gemini TTS quando o briefing exigir e houver acesso.\n\n${JSON.stringify(selection, null, 2)}`
 }

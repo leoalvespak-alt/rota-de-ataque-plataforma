@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime Signal Halftone</title>
+<style>
+:root {
+  --lime-hi: #e6ff52;
+  --lime-mid: #cdf222;
+  --lime-lo: #a9cf0d;
+  --dark-hi: #26300f;
+  --dark-mid: #11160a;
+  --dark-lo: #080a06;
+}
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0e08; }
+canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<script>
+(function () {
+  // Editable CONFIG — switch mode to "dark" (or append ?mode=dark) for the dark-world variant
+  const CONFIG = {
+    mode: new URLSearchParams(location.search).get("mode") === "dark" ? "dark" : "lime",
+    spacing: 40,
+    speed: 1.0,
+    centerX: 0.5,
+    centerY: 0.4
+  };
+
+  const cv = document.getElementById("bg");
+  const c = cv.getContext("2d");
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(window.innerWidth * dpr));
+    cv.height = Math.max(1, Math.round(window.innerHeight * dpr));
+  }
+
+  function draw(t) {
+    const w = cv.width, h = cv.height;
+    const scale = Math.max(w / 1080, h / 1920);
+    const sp = CONFIG.spacing * scale;
+    const cx = w * CONFIG.centerX;
+    const cy = h * CONFIG.centerY;
+    const isDark = CONFIG.mode === "dark";
+
+    const gx = cx + 120 * scale * Math.sin(t * 0.7 * CONFIG.speed);
+    const gy = cy + 90 * scale * Math.cos(t * 0.5 * CONFIG.speed);
+    const g = c.createRadialGradient(gx, gy, 50 * scale, cx, h * 0.42, 1250 * scale);
+    if (isDark) {
+      g.addColorStop(0, "#26300f");
+      g.addColorStop(0.6, "#11160a");
+      g.addColorStop(1, "#080a06");
+    } else {
+      g.addColorStop(0, "#e6ff52");
+      g.addColorStop(0.55, "#cdf222");
+      g.addColorStop(1, "#a9cf0d");
+    }
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+
+    const lo = (isDark ? 1.6 : 2.5) * scale;
+    const hi = (isDark ? 11.0 : 15.0) * scale;
+    c.fillStyle = isDark ? "rgba(205,242,34,0.34)" : "rgba(92,118,0,0.30)";
+    c.beginPath();
+    for (let j = 0, y = -sp; y < h + sp; y += sp, j++) {
+      for (let x = (j & 1) ? 0 : sp / 2; x < w + sp; x += sp) {
+        const d = Math.hypot((x - cx) / scale, ((y - cy) / scale) * 0.86);
+        const wave = 0.5 + 0.5 * Math.sin(d * 0.0125 - t * 3 * CONFIG.speed + Math.sin((x / scale) * 0.004 + t * 0.6) * 0.9);
+        const r = lo + (hi - lo) * wave * wave * wave;
+        c.moveTo(x + r, y);
+        c.arc(x, y, r, 0, 6.2832);
+      }
+    }
+    c.fill();
+  }
+
+  resize();
+  window.addEventListener("resize", () => { resize(); draw(1.2); });
+  window.renderLimeSignal = draw;
+
+  const start = performance.now();
+  draw(1.2);
+  if (location.hash !== "#play=0") {
+    function loop(now) {
+      draw(1.2 + (now - start) / 1000);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

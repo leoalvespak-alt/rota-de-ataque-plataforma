@@ -1,0 +1,37 @@
+{
+  "id": "theme-style-cobalt-grid",
+  "group": "styles",
+  "slug": "cobalt-grid",
+  "title": "Cobalt Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Direct-response talking-head ads and B2B service offers of 15 to 45 seconds, where every sentence gets its own graphic",
+  "desc": "A warm, dark talking head cut against off-white squared paper and deep navy. Tight Inter Tight captions mix small light words with big caps, and one cobalt-to-sky gradient carries the key phrase. Words rise or slide 50px in a straight line and land dead, letters swell off the baseline, people break out of the top of a blue card, and white blinds hide the cut back to the speaker.",
+  "palette": [
+    "#0b82f6",
+    "#62deff",
+    "#000e3d",
+    "#f6f8f5",
+    "#1f211e",
+    "#d7d9d6"
+  ],
+  "how": "Link themes/styles/cobalt-grid/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/cobalt-grid/THEME.md",
+  "preview": "themes/styles/cobalt-grid/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "talking-head",
+    "kinetic-captions",
+    "blue",
+    "paper-grid",
+    "navy",
+    "cutout",
+    "ad",
+    "light-and-dark",
+    "reusable"
+  ]
+}

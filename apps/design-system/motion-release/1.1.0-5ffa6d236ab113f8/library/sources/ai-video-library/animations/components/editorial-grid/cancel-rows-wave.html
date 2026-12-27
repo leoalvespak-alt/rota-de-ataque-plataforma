@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: Status Rows Flip to Cancelled</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="cancel-rows-wave" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = {
+    duration: 3.2, headline: "CANCELLED", live: "ACTIVE", dead: "CANCELLED", rowsAt: 0.05, flipAt: 0.95, outAt: 2.92, presenter: "a",
+    plans: [["Pro", "$199 / mo"], ["Team", "$49 / seat"], ["Basic", "$19 / mo"], ["Studio", "$99 / mo"]],
+  };
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter, { shot: { s: 1.3, top: 446, cx: 464 } }); cam(a, { s: 1.36, top: 432, cx: 458 }, CONFIG.duration, "none", 0);
+  EG.rows(tl, A.back, CONFIG.plans, { at: CONFIG.rowsAt, flip: CONFIG.flipAt, out: CONFIG.outAt, live: CONFIG.live, dead: CONFIG.dead });
+  EG.word(tl, A.back, CONFIG.headline, [72, 300, 936, 238], { at: CONFIG.flipAt - 0.1, out: CONFIG.outAt, col: "red" });
+  tl.to(S.red, { opacity: 0.8, duration: 0.5 }, CONFIG.flipAt + 0.1); EG.ring(tl, S, 540, 900, CONFIG.flipAt + 0.1, "red"); EG.rim(tl, a, "Rred", CONFIG.flipAt + 0.2, 0.9, 0.4); EG.rim(tl, a, "Lred", CONFIG.flipAt + 0.2, 0.4, 0.4);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cancel-rows-wave"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

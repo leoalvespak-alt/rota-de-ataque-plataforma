@@ -1,0 +1,109 @@
+/* Launch Editorial: dual-mode talking-head + SaaS proof theme (1080x1920, 9:16).
+   Measured from downloads/pin-oILYNAFC5-1082412091716786978.mp4. Re-skin by changing --le-gold / --le-gold-hi. */
+@font-face { font-family: "LE Ember"; src: url("assets/fonts/le-ember-alt-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "LE Ember"; src: url("assets/fonts/le-ember-alt-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "LE Ember"; src: url("assets/fonts/le-ember-alt-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "LE Ember"; src: url("assets/fonts/le-ember-alt-800.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "LE Poppins"; src: url("assets/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "LE Poppins"; src: url("assets/fonts/poppins-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "LE Poppins"; src: url("assets/fonts/poppins-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "LE Poppins"; src: url("assets/fonts/poppins-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "LE Poppins"; src: url("assets/fonts/poppins-800.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "LE Lato"; src: url("assets/fonts/lato-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "LE Roboto"; src: url("assets/fonts/roboto-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+
+:root {
+  --le-gold: #FC9502;        /* hero word base */
+  --le-gold-hi: #FECC38;     /* diagonal sheen band */
+  --le-gold-ui: #F59A1B;     /* dashboard tabs, checklist title */
+  --le-red: #F0151C;         /* danger word */
+  --le-light: #FCF9FD;       /* proof canvas (cool near-white, not pure white) */
+  --le-dark: #120A07;        /* warm tungsten black */
+  --le-slate: #1E212E;       /* phase card top, checklist bezel */
+  --le-slate-lo: #181920;    /* phase card bottom */
+  --le-bezel: #20212D;
+  --le-cream: #FDF8F5;       /* checklist body */
+  --le-peach: #FCE7CD;       /* check circle */
+  --le-emerald: #247C51;
+  --le-mint: #DFFBEA;
+  --le-crimson: #C2243E;
+  --le-orange: #EC6A16;      /* chart line + phase pills */
+  --le-ink: #050507;
+  /* Uses the real Amazon Ember when it is installed; otherwise the bundled open look-alike. */
+  --le-font: "Amazon Ember", "LE Ember", system-ui, sans-serif;
+  --le-ui: "LE Poppins", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--le-dark); font-family: var(--le-font); -webkit-font-smoothing: antialiased; }
+.le-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--le-dark); color: #fff; }
+.le-scene, .le-layer { position: absolute; inset: 0; overflow: hidden; }
+.le-layer { overflow: visible; }
+
+/* SWAP YOUR TALKING HEAD HERE
+   .le-plate = full 9:16 frame of the speaker. .le-cutout = the same frame as a transparent PNG.
+   Same size, same position: graphics placed between the two read as "behind the speaker". */
+.le-plate, .le-cutout { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; transform-origin: 50% 40%; }
+.le-plate { object-fit: cover; }
+
+/* ---------- caption words ---------- */
+.le-w { position: absolute; white-space: pre; line-height: 1.5; padding: 0 .12em; margin-left: -.12em; letter-spacing: -.02em; font-family: var(--le-font); will-change: transform, filter, opacity; }
+.le-w > span { display: block; margin: 0 -.12em; padding: 0 .12em; }
+.le-w.white > span { color: #FFFCFF; filter: drop-shadow(0 2px 5px rgba(0,0,0,.28)); }
+.le-w.ink > span { color: var(--le-ink); filter: drop-shadow(3px 4px 4px rgba(0,0,0,.30)); }
+.le-w.gold > span { background: linear-gradient(60deg, var(--le-gold) calc(var(--hl, 42%) - 24%), var(--le-gold-hi) var(--hl, 42%), var(--le-gold) calc(var(--hl, 42%) + 24%)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: brightness(var(--dim, 1)); }
+.le-w.flat > span { color: var(--le-gold); }
+.le-w.red > span { background: linear-gradient(100deg, #F8403C 0%, #EF1218 48%, #E30308 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* left-to-right wipe used by gold and red words; --p runs 0% to 170% */
+.le-wipe { -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p, 170%) - 70%), transparent var(--p, 170%)); mask-image: linear-gradient(90deg, #000 calc(var(--p, 170%) - 70%), transparent var(--p, 170%)); }
+
+/* ---------- Amazon storefront panel + listing row (1 unit = --u) ---------- */
+.le-store { position: absolute; left: 0; top: 0; transform-origin: 0 0; --u: 1.2px; }
+.le-store .shell { position: absolute; left: calc(var(--u) * -82); top: calc(var(--u) * -108); width: calc(var(--u) * 531); height: calc(var(--u) * 823); border-radius: calc(var(--u) * 20); background: linear-gradient(100deg, rgba(62,61,76,.93) 0%, rgba(78,73,82,.9) 40%, rgba(118,103,104,.82) 100%); }
+.le-store .paper { position: absolute; left: calc(var(--u) * -7); top: calc(var(--u) * -40); width: calc(var(--u) * 447); height: calc(var(--u) * 755); border-radius: calc(var(--u) * 17); background: #FCF9FD; }
+.le-store .logo { position: absolute; left: calc(var(--u) * -52); top: calc(var(--u) * -93); width: calc(var(--u) * 120); }
+.le-row { position: absolute; left: 0; width: calc(var(--u) * 429); height: calc(var(--u) * 186); color: #3A3637; font-family: var(--le-font); transform-origin: 40% 50%; }
+.le-row img { position: absolute; display: block; }
+.le-row .ti { position: absolute; left: calc(var(--u) * 171.6); top: calc(var(--u) * 17.1); font-size: calc(var(--u) * 14.8); line-height: calc(var(--u) * 19.5); font-weight: 500; -webkit-text-stroke: .02em currentColor; white-space: pre; }
+.le-row .st { position: absolute; left: calc(var(--u) * 175.5); top: calc(var(--u) * 87); width: calc(var(--u) * 74.5); height: calc(var(--u) * 15); }
+.le-row .rv { position: absolute; left: calc(var(--u) * 255.7); top: calc(var(--u) * 85.8); font-size: calc(var(--u) * 12.6); line-height: calc(var(--u) * 18); }
+.le-row .pr { position: absolute; left: calc(var(--u) * 172.6); top: calc(var(--u) * 108); font-size: calc(var(--u) * 27.6); line-height: calc(var(--u) * 36); color: #17161A; font-weight: 500; white-space: nowrap; }
+.le-row .pr i { font-style: normal; font-size: calc(var(--u) * 16.6); position: relative; top: calc(var(--u) * -7.6); }
+.le-row .pm { position: absolute; left: calc(var(--u) * 174); top: calc(var(--u) * 149.5); height: calc(var(--u) * 19); display: flex; align-items: center; font-size: calc(var(--u) * 13.6); font-weight: 700; color: #2E9BC4; letter-spacing: -.01em; }
+.le-row .pm svg { width: calc(var(--u) * 10); height: calc(var(--u) * 10); margin-right: calc(var(--u) * -1); position: relative; top: calc(var(--u) * 1.5); }
+.le-store .le-row { color: #4A4344; }
+.le-store .le-row img { filter: brightness(1.02); }
+.le-store .le-row .prod-speaker { filter: brightness(1.75) sepia(.5) hue-rotate(-22deg) contrast(.74); }
+.le-store .le-row .pm { color: #7CC3D8; }
+
+/* Listing card with the focus plane racking left to right. --f = where focus ends. */
+.le-listing { position: absolute; left: 219px; top: 1188px; width: 643.5px; height: 279px; --u: 1.5px; }
+.le-listing .le-row { color: #1B191C; }
+.le-listing .soft, .le-listing .sharp { position: absolute; inset: 0; border-radius: 17px; overflow: hidden; }
+.le-listing .soft { background: rgba(252,249,253,.56); filter: blur(5.5px); }
+.le-listing .sharp { background: #FCF9FD; -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--f, 60%) - 11%), transparent calc(var(--f, 60%) + 16%)); mask-image: linear-gradient(90deg, #000 calc(var(--f, 60%) - 11%), transparent calc(var(--f, 60%) + 16%)); }
+
+/* ---------- white mist + dashboard ---------- */
+.le-mist { position: absolute; left: 0; right: 0; top: -178px; height: 3200px; background: linear-gradient(180deg, rgba(252,249,253,0) 30px, rgba(252,249,253,.06) 57px, rgba(252,249,253,.185) 84px, rgba(252,249,253,.394) 111px, rgba(252,249,253,.554) 128px, rgba(252,249,253,.709) 147px, rgba(252,249,253,.835) 165px, rgba(252,249,253,.92) 182px, #FCF9FD 205px); }
+.le-dash { position: absolute; left: 540px; top: 0; width: 0; transform-origin: 0 0; }
+.le-dash svg, .le-keepa svg { display: block; overflow: visible; }
+
+/* ---------- checklist ---------- */
+.le-check { position: absolute; width: 960px; height: 888px; border-radius: 42px; background: linear-gradient(180deg, #20212D, #1C1F2B); box-shadow: 10px 12px 20px rgba(20,18,30,.28); font-family: var(--le-font); }
+.le-check .hd { position: absolute; left: 76px; top: 24px; font-size: 47.4px; line-height: 70px; font-weight: 800; color: var(--le-gold-ui); white-space: pre; }
+.le-check .bd { position: absolute; left: 24px; top: 114px; width: 912px; height: 738px; border-radius: 34px; background: var(--le-cream); }
+.le-check .rw { position: absolute; left: 0; width: 912px; height: 110px; color: #08070A; font-size: 47px; line-height: 45px; white-space: pre; -webkit-text-stroke: .018em currentColor; }
+.le-check .rw b { position: absolute; left: 33px; top: 11px; width: 87px; height: 87px; border-radius: 50%; background: var(--le-peach); display: grid; place-items: center; }
+.le-check .rw b svg { width: 46px; height: 46px; }
+.le-check .rw span { position: absolute; left: 174px; top: 9px; }
+
+/* ---------- analytics proof card ---------- */
+.le-keepa { position: absolute; width: 1456px; height: 838px; border-radius: 36px; background: #FCF9FD; box-shadow: 12px 14px 18px rgba(20,18,30,.22), 0 0 5px rgba(20,18,30,.07); }
+
+/* ---------- phase cards ---------- */
+.le-phase { position: absolute; left: 305.5px; width: 469px; height: 227px; border-radius: 27px; overflow: hidden; background: linear-gradient(180deg, #1E212E 0%, #1B1E29 52%, #181920 100%); font-weight: 700; font-size: 75px; line-height: 1; text-align: center; font-family: var(--le-font); }
+.le-phase .wm { position: absolute; inset: 0; width: 100%; height: 100%; }
+.le-phase .tx { position: absolute; inset: 0; }
+.le-phase .n, .le-phase .l { position: absolute; left: 0; right: 0; white-space: pre; }
+.le-phase .n { top: 38.5px; color: var(--le-gold); }
+.le-phase .l { top: 109px; color: #FBF8FF; }

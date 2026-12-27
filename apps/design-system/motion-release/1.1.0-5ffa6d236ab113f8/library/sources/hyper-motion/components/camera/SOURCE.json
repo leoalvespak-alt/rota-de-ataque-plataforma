@@ -1,0 +1,15 @@
+{
+  "note": "Ours, written from scratch: the camera of the `ride` scene (kit/source/lib/components/scenes/ride.mjs), taken out so any page and any scene can use it. Its cuts follow the rules of a public skill (below); no code is taken from elsewhere.",
+  "sources": [
+    {
+      "name": "Tella community skills: iMessage UI (16:9)",
+      "url": "https://github.com/tellahq/community-skills",
+      "ref": "fc9d00c48f5ddaee13f43fb926d5f1e1da7042a1",
+      "path": "skills/imessage-ui-16x9",
+      "license": "MIT",
+      "taken": "ported",
+      "date": "2026-12-02",
+      "note": "The cut of a stop (`cut`, `settle`, `dip`, `push`, `flash`) follows the camera rules of the skill: a hard cut that lands at about 95 % of the shot's scale and settles in 0.35 s with a flash of blur, then a slow push while the shot holds. The code is ours; the landing and the push speed up and slow down, where theirs do not."
+    }
+  ]
+}

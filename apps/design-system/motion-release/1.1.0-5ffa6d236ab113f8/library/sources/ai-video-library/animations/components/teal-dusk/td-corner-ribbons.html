@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Ribbons Corner To Corner + Word Pill</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-corner-ribbons" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-room="e"></div></div>
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="rb"></svg></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-subject="e"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><div class="td-cap hot" id="rb-w" style="top:1270px"><span></span></div></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { word: "the energy" };
+  const DUR = 3.0, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  q("#rb-w span").textContent = CONFIG.word; const B = Array.from({ length: 24 }, (_, k) => TD.el("path", { fill: "none", stroke: k % 4 ? "#fff" : "url(#td-ag)", "stroke-width": k % 4 ? 2.6 : 5, "stroke-opacity": k % 4 ? .7 : 1 }, q("#rb")));
+  TD.drive(tl, 0, DUR, (t) => { const e = cl(t / .6); B.forEach((r, k) => { const u = k / 23 - .5, ph = t * 1.5; let d = ""; for (let i = 0; i <= 60 * e; i++) { const s = i / 60, o = u * 420 * Math.sin(s * 4.2 + ph) + 70 * Math.sin(s * 6 + ph * 1.5 + u * 2.4); d += (d ? "L" : "M") + (-60 + 1200 * s + o * .7).toFixed(1) + " " + (1260 - 1180 * s + o * .72).toFixed(1); } r.setAttribute("d", d || "M-99 -99"); }); });
+  TD.cap(tl, "#rb-w", .7, DUR); tl.to("#rb", { opacity: 0, duration: .35 }, DUR - .35);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-corner-ribbons"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Warm Documentary: Orange Word Card with a Shake</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/warm-documentary/theme.css" />
+</head>
+<body>
+<div id="stage" class="wd-stage" data-composition-id="wd-orange-word-card" data-start="0" data-duration="2.6" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/warm-documentary/theme.js"></script>
+<script>
+(function () {
+  // edit the words and times here. The photos are generated stand-ins: see WD.PHOTO in theme.js, or put your graded video in the scene
+  const CONFIG = { duration: 2.6, lines: [["Not ten", 0.1], ["*out of ten,*", 0.9], ["*on purpose.*", 1.7]] };
+  const tl = gsap.timeline({ paused: true }), C = CONFIG;
+  const s = WD.scene(tl, "#stage", 0, undefined, "orange");
+  C.lines.forEach(([t, at], i) => WD.shake(tl, WD.cap(tl, s, t, { at, y: 960, times: 0.12, until: C.lines[i + 1] && C.lines[i + 1][1] }), at + 0.02));
+  tl.set({}, {}, C.duration);
+  window.__timelines["wd-orange-word-card"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

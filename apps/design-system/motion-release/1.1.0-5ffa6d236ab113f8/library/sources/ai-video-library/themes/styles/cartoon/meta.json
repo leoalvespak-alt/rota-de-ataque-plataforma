@@ -1,0 +1,39 @@
+{
+  "id": "theme-style-cartoon",
+  "group": "styles",
+  "slug": "cartoon",
+  "title": "Cartoon",
+  "channels": [
+    "all"
+  ],
+  "status": "testing",
+  "default": false,
+  "bestFor": "Any topic told by drawn characters: stories, explainers, jokes, talking objects",
+  "desc": "Bold ink-outlined people with big faces and noodle arms on cream paper, plus objects, creatures and places drawn for the topic in the same line. Poses snap and hold, mouths follow the words, and hand-lettered captions appear word by word.",
+  "palette": [
+    "#e3ddcf",
+    "#120b06",
+    "#2fa39a",
+    "#8d6bd1",
+    "#ecc643",
+    "#d9503f"
+  ],
+  "how": "Copy themes/styles/cartoon/template, write scene.js and art.js, then run render.py. THEME.md has the steps.",
+  "spec": "themes/styles/cartoon/THEME.md",
+  "preview": "themes/styles/cartoon/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "cartoon",
+    "characters",
+    "talking",
+    "lip sync",
+    "paper",
+    "thick outline",
+    "faceless",
+    "svg",
+    "explainer",
+    "story",
+    "comedy"
+  ]
+}

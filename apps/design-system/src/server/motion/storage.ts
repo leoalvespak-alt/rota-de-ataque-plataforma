@@ -2,12 +2,22 @@ import { Client } from 'minio'
 import { ApiError } from '../api/routes/helpers'
 
 let client: Client | undefined
+
+export function isPrivateMotionPolicy(policy: string) {
+  try {
+    const parsed = JSON.parse(policy) as { Statement?: { Effect?: string; Principal?: unknown; NotPrincipal?: unknown }[] }
+    return Array.isArray(parsed.Statement) && !parsed.Statement.some(statement => statement.Effect === 'Allow' &&
+      (statement.NotPrincipal !== undefined || statement.Principal === undefined || JSON.stringify(statement.Principal).includes('*')))
+  } catch { return false }
+}
+
 export function motionStorage() {
   const endpoint = process.env.S3_ENDPOINT?.trim()
-  const accessKey = process.env.S3_ACCESS_KEY_ID?.trim()
-  const secretKey = process.env.S3_SECRET_ACCESS_KEY?.trim()
+  const accessKey = process.env.S3_MOTION_ACCESS_KEY_ID?.trim()
+  const secretKey = process.env.S3_MOTION_SECRET_ACCESS_KEY?.trim()
   const bucket = process.env.S3_BUCKET_MOTION?.trim()
-  if (!endpoint || !accessKey || !secretKey || !bucket ||
+  if (!endpoint || !accessKey || !secretKey || accessKey === process.env.S3_ACCESS_KEY_ID?.trim() ||
+      accessKey === process.env.S3_SHARED_ACCESS_KEY_ID?.trim() || !bucket ||
       bucket === process.env.S3_PUBLIC_BUCKET || bucket === process.env.S3_BUCKET) {
     throw new ApiError(503, 'Configure um bucket privado exclusivo para Motion.')
   }
@@ -32,12 +42,7 @@ export async function privateMotionStorage() {
     catch (error) {
       if ((error as { code?: string }).code !== 'NoSuchBucketPolicy') throw error
     }
-    if (policy) {
-      const parsed = JSON.parse(policy) as { Statement?: { Effect?: string; Principal?: unknown }[] }
-      if (!Array.isArray(parsed.Statement) || parsed.Statement.some(statement =>
-        statement.Effect === 'Allow' && (statement.Principal === '*' ||
-          JSON.stringify(statement.Principal ?? '').includes('"*"')))) throw Error()
-    }
+    if (policy && !isPrivateMotionPolicy(policy)) throw Error()
     return storage
   } catch { throw new ApiError(503, 'Não foi possível confirmar a política privada do bucket Motion.') }
 }

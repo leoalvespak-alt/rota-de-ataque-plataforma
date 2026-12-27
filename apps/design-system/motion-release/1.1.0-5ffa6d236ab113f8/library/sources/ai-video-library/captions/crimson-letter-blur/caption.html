@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Letter-Blur Stacked Captions</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/crimson-noir/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="crimson-letter-blur" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="d"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="d"></div></div>
+  <div class="cn-vig"></div><div class="cn-fall"></div>
+  <div id="cap" class="cn-layer">
+    <div class="cn-line cn-l" style="top:1262px;margin-left:-130px"><span id="a"></span></div>
+    <div class="cn-line cn-x" style="top:1330px"><span id="b"></span></div>
+    <div class="cn-line cn-l" style="top:1494px;margin-left:120px"><span id="c"></span></div>
+  </div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { setup: "what it", hero: "REALLY", tail: "costs", at: [0.2, 0.65, 1.25] };
+  const DUR = 3.2, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#a").textContent = CONFIG.setup; $("#b").textContent = CONFIG.hero; $("#c").textContent = CONFIG.tail;
+  tl.fromTo("#cam", { scale: 1.12 }, { scale: 1.2, duration: DUR, ease: "none" }, 0);
+  tl.fromTo("#cap", { scale: 1 }, { scale: 1.035, duration: DUR, ease: "none" }, 0);
+  CN.letters(tl, "#a", CONFIG.at[0]); CN.letters(tl, "#b", CONFIG.at[1]); CN.letters(tl, "#c", CONFIG.at[2]);
+  ["#a", "#b", "#c"].forEach((s) => CN.out(tl, s, 2.85));
+  tl.set({}, {}, DUR);
+  window.__timelines["crimson-letter-blur"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Fingerprint Draws Behind The Speaker</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+#fp-g{position:absolute;inset:0;background:linear-gradient(160deg,#FFC766 0%,#FF9A5C 62%,#F07A4C 100%)}#fp-f{position:absolute;left:0;right:0;bottom:0;height:860px;background:linear-gradient(180deg,rgba(240,122,76,0),rgba(240,122,76,.94) 46%,#F07A4C)}
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-fingerprint-close" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(-184px,-340px) scale(1.34)"><div class="td-layer" data-room="e"></div></div>
+  <div class="td-layer"><div id="fp-g"></div><svg viewBox="0 0 1080 1920" id="fp"></svg></div>
+  <div class="td-layer td-cam" style="transform:translate(-184px,-340px) scale(1.34)"><div class="td-layer" data-subject="e"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><div id="fp-f"></div><div id="fp-t" class="td-title td-over" style="left:0;top:1400px;width:1080px;text-align:center;font-size:170px;letter-spacing:-.06em"></div></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { line: "Be the one" };
+  const DUR = 3.2, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  for (let k = 0; k < 19; k++) { const a0 = k % 2 ? 146 + 9 * Math.sin(k * 1.7) : 134 + 10 * Math.cos(k), a1 = k % 2 ? 398 + 12 * Math.cos(k * 1.3) : 410 - 10 * Math.sin(k * 2.1), r = 44 + k * 43; let d = ""; for (let j = 0; j <= 60; j++) { const a = (a0 + (a1 - a0) * j / 60) * Math.PI / 180, z = r * (1 + .045 * Math.sin(3 * a + k * .42)); d += (d ? "L" : "M") + (540 + z * .86 * Math.cos(a)).toFixed(1) + " " + (640 + z * 1.12 * Math.sin(a)).toFixed(1); }
+    const p = TD.el("path", { d, fill: "none", stroke: "#FFF6E8", "stroke-width": 15, "stroke-linecap": "round", pathLength: 100, "stroke-dasharray": "0 100" }, q("#fp")); tl.fromTo(p, { opacity: 0 }, { opacity: .95, duration: .01 }, .45 + k * .045); tl.to(p, { attr: { "stroke-dasharray": "100 100" }, duration: 1, ease: "power2.inOut" }, .45 + k * .045); }
+  tl.fromTo("#fp-g,#fp-f", { opacity: 0 }, { opacity: 1, duration: .55, ease: "sine.inOut" }, .1); TD.words(tl, "#fp-t", [CONFIG.line], .6, .16);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-fingerprint-close"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Letter Trail Caption</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cobalt-letter-trail" data-start="0" data-duration="2.6" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene" class="cg-layer"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 2.6,
+    speaker: "c", poses: [{ at: .42, src: "b" }],    // stand-in poses, or "your-frame.jpg"
+    start: 1.25, moves: [{ at: .73, to: 1, dur: .69, ease: CG.E.punch }],  // camera settles on the hero word
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    lines: [
+      { base: 1076, left: 172, words: [{ t: "this", in: "trail", at: 0 }, { t: "is how", k: "b", in: "trail", at: .09 }] },
+      { base: 1190, left: 172, words: [{ t: "STEADY", k: "h", f: "sky", at: .42, d: .17 }, { t: "WINS", k: "h", f: "sky", at: .62, d: .14, gap: 14 }] },
+      { base: 1257, right: 908, words: [{ t: "in the", in: "trail", at: .66 }, { t: "end", k: "b", in: "trail", at: .85 }] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  CG.scene.talk(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cobalt-letter-trail"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

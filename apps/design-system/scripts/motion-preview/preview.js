@@ -50,6 +50,7 @@
           }
         }
         timeline = RotaScene.create(frame, item, params)
+        frame.style.visibility = 'visible'
         let lastUpdate = 0
         timeline.eventCallback('onUpdate', () => {
           const now = Date.now()

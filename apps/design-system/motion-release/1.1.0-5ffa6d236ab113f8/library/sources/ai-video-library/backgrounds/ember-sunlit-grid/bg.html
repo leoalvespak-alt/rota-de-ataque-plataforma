@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember Sunlit Grid — Background</title>
+  <style>
+    :root {
+      --bg-shadow: #7d1102;
+      --bg-deep: #8e1804;
+      --bg-base: #a92908;
+      --bg-warm: #c94717;
+      --bg-glow: #e36226;
+      --bg-peak: #f38242;
+      --grid-line: rgba(255, 235, 220, 0.08);
+      --crosshair: rgba(255, 246, 238, 0.8);
+      --grain-opacity: 0.12;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .ember-bg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #941a04;
+      isolation: isolate;
+    }
+
+    .ember-bg__layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tiled fine monochrome film grain */
+    .ember-bg__grain {
+      position: absolute;
+      inset: 0;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Subtle edge grounding */
+    .ember-bg__vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 94% 88% at 50% 50%,
+        rgba(0, 0, 0, 0) 62%,
+        rgba(70, 9, 0, 0.16) 100%
+      );
+    }
+  </style>
+</head>
+<body>
+  <div class="ember-bg" role="img" aria-label="Warm burnt-orange sunlit diagonal light shafts over a subtle architectural crosshair grid">
+    <!-- Layer 1: Volumetric diagonal sunlight & shadow troughs (low-freq SVG for fast silky blur) -->
+    <svg class="ember-bg__layer" viewBox="0 0 180 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="blur-shadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+        <filter id="blur-broad" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="16.5" />
+        </filter>
+        <filter id="blur-core" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="9.5" />
+        </filter>
+
+        <linearGradient id="base-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#981d05" />
+          <stop offset="38%" stop-color="#9d2006" />
+          <stop offset="72%" stop-color="#aa2c0a" />
+          <stop offset="100%" stop-color="#9f2207" />
+        </linearGradient>
+
+        <linearGradient id="beam-upper" x1="10%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stop-color="#f38242" stop-opacity="0.96" />
+          <stop offset="46%" stop-color="#e36226" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#d4511a" stop-opacity="0.76" />
+        </linearGradient>
+
+        <linearGradient id="beam-lower" x1="0%" y1="12%" x2="82%" y2="96%">
+          <stop offset="0%" stop-color="#ef7839" stop-opacity="0.94" />
+          <stop offset="45%" stop-color="#df5d22" stop-opacity="0.86" />
+          <stop offset="78%" stop-color="#e56629" stop-opacity="0.90" />
+          <stop offset="100%" stop-color="#f17d3d" stop-opacity="0.92" />
+        </linearGradient>
+      </defs>
+
+      <rect width="180" height="400" fill="url(#base-grad)" />
+
+      <g filter="url(#blur-shadow)">
+        <path d="M -24,31 L 29,49 L 82,141 L 55,184 L -29,174 Z" fill="#7d1102" opacity="0.94" />
+        <ellipse cx="161" cy="22" rx="56" ry="46" transform="rotate(-22 161 22)" fill="#841403" opacity="0.86" />
+        <path d="M 46,181 C 79,199 112,231 132,271 C 144,295 129,314 106,304 C 86,294 65,242 44,209 Z" fill="#821402" opacity="0.84" />
+        <ellipse cx="152" cy="324" rx="42" ry="51" transform="rotate(-16 152 324)" fill="#851503" opacity="0.82" />
+        <ellipse cx="11" cy="365" rx="38" ry="56" fill="#801302" opacity="0.84" />
+      </g>
+
+      <g filter="url(#blur-broad)">
+        <path d="M 14,-25 L 64,-25 C 96,29 136,79 199,144 L 199,206 C 146,162 100,95 14,-2 Z" fill="url(#beam-upper)" opacity="0.95" />
+        <path d="M 121,90 L 205,95 L 205,294 L 144,284 C 129,241 126,196 104,169 Z" fill="#da5920" opacity="0.72" />
+        <path d="M 70,174 C 95,164 128,174 144,196 C 154,211 139,231 114,228 C 89,224 64,194 70,174 Z" fill="#e26226" opacity="0.68" />
+        <path d="M -22,182 L 20,196 C 54,241 86,292 124,356 L 139,421 L 56,421 C 41,369 21,304 -25,226 Z" fill="url(#beam-lower)" opacity="0.92" />
+        <ellipse cx="161" cy="385" rx="48" ry="36" fill="#cf4e1a" opacity="0.68" />
+      </g>
+
+      <g filter="url(#blur-core)">
+        <path d="M 31,-11 L 56,-11 C 79,26 108,65 137,101 L 114,114 C 85,78 55,38 31,2 Z" fill="#f38242" opacity="0.64" />
+        <path d="M -8,206 L 20,216 C 41,244 61,270 79,298 L 52,309 C 31,279 10,250 -9,228 Z" fill="#f07839" opacity="0.58" />
+        <path d="M 61,354 C 84,344 114,351 128,376 L 121,411 L 64,411 C 54,389 51,361 61,354 Z" fill="#f07b3c" opacity="0.56" />
+        <ellipse cx="174" cy="239" rx="22" ry="46" transform="rotate(8 174 239)" fill="#ea6f30" opacity="0.56" />
+      </g>
+    </svg>
+
+    <!-- Layer 2: Razor-sharp crosshair grid & architectural diagonal hairlines -->
+    <svg class="ember-bg__layer" viewBox="0 0 720 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="diag-hero-grad" x1="2%" y1="100%" x2="100%" y2="46%">
+          <stop offset="0%" stop-color="#ffe7d6" stop-opacity="0.62" />
+          <stop offset="22%" stop-color="#fff6f0" stop-opacity="0.96" />
+          <stop offset="56%" stop-color="#ffece0" stop-opacity="0.84" />
+          <stop offset="82%" stop-color="#fff2e8" stop-opacity="0.74" />
+          <stop offset="100%" stop-color="#fff6f0" stop-opacity="0.90" />
+        </linearGradient>
+
+        <pattern id="crosshair-grid" x="19" y="27" width="66.7" height="66.7" patternUnits="userSpaceOnUse">
+          <path d="M 0 0 H 66.7 M 0 0 V 66.7" stroke="rgba(255, 235, 220, 0.08)" stroke-width="0.9" fill="none" />
+          <g stroke="rgba(255, 246, 238, 0.80)" stroke-width="1.6" stroke-linecap="square">
+            <line x1="0" y1="0" x2="6.0" y2="0" />
+            <line x1="60.7" y1="0" x2="66.7" y2="0" />
+            <line x1="0" y1="0" x2="0" y2="6.0" />
+            <line x1="0" y1="60.7" x2="0" y2="66.7" />
+          </g>
+        </pattern>
+      </defs>
+
+      <rect width="720" height="1600" fill="url(#crosshair-grid)" />
+
+      <g fill="none">
+        <line x1="16" y1="1600" x2="720" y2="744" stroke="url(#diag-hero-grad)" stroke-width="1.5" />
+        <line x1="0" y1="885" x2="312" y2="0" stroke="#ffe7d6" stroke-opacity="0.21" stroke-width="1.0" />
+        <line x1="115" y1="1600" x2="720" y2="190" stroke="#ffe7d6" stroke-opacity="0.17" stroke-width="0.95" />
+        <line x1="316" y1="0" x2="720" y2="575" stroke="#ffe7d6" stroke-opacity="0.17" stroke-width="0.95" />
+        <line x1="0" y1="1185" x2="420" y2="1600" stroke="#ffe7d6" stroke-opacity="0.11" stroke-width="0.85" />
+        <path d="M 366,805 C 378,842 385,876 376,920" stroke="#ffe7d6" stroke-opacity="0.13" stroke-width="0.75" />
+        <path d="M 678,790 C 686,812 695,826 704,845" stroke="#ffe7d6" stroke-opacity="0.11" stroke-width="0.7" />
+        <path d="M 148,1395 C 156,1410 152,1428 144,1445" stroke="#ffe7d6" stroke-opacity="0.10" stroke-width="0.65" />
+      </g>
+    </svg>
+
+    <!-- Layer 3: Film grain + subtle vignette -->
+    <div class="ember-bg__grain"></div>
+    <div class="ember-bg__vignette"></div>
+  </div>
+</body>
+</html>

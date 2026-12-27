@@ -1,0 +1,42 @@
+{
+  "id": "theme-style-crimson-gaze",
+  "group": "styles",
+  "slug": "crimson-gaze",
+  "title": "Crimson Gaze",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "High-contrast faceless hook reels, dark psychology / attention-economy explainers, and dark-to-light kinetic typography shorts (8–30s)",
+  "desc": "Dual-world dark-to-light visual system: pebbled obsidian leather lit by glowing crimson typography, parallax outlined question marks, a laser-firing vector eye, and six orbiting red eyeballs, snapping through luminance-preserving negative flashes and a 3-frame red/cyan geometric strobe into a stark radial studio spotlight with giant panning kinetic type and 5-spoke outlined corner asterisks.",
+  "palette": [
+    "#060606",
+    "#e01418",
+    "#f1f1f1",
+    "#222222",
+    "#13dcdc",
+    "#f2f2f2"
+  ],
+  "how": "Link themes/styles/crimson-gaze/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/crimson-gaze/THEME.md",
+  "preview": "themes/styles/crimson-gaze/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "crimson",
+    "red",
+    "dark",
+    "leather",
+    "eye",
+    "laser",
+    "invert",
+    "flash",
+    "spotlight",
+    "kinetic",
+    "asterisk",
+    "dark-to-light",
+    "faceless",
+    "reusable"
+  ]
+}

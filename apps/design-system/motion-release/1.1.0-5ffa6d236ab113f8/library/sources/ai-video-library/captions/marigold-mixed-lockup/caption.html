@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Mixed-type caption lockup</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/marigold/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="marigold-mixed-lockup" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="mg-layer" style="transform-origin:50% 40%"><div class="mg-layer" data-room></div><div id="back" class="mg-layer"></div><div class="mg-layer" data-subject></div></div><div class="mg-fall"></div><div id="cap" class="mg-layer"></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.4, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  // rows of [text, style, time]. g small, i bold italic, c condensed caps, s script, k serif caps; "y" = yellow
+  const CONFIG = [
+    { end: 1.55, rows: [[["most people", "g", 0.1]], [["OVERTHINK", "c", 0.3]], MG.row([["the", "g", 0.6], ["first", "sy", 0.72], ["step", "g", 0.95]], { dy: -34 })] },
+    { end: 3.25, rows: [[["just", "g", 1.68]], [["START", "cy", 1.85]], MG.row([["BEFORE", "k", 2.15], ["you", "g", 2.3], ["feel ready", "i", 2.4]], { dy: -8 })] },
+  ];
+  CONFIG.forEach((c) => MG.lockup(tl, "#cap", c.rows, { top: 1060, end: c.end, size: 0.86 }));
+  tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.05, duration: 1.6, ease: "none" }, 0);
+  tl.to("#cam", { scale: 1.2, duration: 0.5, ease: "power4.out" }, 1.62); tl.to("#cam", { scale: 1.25, duration: 1.2, ease: "none" }, 2.14);
+  tl.set({}, {}, DUR);
+  window.__timelines["marigold-mixed-lockup"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

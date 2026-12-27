@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Warm Documentary: The Real Sentence, Marked as It Is Read</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/warm-documentary/theme.css" />
+</head>
+<body>
+<div id="stage" class="wd-stage" data-composition-id="wd-read-the-line" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/warm-documentary/theme.js"></script>
+<script>
+(function () {
+  // edit the words and times here. The photos are generated stand-ins: see WD.PHOTO in theme.js, or put your graded video in the scene
+  const CONFIG = { duration: 3.4, words: [["Every", 0.45], ["night,", 0.62], ["all", 0.9], ["400", 1.05], ["robots", 1.35], ["share", 1.7]], rest: "what they learned, good and bad, with the same AI.", source: "Example Robotics, 3 Mar 2027" };
+  const tl = gsap.timeline({ paused: true }), C = CONFIG;
+  const s = WD.scene(tl, "#stage", 0, undefined, "paper"); WD.readQuote(tl, s, 0.02, C);
+  tl.set({}, {}, C.duration);
+  window.__timelines["wd-read-the-line"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

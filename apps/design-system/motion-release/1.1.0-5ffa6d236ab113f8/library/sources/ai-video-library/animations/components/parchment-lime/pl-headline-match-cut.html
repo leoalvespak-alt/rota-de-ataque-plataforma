@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Parchment Lime — Headline Match-Cut Strip + Script Word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/parchment-lime/theme.css" />
+</head>
+<body>
+<div id="stage" class="pl-stage" data-composition-id="pl-headline-match-cut" data-start="0" data-duration="2.4" data-fps="25" data-width="1080" data-height="1920">
+  <div id="s" class="pl-scene">
+    <div id="pan" class="pl-abs" style="left:0;top:0;width:1080px;height:1920px"><img class="pl-plate replace-subject" data-src="plate" alt="" /><img class="pl-plate" data-src="plate" style="top:-1919px;transform:scaleY(-1);transform-origin:50% 50%" alt="" /></div>
+    <div id="strip" class="pl-abs" style="left:0;top:0;width:1080px;height:750px;-webkit-mask-image:linear-gradient(#000 88%,transparent 100%);mask-image:linear-gradient(#000 88%,transparent 100%)"></div>
+    <img id="cut" class="pl-abs replace-subject" data-src="cutout" style="left:0;top:0;width:1080px" alt="" />
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  // ---- Edit this block. Image names resolve against the theme's assets/ folder unless they contain a slash. ----
+  const CONFIG = {
+    duration: 2.4,
+    plate:  "speaker-close.jpg",
+    cutout: "speaker-close-cutout.png",        // same frame, matted, so the head overlaps the strip
+    drop: 268,                                 // px the speaker pans down to make room
+    strips: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => "headline-" + n + ".jpg"),
+    everyFrames: 3,
+    outAt: 2.04,
+    lines: [
+      { text: "it\u2019s about your", style: "sans",   size: 69,  x: 298, y: 1311, at: [0.06, 0.18, 0.32], track: -0.03, z: 2 },
+      { text: "growth",               style: "script", size: 384, x: 209, y: 1441, at: 0.52 }
+    ]
+  };
+
+  /* ---- Parchment Lime motion kit: curves sampled from the reference at 25fps ---- */
+  const F = 1 / 25, ASSETS = "../../../themes/styles/parchment-lime/assets/";
+  const track = (s) => (t) => { const x = Math.max(0, Math.min(1, t)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(x)); return s[i] + (s[i + 1] - s[i]) * (x - i); };
+  const CURVE = {
+    maskW: [0, .146, .589, .866, 1, 1.06, 1.074, 1.068, 1.023, 1.006, 1],     // window opens: width leads height, 7% overshoot
+    maskH: [0, .075, .283, .54, .795, .995, 1.074, 1.07, 1.023, 1.006, 1],
+    pop: [0, .09, .333, .63, .89, 1, 1.04, 1.053, 1.053, 1.045, 1.02, 1],     // tiles and props
+    disc: [0, .185, .643, .88, .97, 1],                                       // lime disc
+    pill: [0, .09, .35, .605, .91, .895, .84, .85, .907, .983, .985, 1],      // Step pill: lands, dips, settles
+    slide: [0, .053, .29, .59, .765, .87, .935, .972, .993, 1],               // card slides to the corner
+    punch: [0, .09, .33, .573, .74, .85, .92, .965, .987, 1],                 // camera punch-in
+    zoomIn: [.46, .70, .89, .954, .982, .993, 1],                             // incoming side of the zoom-blur cut
+    zoomOut: [1, 1.012, 1.06, 1.19, 1.42]                                     // outgoing side
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const make = (parent, cls, css, html) => { const e = document.createElement("div"); e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+  const BASE = { sans: .864, foil: .864, script: .761, figure: .952 };        // baseline offset per font, in em
+  // Text placed by left edge + baseline. `at` = seconds, or one time per word, or null for "already there".
+  function line(tl, parent, o) {
+    const el = make(parent, "pl-t pl-" + o.style + (o.cls ? " " + o.cls : ""), `left:${o.x}px;top:${o.y - BASE[o.style] * o.size}px;font-size:${o.size}px;` + (o.track != null ? `letter-spacing:${o.track}em;` : "") + (o.z ? `z-index:${o.z};` : ""));
+    const heavy = o.style !== "sans", parts = heavy ? [el] : [];
+    if (heavy) el.textContent = o.text;
+    else o.text.split(" ").forEach((w, i) => { if (i) el.appendChild(document.createTextNode(" ")); const s = document.createElement("span"); s.textContent = w; el.appendChild(s); parts.push(s); });
+    if (o.at == null) return el;
+    const times = Array.isArray(o.at) ? o.at : [o.at];
+    parts.forEach((p, i) => reveal(tl, p, times[Math.min(i, times.length - 1)] + (i >= times.length ? (i - times.length + 1) * .12 : 0), heavy));
+    return el;
+  }
+  // Blur-to-sharp: 7 frames for hero words, 4 for small words. No slide, no scale.
+  function reveal(tl, el, at, heavy) {
+    const d = (heavy ? 7 : 4) * F;
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: track(heavy ? [0, .1, .24, .44, .68, .88, 1, 1] : [0, .38, .75, 1, 1]), immediateRender: true }, at);
+    tl.fromTo(el, { filter: heavy ? "blur(34px)" : "blur(12px)" }, { filter: "blur(0px)", duration: d, ease: track(heavy ? [0, .1, .3, .56, .77, .91, 1, 1] : [0, .35, .75, 1, 1]), immediateRender: true }, at);
+  }
+  function openWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 0 }, { "--mw": 1, duration: 10 * F, ease: track(CURVE.maskW), immediateRender: true }, at);
+    tl.fromTo(el, { "--mh": 0 }, { "--mh": 1, duration: 10 * F, ease: track(CURVE.maskH), immediateRender: true }, at);
+  }
+  // Swells 7% for 3 frames, then snaps shut on its centre.
+  function closeWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 1 }, { "--mw": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.074, -.044, .068, .29, .605, .9, 1]), immediateRender: false }, at);
+    tl.fromTo(el, { "--mh": 1 }, { "--mh": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.075, -.043, .07, .288, .5, .88, 1]), immediateRender: false }, at);
+    tl.set(el, { autoAlpha: 0 }, at + 9 * F);
+  }
+  const pop = (tl, el, at, curve) => tl.fromTo(el, { scale: 0 }, { scale: 1, duration: (curve.length - 1) * F, ease: track(curve), immediateRender: true }, at);
+
+  document.querySelectorAll("[data-src]").forEach((i) => { const v = CONFIG[i.dataset.src], s = v && v.src ? v.src : v; i.src = s.includes("/") ? s : ASSETS + s; });
+  const tl = gsap.timeline({ paused: true });
+  const strip = $("#strip");
+  tl.fromTo(["#pan", "#cut"], { y: 0 }, { y: CONFIG.drop, duration: 8 * F, ease: track([0, .0875, .275, .548, .725, .886, .95, .985, 1]), immediateRender: true }, 0.02);
+  tl.fromTo(strip, { y: -750 }, { y: 0, duration: 6 * F, ease: track([0, .3, .62, .84, .94, .985, 1]), immediateRender: true }, 0.10);
+  const im = CONFIG.strips.map((s) => { const i = new Image(); i.src = ASSETS + s; i.style.cssText = "position:absolute;left:0;top:0;width:1080px;visibility:hidden"; strip.appendChild(i); return i; });
+  for (let t = 0.10, k = 0, prev = null; t < CONFIG.outAt + .3; t += CONFIG.everyFrames * F, k++) {
+    const i = im[k % im.length]; if (prev) tl.set(prev, { visibility: "hidden" }, t); tl.set(i, { visibility: "visible" }, t); prev = i;
+  }
+  CONFIG.lines.forEach((l) => { const e = line(tl, $("#s"), l); tl.set(e, { visibility: "hidden" }, CONFIG.outAt - F); });
+  tl.to(["#pan", "#cut"], { y: 0, duration: 8 * F, ease: track([0, .07, .18, .37, .55, .72, .86, .95, 1]) }, CONFIG.outAt);
+  tl.to(strip, { y: -750, duration: 7 * F, ease: track([0, .05, .16, .36, .6, .82, .95, 1]) }, CONFIG.outAt);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["pl-headline-match-cut"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

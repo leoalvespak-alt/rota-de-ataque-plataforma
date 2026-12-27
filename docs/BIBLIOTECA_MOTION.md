@@ -1,57 +1,62 @@
 # Biblioteca Motion do Design
 
-## Estado
+## Estado da entrega
 
-A versão local contém a rota `/biblioteca/motion`, detalhes por ID, acesso pelo menu e pela Biblioteca de Modelos, filtros, favoritos locais, seleção ordenável, presets, importação, prompts e exportação. A rota `/renders/video` lista os jobs do usuário. O editor de artes e o Creative Bridge mantêm seus contratos.
+A rota `/biblioteca/motion` oferece busca, filtros, favoritos locais, detalhes, presets, seleção ordenável, mídia própria, importação e exportação. Os prompts Codex e Claude e o download usam o mesmo JSON. `/renders/video` lista os jobs da conta. O editor de artes, o Creative Bridge e os contratos do Prospector permanecem separados.
 
-O catálogo 1.1.0 contém 558 IDs, 12 templates, 40 SFX e quatro presets. O release local `1.1.0-34c4935a76970e50` contém manifesto com SHA-256, fontes e inventário. Foram conferidos 518 posters, incluindo 12 gerados por leitura local da galeria, e os arquivos dos 558 itens. O inventário de pendências e repetidos fica disponível na interface.
+O catálogo canônico 1.1.0 conserva os 558 IDs, os 12 templates e os quatro presets. A release `1.1.0-5ffa6d236ab113f8` conserva a lista completa para auditoria e preparo. A projeção autorizada contém 471 recursos, sendo 431 visuais e 40 SFX. Outros 87 ficam fora da galeria e do runtime público até revisão. A release anterior `1.1.0-34c4935a76970e50` permanece no repositório. Seleções usam versão de catálogo, IDs e parâmetros, sem renumerar recursos.
 
-O código de prévia e render está presente. A publicação e o aceite operacional seguem pendentes. As flags de prévia e render começam desligadas. A licença de execução Remotion precisa de confirmação específica.
+A importação aceita seleções 1.0.0 e completa parâmetros ausentes com os padrões atuais. IDs ainda liberados continuam válidos. Um ID retido pela auditoria impede a importação e a interface informa qual recurso precisa de revisão. O arquivo de origem permanece intacto. Para mídia local, importe o ZIP com a pasta `midia/`.
+
+As decisões por item, revisões, hashes e motivos estão em [motion-publication-audit.json](../apps/design-system/motion-publication-audit.json). As contagens por fonte e categoria e as condições de licença estão na [auditoria de publicação](MOTION-AUDITORIA-PUBLICACAO.md). A projeção é uma candidata à publicação. A publicação em produção e o aceite piloto continuam pendentes.
 
 ## Contratos
 
-- `GET /api/motion/catalog` entrega o índice sem parâmetros. `GET /api/motion/catalog/:id` entrega o detalhe. Ambos exigem sessão.
-- `GET /api/motion/inventory` lista pendências e repetidos por origem e motivo.
-- `GET /api/motion/credits` entrega os avisos distribuídos com o release. Os detalhes de cada recurso mostram a origem e a revisão quando há repositório público.
-- `POST /api/motion/uploads` recebe um arquivo por formulário, inspeciona os bytes e grava em bucket privado exclusivo. Mutações exigem CSRF.
-- `POST /api/motion/jobs` recebe `selection` e `assets`, além de `Idempotency-Key`. A seleção usa versão, proporção 9:16, motor visual e itens ordenados. `assets` associa caminhos portáveis `midia/…` a IDs de upload pertencentes ao usuário.
-- `GET /api/motion/jobs` e `GET /api/motion/jobs/:id` consultam os jobs do usuário. `POST /api/motion/jobs/:id/cancel` solicita cancelamento e `POST /api/motion/jobs/:id/retry` cria nova tentativa com chave de idempotência.
-- `GET /api/motion/jobs/:id/download` entrega MP4 privado. Quando há palavras finais, `?format=srt` e `?format=vtt` entregam as legendas.
+- `GET /api/motion/catalog` e `GET /api/motion/catalog/:id` exigem sessão e entregam apenas a projeção autorizada. `/api/motion/inventory`, `/api/motion/credits` e `/api/motion/publication` expõem inventário, avisos e decisões.
+- `POST /api/motion/uploads` inspeciona o arquivo e grava no bucket privado. Mutações exigem CSRF.
+- `POST /api/motion/jobs` recebe `selection`, `assets` e `Idempotency-Key`. `assets` associa caminhos relativos `midia/…` a uploads da conta. A seleção aceita 9:16 e mídia já editada. Os tempos das palavras devem corresponder à mídia final.
+- `GET /api/motion/jobs` e `GET /api/motion/jobs/:id` consultam jobs próprios. Cancelamento e repetição usam os respectivos endpoints `cancel` e `retry`. O download privado aceita MP4, SRT e VTT quando houver legendas.
 
-Os prompts Codex e Claude e o JSON usam a mesma serialização. O ZIP inclui `proximo-video.json` e `midia/`. O rascunho e os favoritos ficam no navegador com chaves próprias. Arquivos locais ficam no IndexedDB. Recursos de outra proporção podem ser consultados na galeria, mas a composição desta versão aceita 9:16.
+O ZIP contém `proximo-video.json` e os arquivos em `midia/`. Favoritos e rascunho usam armazenamento local. Mídia local usa IndexedDB. A skill canônica valida e prepara a mesma seleção. O mapa de cortes da evidência local registra duas remoções de silêncio e um trecho acelerado. O fluxo web recebe mídia já editada.
 
-## Arquivos e prévia
+## Release e reprodução
 
-`apps/design-system/scripts/export-motion-release.mjs <pasta-motion-studio>` gera o release a partir do catálogo local fixado. O manifesto inclui arquivos, prévia adaptada e posters derivados. `scripts/verify-motion-release.mjs` confere hashes e referências. O gerador de posters lê a galeria local por `file://`, sem servidor.
+O manifesto fixa hashes dos arquivos. `scripts/export-motion-release.mjs <pasta-motion-studio>` gera a release a partir da skill fixada. O exportador inclui fontes verificadas, avisos e o runtime GSAP local. Os arquivos de fontes e avisos conservam seus bytes de origem. A versão pública é criada por `scripts/stage-motion-public.mjs <diretório-novo>`. A API confere o hash do catálogo e a lista auditada. O worker confere a auditoria de cada release. Em futuras releases, arquive a auditoria anterior em `motion-publication-audits/<releaseId>.json` e conserve os arquivos enquanto houver jobs ou retenção aplicável.
 
-O Nginx do Design serve posters versionados em `/motion-assets/` com cache imutável e 404 para arquivos ausentes. O runtime é servido pelo serviço `design-motion-preview` em origem separada. O host previsto é `motion-preview.rotadeataque.com.br`. A rota exige DNS e túnel configurados. O Nginx de prévia limita arquivos à árvore `library`, aplica CSP e aceita frames apenas do Design e do próprio host. As mensagens verificam origem, janela e sessão. Os frames nativos verificam também o ID.
+[Proveniência](../apps/design-system/motion-source-provenance.json) registra os hashes do catálogo, da skill 1.4.0, dos manifestos e do ZIP do plugin. O catálogo e o `SKILL.md` foram comparados com o pacote. `node scripts/verify-motion-source.mjs <pasta-da-skill>` repete a comparação com a pasta canônica. A projeção web e a API expõem `releaseId`, `version` e o SHA do catálogo canônico. O worker verifica o mesmo SHA na auditoria.
 
-## Jobs e armazenamento
+Na pasta `apps/design-system`, execute os comandos abaixo. A instalação usa os lockfiles distribuídos na release.
 
-O serviço `design-motion-worker` usa a imagem `rota-design-motion`, Chromium, FFmpeg e as versões fixadas pelo lockfile do release. A migration `0034_motion_library.sql` cria `motion_assets`, `motion_jobs` e `motion_job_assets` no schema configurado. A API verifica titularidade, hashes e tipos. O worker valida o release, prepara o projeto, renderiza e confere o MP4 com FFprobe. Ele mistura SFX e narração por ordem e pode gerar legendas a partir dos tempos recebidos. Cortes e mudanças de velocidade ficam fora desta versão.
+```text
+node scripts/verify-motion-release.mjs
+cd motion-release/<releaseId>
+npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+cd engines/remotion
+npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+```
 
-A fila limita dez jobs ativos no total e três por usuário. A duração máxima é 120 segundos, com até 40 recursos e 256 MiB de mídias por job. Cada arquivo aceita até 64 MiB. O worker processa um job por vez, mantém lease e recupera interrupções até duas tentativas. O prazo de execução é 20 minutos. Cancelamento encerra o grupo do processo filho. Resultados e mídias ligadas a jobs ficam por 30 dias. Uploads sem vínculo expiram em sete dias. A limpeza roda a cada hora enquanto o worker está habilitado.
+De volta a `apps/design-system`, execute `node scripts/test-motion-portability.mjs`. O teste prepara seleções dos dois motores sem executar Remotion. Firecrawl e yt-dlp são opcionais para pesquisa e referências, fora do render.
 
-O bucket `S3_BUCKET_MOTION` deve existir, ser privado e distinto dos buckets já usados pelo Design e pelo Prospector. O serviço precisa ler a política do bucket. A aplicação rejeita permissões públicas explícitas. A verificação de ACL e das regras de rede do ambiente permanece a cargo do operador. O Chromium recebe um proxy de bloqueio para destinos externos. A política de saída de rede do contêiner ainda precisa ser validada no host.
+Para guardar exemplos com mídia própria, execute `node scripts/prepare-motion-examples.mjs <diretório-de-saída> <imagem-png>`. O comando salva JSONs e projetos preparados. O exemplo Remotion usa o item retido `rve-slide-text` para conferir o contrato local. Nenhum item Remotion está liberado na projeção pública atual. A publicação exige revisar os direitos por item e confirmar a licença do serviço.
 
-## Liberação e recuperação
+`node scripts/test-motion-preview-file.mjs <diretório-de-evidências>` verifica cenas por `file://`, com rede externa bloqueada. Para testar a projeção, informe seu diretório em `MOTION_TEST_STAGE`. `node scripts/verify-motion-public.mjs <diretório-da-projeção>` confere IDs, posters, hashes e streams dos SFX. `node scripts/render-motion-evidence.mjs <runtime> <diretório-de-evidências>` produz MP4s locais por captura de quadros e FFmpeg. Esse método não comprova execução do worker ou do motor Remotion no serviço.
 
-### Revisão de direitos
+`node scripts/verify-motion-evidence.mjs <diretório-de-renders>` mede os tempos na fala bruta e editada, confere SRT e VTT, streams e presença do SFX no MP4. `node scripts/test-motion-ui-file.mjs <diretório-de-evidências>` executa a interface no Edge com API simulada e dois tamanhos de tela. O teste não abre uma conta piloto nem inicia servidor.
 
-O inventário registra as licenças declaradas nas revisões de [AI Video Library](https://github.com/Aaryan6/ai-video-library), [HyperFrames](https://github.com/heygen-com/hyperframes/blob/main/LICENSE), [Hyper Motion](https://github.com/breslavsky/hyper-motion) e [React Video Editor](https://github.com/reactvideoeditor/remotion-templates). A declaração de origem exige conferência adicional dos arquivos de mídia, fontes e dependências antes da hospedagem pública. Os avisos seguem no release.
+`node scripts/test-motion-audio-file.mjs <diretório-de-evidências>` verifica a reprodução sob demanda dos SFX no Edge. Para conferir os quatro momentos de cada template, use `MOTION_TEMPLATE_ONLY=1` e `MOTION_BROWSER_CHANNEL=msedge` com o teste de prévia. Os templates HyperFrames já desenham as palavras da narração. O worker conserva SRT e VTT sem desenhar uma segunda legenda sobre esses templates.
 
-As condições de [GSAP](https://gsap.com/community/standard-license/) e de [Remotion para sistemas de design](https://www.remotion.dev/docs/design-systems) devem ser verificadas para o uso efetivo do serviço. A [licença de execução Remotion](https://www.remotion.dev/docs/license/mcp) pode exigir chave privada conforme o enquadramento. A confirmação jurídica e operacional permanece pendente.
+`node scripts/render-motion-ui-roundtrip.mjs <zip-da-interface> <json-da-interface> <diretório-de-saída>` reabre o ZIP, compara a seleção com o JSON, valida e prepara o projeto pela skill e renderiza a seleção HyperFrames por captura local de quadros e FFmpeg. O exemplo exige uma seleção sem narração. O teste completo do Design exclui `motion-release`, arquivos públicos gerados e `node_modules` aninhados da descoberta do Vitest, evitando executar testes internos dos runtimes distribuídos.
 
-1. Revisar direitos de hospedagem de posters, fontes, scripts, GSAP e fontes de terceiros. Confirmar a licença Remotion para execução em serviço antes de habilitá-lo.
-2. Conferir DNS, túnel, bucket privado, capacidade de disco e memória e política de rede. A medição de 27/12/2026 encontrou quatro CPUs e cerca de 7,5 GiB disponíveis no WSL compartilhado. O worker proposto limita um CPU e 3 GiB, com temporários limitados pela memória do contêiner. O ensaio de carga continua pendente.
-3. Seguir o fluxo de release em [DEPLOY.md](../deploy/DEPLOY.md). `MOTION_PREVIEW_ENABLED` libera a origem de prévia. `MOTION_RENDER_ENABLED` libera uploads e jobs. `MOTION_REMOTION_LICENSE_CONFIRMED` libera Remotion após revisão. As três flags começam em `false`. `MOTION_AUDIENCE=pilot` restringe a API aos IDs de sessão em `MOTION_ACCESS_USER_IDS`, separados por vírgula. Sem IDs, o acesso fica fechado. Após o aceite, `MOTION_AUDIENCE=all` libera a área às contas autenticadas.
-4. Liberar primeiro para a equipe, conferir prévias e exportações, depois testar um job HyperFrames com mídia e SFX. Testar Remotion após a licença. Conferir cancelamento, repetição, reinício, isolamento entre usuários e download. Liberar para os usuários autorizados após o aceite.
-5. Em falha de render, desligar a submissão e preservar os jobs para diagnóstico. Para reverter a release, seguir o runbook de deploy e manter o schema aditivo. Releases usados por jobs ativos devem permanecer no artefato até o fim da retenção.
+As imagens de API e worker recebem uma cópia reduzida da release, criada por `scripts/stage-motion-runtime.mjs <diretório-novo>`. O catálogo completo permanece como metadado de auditoria. Arquivos de recursos retidos ficam fora desse runtime. `scripts/verify-motion-runtime.mjs <diretório>` valida seleções autorizadas e confere o preparo de uma cena nativa e de um template. A imagem web recebe apenas a projeção pública. O build das imagens ainda exige a janela autorizada.
 
-O login por senha compartilhada usa o mesmo ID de operador para suas sessões. Nesse modo, a lista piloto não distingue pessoas que compartilham a senha. A origem estática de prévia é pública quando habilitada e exige revisão dos arquivos antes da liberação.
+## Serviços e gates
 
-## Evidências locais
+O Design serve posters versionados com cache imutável. A origem de prévia prevista é `motion-preview.rotadeataque.com.br`. O serviço separado restringe arquivos e aplica CSP. A origem de prévia é pública quando ligada. A confirmação operacional de GSAP é exigida antes de liberar prévias e render. A licença Remotion para execução no serviço permanece pendente.
 
-Em 27/12/2026, o Design publicado respondeu com a release `285b57003b05e3b0c44298fc`. Os endpoints de saúde de Design e Prospector responderam. No Edge autenticado, o editor e a biblioteca estática abriram, com 50 modelos, e o retorno ao editor funcionou. A nova interface ainda não foi verificada no navegador em ambiente autorizado. Não houve publicação, render produtivo ou teste de carga.
+`MOTION_PREVIEW_ENABLED`, `MOTION_RENDER_ENABLED`, `MOTION_GSAP_CONFIRMED` e `MOTION_REMOTION_LICENSE_CONFIRMED` começam desligadas. `MOTION_AUDIENCE=pilot` restringe a API a `MOTION_ACCESS_USER_IDS`. Sem IDs, o acesso fica fechado. O login com senha compartilhada pode produzir o mesmo ID para várias sessões e exige atenção no teste de isolamento.
 
-Na cópia local, a suíte Vitest do Design passou com 172 testes e um teste ignorado. TypeScript e ESLint passaram nos arquivos novos. A verificação do catálogo conferiu 558 IDs e 518 posters. Os 2.397 arquivos do manifesto também tiveram seus hashes conferidos no commit. O preparo de seleções HyperFrames e Remotion com SFX passou. A renderização real dos dois motores segue pendente de ensaio no ambiente autorizado.
+A migração aditiva `0034_motion_library.sql` cria as tabelas Motion. O worker requer Chromium, FFmpeg, fontes e bucket privado exclusivo em `S3_BUCKET_MOTION`. Configure uma conta de serviço restrita ao bucket por `S3_MOTION_ACCESS_KEY_ID` e `S3_MOTION_SECRET_ACCESS_KEY`, com permissão para consultar a política. A aplicação rejeita a chave compartilhada do Design. A fila limita dez jobs ativos, três por usuário, 120 segundos, 40 recursos e 256 MiB por job. Cada upload aceita até 64 MiB. O worker usa lease, recuperação de interrupções e limpeza periódica. Jobs e mídias vinculadas ficam por 30 dias, uploads sem vínculo por sete dias.
+
+Com o bucket configurado, a limpeza periódica continua quando o render é desligado. Uma falha de armazenamento durante a remoção pode deixar arquivos sem vínculo. A operação deve conferir esses arquivos e a política de expiração do bucket no aceite.
+
+Antes da publicação, confirme licença GSAP, bucket e política privada, DNS, TLS, túnel, capacidade e janela autorizada. Para Remotion, confirme separadamente o direito de execução no serviço. Use o runbook [DEPLOY.md](../deploy/DEPLOY.md). Em falha, desligue novas submissões e preserve jobs e schema aditivo ao retornar à release anterior. O aceite exige sessão piloto, teste entre contas, upload e download privados, render web completo, cancelamento, retomada e limpeza. A ampliação da audiência depende do aceite e de autorização.

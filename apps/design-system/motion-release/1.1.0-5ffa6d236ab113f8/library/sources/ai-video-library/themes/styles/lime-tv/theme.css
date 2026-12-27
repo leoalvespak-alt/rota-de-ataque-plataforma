@@ -1,0 +1,126 @@
+/* Lime TV — shared design tokens, fonts, and reusable UI primitives */
+@font-face {
+  font-family: "LtPop";
+  src: url("../../../assets/fonts/poppins-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "LtPop";
+  src: url("../../../assets/fonts/poppins-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "LtPix";
+  src: url("../../../assets/fonts/Jersey10.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "LtMono";
+  src: url("../../../assets/fonts/courier-prime-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --lt-lime: #d3f528;
+  --lt-lime-hi: #e6ff52;
+  --lt-lime-mid: #cdf222;
+  --lt-lime-lo: #a9cf0d;
+  --lt-ink: #0c0f07;
+  --lt-bg-dark: #0b0e08;
+  --lt-mint: #e2fae6;
+  --lt-muted: #54695b;
+  --lt-white: #ffffff;
+  --lt-font-sans: "LtPop", system-ui, sans-serif;
+  --lt-font-pix: "LtPix", monospace;
+  --lt-font-mono: "LtMono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: var(--lt-bg-dark); overflow: hidden; }
+
+.lt-stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--lt-bg-dark);
+  font-family: var(--lt-font-sans);
+  font-weight: 800;
+  color: var(--lt-ink);
+}
+
+.lt-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+}
+
+.lt-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lt-vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 50% 42%, transparent 62%, rgba(0, 0, 0, 0.34));
+}
+
+.lt-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-size: 480px 480px;
+}
+
+/* Mint-cream word-by-word caption card */
+.lt-cap {
+  position: absolute;
+  left: 110px;
+  top: 1232px;
+  width: 860px;
+  display: flex;
+  justify-content: center;
+}
+.lt-cap-box {
+  background: var(--lt-mint);
+  border-radius: 30px;
+  padding: 14px 26px 13px;
+  text-align: center;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+  font-family: var(--lt-font-sans);
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 70px;
+  letter-spacing: -1.1px;
+  white-space: nowrap;
+  color: var(--lt-ink);
+}
+.lt-cap-line { height: 70px; }
+.lt-word {
+  display: inline-block;
+  margin: 0 7px;
+  color: var(--lt-muted);
+}
+.lt-kw {
+  border-radius: 14px;
+  padding: 0 14px;
+  line-height: 64px;
+}

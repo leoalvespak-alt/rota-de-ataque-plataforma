@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Parcel field lights up from the centre</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+#fade { position: absolute; inset: 0; background: linear-gradient(180deg, #030303 32%, transparent 48%, transparent 88%, rgba(0,0,0,.6)); }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-parcel-field" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+<div class="mg-black"></div><svg id="f" class="mg-layer" viewBox="0 0 1080 1920"></svg><div id="fade"></div><div id="cap" class="mg-layer"></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.2, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { rows: [[["THOUSANDS", "c", 0.1]], MG.row([["of", "g", 0.45], ["orders", "sy", 0.55]], { dy: -30 })], size: 6, cell: 112 };
+  const NS = "http://www.w3.org/2000/svg", a = CONFIG.cell, n = CONFIG.size, wrap = document.createElementNS(NS, "g"), g = document.createElementNS(NS, "g");
+  wrap.setAttribute("transform", "translate(540 1300)"); wrap.appendChild(g); $("#f").appendChild(wrap);
+  let seed = 4; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cells = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) cells.push([i, j]);
+  cells.sort((p, q) => p[0] + p[1] - q[0] - q[1] || p[0] - q[0]);                       // back to front
+  const D = { t: ["#2c2c30", "#fffbf2"], l: ["#1b1b1e", "#bcb8b0"], r: ["#111113", "#7a7771"], y: ["#4a442e", "#FFCD30"], z: ["#35301f", "#b8932a"] };   // unlit, lit
+  cells.forEach(([i, j]) => {
+    const X = (i - j) * a, Y = (i + j) * a * 0.56, h = a * (0.55 + 0.7 * rnd()), x = a * 0.74, y = a * 0.42, d = Math.hypot(i, j); if (Math.abs(X) > 780) return;
+    const e = document.createElementNS(NS, "g"), P = (k, s) => `<path data-k="${k}" d="${s}" fill="${D[k][0]}"/>`, u = 0.63, v = 0.37;
+    e.innerHTML = P("t", `M${X} ${Y - y - h}L${X + x} ${Y - h}L${X} ${Y + y - h}L${X - x} ${Y - h}Z`) + P("l", `M${X - x} ${Y - h}L${X} ${Y + y - h}V${Y + y}L${X - x} ${Y}Z`) + P("r", `M${X + x} ${Y - h}L${X} ${Y + y - h}V${Y + y}L${X + x} ${Y}Z`)
+      + P("y", `M${X - x * u} ${Y - y * v - h}L${X - x * v} ${Y - y * u - h}L${X + x * u} ${Y + y * v - h}L${X + x * v} ${Y + y * u - h}Z`) + P("z", `M${X + x * u} ${Y + y * v - h}L${X + x * v} ${Y + y * u - h}v${h * 0.34}L${X + x * u} ${Y + y * v - h * 0.66}Z`);
+    g.appendChild(e);
+    tl.fromTo(e, { y: -170, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, d * 0.09);
+    Object.keys(D).forEach((k) => tl.to(e.querySelector(`[data-k=${k}]`), { fill: D[k][1], duration: 0.3 }, 0.12 + d * 0.19));
+  });
+  tl.fromTo(g, { scale: 2.1, svgOrigin: "0 0" }, { scale: 1.05, duration: 2.4, ease: "power3.out" }, 0);
+  MG.lockup(tl, "#cap", CONFIG.rows, { top: 210 });
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-parcel-field"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

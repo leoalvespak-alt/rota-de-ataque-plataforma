@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Gaze — Orbiting Red Eyes</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-gaze/theme.css" />
+<style>
+  .orb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #ff221e 0%, #f20c0c 58%, #d80404 90%, #a80000 100%);
+    box-shadow: 0 0 42px 15px rgba(255, 16, 16, 0.68), 0 0 102px 39px rgba(215, 6, 6, 0.44);
+    overflow: hidden;
+  }
+  .pupil {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    margin-left: -21px;
+    margin-top: -21px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #8a0606 0%, #aa0909 70%, rgba(180, 10, 10, 0.35) 100%);
+    filter: blur(1.8px);
+  }
+  #fig-wrap { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  #subject-img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: contain; display: none; }
+</style>
+</head>
+<body>
+<div id="stage" class="crg-stage" data-composition-id="crg-orbiting-red-eyes" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="crg-leather"></div>
+  <div id="bloom" class="crg-red-bloom"></div>
+
+  <div id="o1" class="orb"><div class="pupil" style="transform:translate(16px,21px)"></div></div>
+  <div id="o2" class="orb"><div class="pupil" style="transform:translate(21px,15px)"></div></div>
+  <div id="o3" class="orb"><div class="pupil" style="transform:translate(22px,9px)"></div></div>
+  <div id="o4" class="orb"><div class="pupil" style="transform:translate(-16px,21px)"></div></div>
+  <div id="o5" class="orb"><div class="pupil" style="transform:translate(-21px,15px)"></div></div>
+  <div id="o6" class="orb"><div class="pupil" style="transform:translate(-22px,9px)"></div></div>
+
+  <!-- Pure-SVG hooded dark-suit silhouette (override with CONFIG.subjectSrc for a transparent cutout) -->
+  <div id="fig-wrap">
+    <svg id="fig-neu" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">
+      <defs>
+        <linearGradient id="h-n" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0%" stop-color="#606369"/><stop offset="46%" stop-color="#35373c"/><stop offset="100%" stop-color="#17181b"/></linearGradient>
+        <linearGradient id="s-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#282a2e"/><stop offset="65%" stop-color="#0f1012"/><stop offset="100%" stop-color="#050506"/></linearGradient>
+        <linearGradient id="sh-n" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5d6066"/><stop offset="70%" stop-color="#222327"/><stop offset="100%" stop-color="#09090a"/></linearGradient>
+      </defs>
+      <path d="M228 1920 L204 1660 L183 1510 L214 1280 L246 1125 L278 1094 L420 1038 L460 1018 L620 1018 L660 1038 L802 1094 L834 1125 L866 1280 L897 1510 L876 1660 L852 1920 Z" fill="url(#s-n)"/>
+      <path d="M446 1020 L540 1200 L634 1020 L612 1920 L468 1920 Z" fill="url(#sh-n)"/>
+      <path d="M446 1020 L504 1124 L444 1208 L402 1084 Z M634 1020 L576 1124 L636 1208 L678 1084 Z" fill="#17181b"/>
+      <path d="M540 676 C618 676 684 748 684 854 C684 942 642 1004 598 1036 C568 1058 552 1096 540 1128 C528 1096 512 1058 482 1036 C438 1004 396 942 396 854 C396 748 462 676 540 676 Z" fill="url(#h-n)"/>
+      <path d="M540 676 L540 1128" stroke="#858992" stroke-width="4" opacity=".45"/>
+      <circle cx="482" cy="842" r="44" fill="#0d0e10" stroke="#767a82" stroke-width="9"/>
+      <circle cx="598" cy="842" r="44" fill="#0d0e10" stroke="#53565c" stroke-width="9"/>
+    </svg>
+    <svg id="fig-lit" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">
+      <defs>
+        <linearGradient id="h-r" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0%" stop-color="#8c4242"/><stop offset="46%" stop-color="#5a2425"/><stop offset="100%" stop-color="#2a0e10"/></linearGradient>
+        <linearGradient id="s-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#452223"/><stop offset="55%" stop-color="#1a0b0c"/><stop offset="100%" stop-color="#050404"/></linearGradient>
+        <linearGradient id="sh-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9e7472"/><stop offset="65%" stop-color="#3c2626"/><stop offset="100%" stop-color="#0b0606"/></linearGradient>
+      </defs>
+      <path d="M228 1920 L204 1660 L183 1510 L214 1280 L246 1125 L278 1094 L420 1038 L460 1018 L620 1018 L660 1038 L802 1094 L834 1125 L866 1280 L897 1510 L876 1660 L852 1920 Z" fill="url(#s-r)"/>
+      <path d="M446 1020 L540 1200 L634 1020 L612 1920 L468 1920 Z" fill="url(#sh-r)"/>
+      <path d="M446 1020 L504 1124 L444 1208 L402 1084 Z M634 1020 L576 1124 L636 1208 L678 1084 Z" fill="#2c1213"/>
+      <path d="M540 676 C618 676 684 748 684 854 C684 942 642 1004 598 1036 C568 1058 552 1096 540 1128 C528 1096 512 1058 482 1036 C438 1004 396 942 396 854 C396 748 462 676 540 676 Z" fill="url(#h-r)"/>
+      <path d="M540 676 L540 1128" stroke="#c86b6a" stroke-width="4" opacity=".55"/>
+      <circle cx="482" cy="842" r="44" fill="#180506" stroke="#b95c5c" stroke-width="9"/>
+      <circle cx="598" cy="842" r="44" fill="#180506" stroke="#853c3d" stroke-width="9"/>
+    </svg>
+    <img id="subject-img" alt="" />
+  </div>
+  <div class="crg-vignette-bottom"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    subjectSrc: null,    // optional: path to your own transparent 1080x1920 subject cutout
+  };
+
+  if (CONFIG.subjectSrc) {
+    document.getElementById("fig-neu").style.display = "none";
+    document.getElementById("fig-lit").style.display = "none";
+    const img = document.getElementById("subject-img");
+    img.src = CONFIG.subjectSrc;
+    img.style.display = "block";
+  }
+
+  const orbs = [
+    { id: "#o1", x0: -30, y0: -180, xm: 160, ym: 147, x1: 320, y1: 440 },
+    { id: "#o2", x0: -142, y0: 315, xm: 68, ym: 498, x1: 220, y1: 699 },
+    { id: "#o3", x0: -142, y0: 390, xm: 54, ym: 670, x1: 208, y1: 972 },
+    { id: "#o4", x0: 858, y0: -180, xm: 776, ym: 135, x1: 712, y1: 418 },
+    { id: "#o5", x0: 1148, y0: 398, xm: 975, ym: 512, x1: 914, y1: 620 },
+    { id: "#o6", x0: 1215, y0: 660, xm: 1047, ym: 816, x1: 902, y1: 969 },
+  ];
+
+  gsap.set("#bloom", { opacity: 0 });
+  gsap.set("#fig-lit", { opacity: 0 });
+  orbs.forEach(o => gsap.set(o.id, { x: o.x0, y: o.y0, opacity: 0, filter: "blur(7px)" }));
+
+  const tl = gsap.timeline({ paused: true });
+
+  tl.to("#bloom", { opacity: 1, duration: 1.5, ease: "power2.out" }, 0.35);
+  orbs.forEach(o => {
+    tl.set(o.id, { opacity: 1 }, 0.45);
+    tl.to(o.id, { x: o.xm, y: o.ym, duration: 0.46, ease: "none" }, 0.45);
+    tl.to(o.id, { x: o.x1, y: o.y1, duration: 1.0, ease: "power2.out" }, 0.91);
+    tl.to(o.id, { filter: "blur(1.2px)", duration: 0.9, ease: "power2.out" }, 0.45);
+  });
+
+  tl.fromTo("#fig-wrap", { y: 890 }, { y: 0, duration: 1.85, ease: "power3.inOut" }, 0.05);
+  if (!CONFIG.subjectSrc) {
+    tl.to("#fig-lit", { opacity: 1, duration: 1.1, ease: "power1.inOut" }, 0.72);
+  }
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["crg-orbiting-red-eyes"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

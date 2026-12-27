@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Mint-Cream Word-by-Word Pill Card</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/lime-tv/theme.css" />
+<style>
+#room { z-index: 0; }
+.cap-wrap { position: absolute; left: 110px; top: 1232px; width: 860px; display: flex; justify-content: center; z-index: 3; opacity: 0; }
+.lt-kw { padding: 0 16px; border-radius: 14px; }
+#vig { z-index: 4; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lime-mint-pill" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <img id="room" class="lt-photo" src="../../themes/styles/lime-tv/assets/presenter-a-full.webp" alt="" />
+  <div id="caps"></div>
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    y: 1232,
+    groups: [
+      {
+        start: 0.12, end: 1.68,
+        lines: [
+          [{ text: "Only", kw: false, at: 0.22 }, { text: "ten", kw: true, at: 0.44 }, { text: "people", kw: false, at: 0.68 }],
+          [{ text: "even", kw: false, at: 0.94 }, { text: "noticed", kw: true, at: 1.18 }, { text: "this.", kw: false, at: 1.44 }]
+        ]
+      },
+      {
+        start: 1.76, end: 3.35,
+        lines: [
+          [{ text: "Now", kw: false, at: 1.84 }, { text: "everyone", kw: true, at: 2.08 }],
+          [{ text: "wants", kw: false, at: 2.38 }, { text: "the", kw: false, at: 2.58 }, { text: "playbook.", kw: true, at: 2.80 }]
+        ]
+      }
+    ]
+  };
+
+  const capsEl = document.getElementById("caps");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#room", { scale: 1.0 }, { scale: 1.05, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+
+  CONFIG.groups.forEach((g, gi) => {
+    const wrap = document.createElement("div");
+    wrap.className = "cap-wrap";
+    wrap.id = "cg" + gi;
+    wrap.style.top = CONFIG.y + "px";
+    const box = document.createElement("div");
+    box.className = "lt-cap-box";
+    const words = [];
+
+    g.lines.forEach((line, li) => {
+      const row = document.createElement("div");
+      row.className = "lt-cap-line";
+      line.forEach((w, wi) => {
+        const sp = document.createElement("span");
+        const id = `cw_${gi}_${li}_${wi}`;
+        sp.id = id;
+        sp.className = w.kw ? "lt-word lt-kw" : "lt-word";
+        sp.textContent = w.text;
+        row.appendChild(sp);
+        words.push({ id, at: w.at, kw: w.kw });
+      });
+      box.appendChild(row);
+    });
+    wrap.appendChild(box);
+    capsEl.appendChild(wrap);
+
+    tl.fromTo("#cg" + gi, { y: 56, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.22, ease: "back.out(1.4)" }, g.start);
+    words.forEach(({ id, at, kw }) => {
+      tl.set("#" + id, kw ? { backgroundColor: "#0c0f07", color: "#d3f528" } : { color: "#0c0f07" }, at);
+      if (kw) tl.fromTo("#" + id, { scale: 0.84 }, { scale: 1, duration: 0.26, ease: "back.out(2.6)" }, at);
+      else tl.fromTo("#" + id, { y: 9 }, { y: 0, duration: 0.16, ease: "power3.out" }, at);
+    });
+    if (gi < CONFIG.groups.length - 1) {
+      tl.to("#cg" + gi, { opacity: 0, y: -16, duration: 0.12, ease: "power2.in" }, g.end - 0.06);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["lime-mint-pill"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

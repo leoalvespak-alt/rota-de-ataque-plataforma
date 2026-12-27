@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Dual-mode word-synced captions</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="redline-dual-mode" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div id="speaker" style="position:absolute;inset:0">
+    <div class="rl-room" data-rl-bg="a"></div>
+    <img class="rl-subject" data-rl-fg="a" alt="" />
+    <div class="rl-cs"></div>
+  </div>
+  <div id="deskMode" style="position:absolute;inset:0;opacity:0">
+    <div class="rl-desk-fill" data-rl-desk></div>
+    <div class="rl-doc rl-doc-body" style="left:68px;top:380px;width:944px;height:860px;transform:rotate(-1.2deg)">
+      <div class="rl-eyebrow"><span>POLICY UPDATE</span><span>OCT 14, 2026</span></div>
+      <div class="rl-doc-title">New limits on core model research</div>
+      <div class="rl-doc-copy">Starting with the next flagship release, requests covering <span class="rl-mark-wrap">pretraining pipelines<i id="hl" class="rl-hl"></i></span> will automatically route to an earlier model.</div>
+      <div class="rl-doc-meta"><span>Research Policy</span><span>Section 2.1</span></div>
+    </div>
+    <img class="rl-light" data-rl-light alt="" />
+  </div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    switchAt: 1.55,
+    groups: [
+      { mode: "raw", y: 1502, end: 1.52, words: [["Right", 0.08, 0], ["after", 0.34, 0], ["they", 0.56, 0], ["posted", 0.78, 1], ["this,", 1.12, 0]] },
+      { mode: "box", y: 1446, end: 3.2, words: [["the", 1.62, 0], ["rules", 1.82, 1], ["changed", 2.12, 1], ["overnight.", 2.48, 0]] }
+    ]
+  };
+  RL.fill();
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#hl", { scaleX: 0 });
+  tl.fromTo("#speaker", { scale: 1.0 }, { scale: 1.03, duration: 1.55, ease: "sine.inOut" }, 0);
+  tl.set("#speaker", { opacity: 0 }, CONFIG.switchAt);
+  tl.set("#deskMode", { opacity: 1 }, CONFIG.switchAt);
+  tl.fromTo("#deskMode", { scale: 1.05 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, CONFIG.switchAt);
+  RL.stroke(tl, "#hl", 1.9, 0.36, "power2.inOut");
+  RL.captions(tl, "#caps", CONFIG.groups, CONFIG.duration);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["redline-dual-mode"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

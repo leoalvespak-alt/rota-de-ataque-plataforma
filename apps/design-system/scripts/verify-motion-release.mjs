@@ -19,12 +19,18 @@ for (const file of manifest.previewFiles) {
   if (!existsSync(path) || sha(path) !== file.sha256) errors.push(`Prévia: ${file.name}`)
 }
 const derived = new Map(manifest.derivedPosters.map(p => [p.id, p.sha256]))
+const audit = JSON.parse(readFileSync(join(app, 'motion-publication-audit.json'), 'utf8'))
+if (audit.releaseId !== current.releaseId) errors.push('Auditoria de outra release.')
+const allowed = new Set(audit.items.filter(i => i.decision === 'allow').map(i => i.id))
 for (const item of catalog.items) {
   if (item.renderer === 'ffmpeg') continue
   const poster = join(app, 'public/motion-assets', current.releaseId, `${item.id}.webp`)
-  if (!existsSync(poster)) { errors.push(`Poster ausente: ${item.id}`); continue }
   const expected = derived.get(item.id) ?? manifest.files.find(f => f.path === item.posterFile)?.sha256
-  if (sha(poster) !== expected) errors.push(`Poster divergente: ${item.id}`)
+  const original = item.posterFile ? join(root, item.posterFile) : join(app, 'scripts/motion-preview/posters', `${item.id}.webp`)
+  if (!existsSync(original) || sha(original) !== expected) errors.push(`Poster de origem divergente: ${item.id}`)
+  if (allowed.has(item.id)) {
+    if (!existsSync(poster) || sha(poster) !== expected) errors.push(`Poster público divergente: ${item.id}`)
+  } else if (existsSync(poster)) errors.push(`Poster pendente em public: ${item.id}`)
 }
 for (const item of catalog.items.filter(i => i.kind === 'native')) {
   const html = join(root, item.previewFile)
@@ -42,4 +48,4 @@ if (errors.length) {
   console.error(errors.slice(0, 30).join('\n'))
   console.error(`${errors.length} divergências.`)
   process.exitCode = 1
-} else console.log(`Release ${current.releaseId}: 558 IDs, 518 posters e hashes conferidos.`)
+} else console.log(`Release ${current.releaseId}: 558 IDs, 518 posters de origem e 431 posters públicos conferidos.`)
