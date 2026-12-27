@@ -1,0 +1,19 @@
+{
+  "visual": {
+    "reviewer": "",
+    "independent": false,
+    "evidence": []
+  },
+  "findings": [
+    {
+      "scene": "abertura",
+      "time": 1.2,
+      "severity": "material",
+      "status": "open",
+      "evidence": "",
+      "cause": "",
+      "change": "",
+      "retest": ""
+    }
+  ]
+}

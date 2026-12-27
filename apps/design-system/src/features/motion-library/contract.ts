@@ -23,11 +23,19 @@ export interface MotionItem {
   parameters: Record<string, MotionRule>
   posterFile?: string
   previewVerified?: boolean
+  level?: string
+  family?: string
+  style?: string
   scenes?: { id: string; label: string; duration: number }[]
 }
+export const motionAspects = ['9:16', '16:9', '4:5', '1:1'] as const
+export type MotionAspect = typeof motionAspects[number]
+export const motionDimensions = (aspect: MotionAspect) => ({
+  '9:16': [1080, 1920], '16:9': [1920, 1080], '4:5': [1080, 1350], '1:1': [1080, 1080],
+})[aspect]
 export interface MotionSelection {
   catalogVersion: string
-  aspect: '9:16'
+  aspect: MotionAspect
   renderer: 'hyperframes' | 'remotion'
   items: { id: string; order: number; params: Record<string, string | number> }[]
 }
@@ -38,9 +46,28 @@ export interface MotionCatalog {
   items: MotionItem[]
   presets: (MotionSelection & { id: string; name: string; description: string })[]
 }
-export type MotionIndexItem = Omit<MotionItem, 'parameters' | 'scenes' | 'source'> & { source: Pick<MotionItem['source'], 'label'> }
+export type MotionIndexItem = Omit<MotionItem, 'parameters' | 'scenes' | 'source'> & { source: Pick<MotionItem['source'], 'label'> & Partial<Pick<MotionItem['source'], 'license'>> }
 export type MotionIndex = Omit<MotionCatalog, 'items'> & { items: MotionIndexItem[] }
 export const normalizeMotion = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const motionTerms = [
+  ['concurso','concursos','edital','editais','banca','certame'], ['aula','aulas','explicacao','ensino','didatica'],
+  ['estudo','estudos','revisao','memorizacao','aprendizagem'], ['grafico','graficos','metricas','estatistica','dados'],
+  ['tutorial','passo','instrucao','configuracao'], ['humor','piada','sátira','meme'],
+  ['entrevista','depoimento','entrevistado'], ['divulgacao','anuncio','campanha','oferta'],
+]
+export function motionRelevance(item: MotionIndexItem, query: string): number {
+  const words = normalizeMotion(query).split(/\W+/).filter(Boolean)
+  if (!words.length) return 0
+  const title = normalizeMotion(item.name)
+  const text = normalizeMotion([item.name,item.description,item.category,item.source.label,...item.tags].join(' '))
+  return words.reduce((score, word) => {
+    if (!Number.isFinite(score)) return score
+    if (title.includes(word)) return score + 4
+    if (text.includes(word)) return score + 2
+    const group = motionTerms.find(terms => terms.some(term => normalizeMotion(term) === word))
+    return group?.some(term => text.includes(normalizeMotion(term))) ? score + 1 : Number.NEGATIVE_INFINITY
+  }, 0)
+}
 export const motionDefaults = (item: MotionItem) => Object.fromEntries(
   Object.entries(item.parameters).map(([key, rule]) => [key, rule.default]),
 )
@@ -48,8 +75,8 @@ export const isMediaRule = (rule: MotionRule) => ['media', 'audio', 'words'].inc
 
 export function validateMotion(selection: MotionSelection, catalog: MotionCatalog): string[] {
   const errors: string[] = []
-  if (![catalog.version, '1.0.0'].includes(selection.catalogVersion)) errors.push('Versão do catálogo incompatível.')
-  if (selection.aspect !== '9:16') errors.push('A composição requer 9:16.')
+  if (![catalog.version, '1.1.0', '1.0.0'].includes(selection.catalogVersion)) errors.push('Versão do catálogo incompatível.')
+  if (!motionAspects.includes(selection.aspect)) errors.push('Proporção inválida.')
   if (!['hyperframes', 'remotion'].includes(selection.renderer)) errors.push('Motor inválido.')
   if (!Array.isArray(selection.items) || !selection.items.length) return [...errors, 'Adicione um recurso visual.']
   if (selection.items.length > 40) errors.push('A seleção aceita até 40 recursos.')
@@ -88,7 +115,7 @@ export function validateMotion(selection: MotionSelection, catalog: MotionCatalo
     }
   })
   if (!visuals) errors.push('Inclua ao menos um recurso visual.')
-  if (duration > 120) errors.push('A duração total deve ser de até 120 segundos.')
+  if (duration > 1800) errors.push('A duração total deve ser de até 1800 segundos.')
   return errors
 }
 

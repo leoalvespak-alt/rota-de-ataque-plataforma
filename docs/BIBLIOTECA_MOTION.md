@@ -4,17 +4,17 @@
 
 A rota `/biblioteca/motion` oferece busca, filtros, favoritos locais, detalhes, presets, seleção ordenável, mídia própria, importação e exportação. Os prompts Codex e Claude e o download usam o mesmo JSON. `/renders/video` lista os jobs da conta. O editor de artes, o Creative Bridge e os contratos do Prospector permanecem separados.
 
-O catálogo canônico 1.1.0 conserva os 558 IDs, os 12 templates e os quatro presets. A release `1.1.0-5ffa6d236ab113f8` conserva a lista completa para auditoria e preparo. A projeção autorizada contém 471 recursos, sendo 431 visuais e 40 SFX. Outros 87 ficam fora da galeria e do runtime público até revisão. A release anterior `1.1.0-34c4935a76970e50` permanece no repositório. Seleções usam versão de catálogo, IDs e parâmetros, sem renumerar recursos.
+O catálogo de origem 1.1.0 conserva 558 IDs, 12 templates e quatro presets. A expansão 1.2.0 acrescenta 300 templates, 600 cenas e 250 sequências originais. A revisão de prévias recuperou 86 dos 87 itens antes retidos. A projeção local contém 1.707 dos 1.708 IDs. O item Remotion segue retido até a confirmação de licença do serviço. As releases 1.1.0 permanecem disponíveis para histórico e jobs anteriores. Consulte [o inventário da expansão](motion-expansao-inventario.json) para as contagens por fonte e categoria.
 
 A importação aceita seleções 1.0.0 e completa parâmetros ausentes com os padrões atuais. IDs ainda liberados continuam válidos. Um ID retido pela auditoria impede a importação e a interface informa qual recurso precisa de revisão. O arquivo de origem permanece intacto. Para mídia local, importe o ZIP com a pasta `midia/`.
 
-As decisões por item, revisões, hashes e motivos estão em [motion-publication-audit.json](../apps/design-system/motion-publication-audit.json). As contagens por fonte e categoria e as condições de licença estão na [auditoria de publicação](MOTION-AUDITORIA-PUBLICACAO.md). A projeção é uma candidata à publicação. A publicação em produção e o aceite piloto continuam pendentes.
+As decisões históricas estão em [motion-publication-audit.json](../apps/design-system/motion-publication-audit.json). A projeção expandida combina esse arquivo com [a revisão de prévias](../apps/design-system/motion-expansion/legacy-validation.json) e [os roteiros](../apps/design-system/motion-expansion/storyboards.txt). O estágio gera a auditoria efetiva da release. A [auditoria anterior](MOTION-AUDITORIA-PUBLICACAO.md) descreve a versão 1.1.0. A projeção expandida exige publicação e aceite piloto.
 
 ## Contratos
 
 - `GET /api/motion/catalog` e `GET /api/motion/catalog/:id` exigem sessão e entregam apenas a projeção autorizada. `/api/motion/inventory`, `/api/motion/credits` e `/api/motion/publication` expõem inventário, avisos e decisões.
 - `POST /api/motion/uploads` inspeciona o arquivo e grava no bucket privado. Mutações exigem CSRF.
-- `POST /api/motion/jobs` recebe `selection`, `assets` e `Idempotency-Key`. `assets` associa caminhos relativos `midia/…` a uploads da conta. A seleção aceita 9:16 e mídia já editada. Os tempos das palavras devem corresponder à mídia final.
+- `POST /api/motion/jobs` recebe `selection`, `assets` e `Idempotency-Key`. `assets` associa caminhos relativos `midia/…` a uploads da conta. A seleção aceita as proporções declaradas por cada recurso. Os novos recursos aceitam 9:16, 16:9, 4:5 e 1:1. A mídia deve estar editada. Os tempos das palavras devem corresponder à mídia final.
 - `GET /api/motion/jobs` e `GET /api/motion/jobs/:id` consultam jobs próprios. Cancelamento e repetição usam os respectivos endpoints `cancel` e `retry`. O download privado aceita MP4, SRT e VTT quando houver legendas.
 
 O ZIP contém `proximo-video.json` e os arquivos em `midia/`. Favoritos e rascunho usam armazenamento local. Mídia local usa IndexedDB. A skill canônica valida e prepara a mesma seleção. O mapa de cortes da evidência local registra duas remoções de silêncio e um trecho acelerado. O fluxo web recebe mídia já editada.
@@ -47,7 +47,41 @@ Para guardar exemplos com mídia própria, execute `node scripts/prepare-motion-
 
 `node scripts/render-motion-ui-roundtrip.mjs <zip-da-interface> <json-da-interface> <diretório-de-saída>` reabre o ZIP, compara a seleção com o JSON, valida e prepara o projeto pela skill e renderiza a seleção HyperFrames por captura local de quadros e FFmpeg. O exemplo exige uma seleção sem narração. O teste completo do Design exclui `motion-release`, arquivos públicos gerados e `node_modules` aninhados da descoberta do Vitest, evitando executar testes internos dos runtimes distribuídos.
 
-As imagens de API e worker recebem uma cópia reduzida da release, criada por `scripts/stage-motion-runtime.mjs <diretório-novo>`. O catálogo completo permanece como metadado de auditoria. Arquivos de recursos retidos ficam fora desse runtime. `scripts/verify-motion-runtime.mjs <diretório>` valida seleções autorizadas e confere o preparo de uma cena nativa e de um template. A imagem web recebe apenas a projeção pública. O build das imagens ainda exige a janela autorizada.
+As imagens de API e worker recebem uma cópia reduzida da release, criada por `scripts/stage-motion-runtime.mjs <diretório-novo>`. O catálogo completo permanece como metadado de auditoria. O CLI recusa recursos retidos. `scripts/verify-motion-runtime.mjs <diretório>` valida seleções autorizadas e confere o preparo de uma cena nativa e de um template. A imagem web recebe apenas a projeção pública. O build das imagens exige a janela autorizada.
+
+## Expansão 1.2.0
+
+Os roteiros são originais e usam dados identificados como fictícios. Cenas e sequências reaproveitam trechos dos templates, com IDs próprios. A expansão compartilha um renderizador SVG, CSS e GSAP. Os 3.000 recursos permanecem como meta. Os 1.292 ainda não catalogados exigem famílias úteis e revisão visual própria. Não foram preenchidos com variações de cor.
+
+Na raiz da aplicação, `node scripts/test-motion-expansion.mjs <pasta-de-evidências> --write-proof` verifica os recursos em Edge por `file://`. `node scripts/test-motion-legacy-review.mjs <pasta-de-evidências> --write-proof` repete a revisão dos itens antigos com rede externa bloqueada. Os arquivos de prova fixam hashes. Alterações exigem nova execução.
+
+`node scripts/test-motion-expansion-portability.mjs <release-preparada> <pasta-nova>` confere as quatro proporções, a mídia própria e a leitura das versões anteriores. `node scripts/render-motion-expansion-demos.mjs <release-preparada> <pasta-fora-do-repo>` gera os 15 exemplos locais. O render de demonstração usa quadros do navegador e FFmpeg. O áudio é um sinal sintetizado de teste. A tela demonstrativa é simulada e identificada como tal.
+
+`node scripts/export-motion-expansion-plugin.mjs <runtime-stage> <pasta-nova>` gera o pacote da skill e do plugin. A busca na conta não identificou o plugin original. Ao aplicar o pacote, preserve as regras adicionais da instalação existente. A atualização remota permanece pendente.
+
+As instruções, os modos, os scripts auxiliares e os avisos da skill 1.4.0 foram preservados a partir da pasta canônica, com o SHA registrado em `guidance-provenance.json`. `scripts/import-motion-guidance.mjs <pasta-canônica>` repete a importação após conferir esse SHA. O pacote encaminha os comandos de catálogo e render à release atual em `runtime/`. O catálogo em `library/` é uma cópia para consulta.
+
+O worker aceita até 1.800 segundos por seleção e verifica espaço temporário antes do render. `MOTION_RENDER_TIMEOUT_MS` ajusta o prazo do processo entre um minuto e duas horas. A capacidade real depende do host. Os limites de upload, fila e retenção continuam aplicáveis.
+
+### Fontes consultadas na expansão
+
+As revisões abaixo servem à pesquisa. O catálogo da release mantém as revisões próprias de cada item, registradas na auditoria efetiva. Uma fonte pesquisada não aumenta a contagem de recursos disponíveis.
+
+| Fonte | Revisão consultada | Decisão |
+|---|---|---|
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | `d37b3e291ab9106dddae2f10a08c6039fd4ab981` | Apache 2.0 no arquivo LICENSE. A expansão usa a revisão já fixada na release. |
+| [React Video Editor](https://github.com/reactvideoeditor/remotion-templates) | `6209b724798e48ff395f8df1a6fa2d26082372b5` | README declara MIT. O item Remotion segue retido pelo gate de execução do serviço. |
+| [Ali Abassi](https://github.com/ali-abassi/remotion-templates) | `6c4f6f9b08aacd73469ad4471836356931ff092b` | README distingue direitos de terceiros. Sem licença geral comprovada na raiz, apenas referência. |
+| [RenderComp Free](https://github.com/RenderComp/free-remotion-templates) | `f648980e528defb7594e24c6447055f0540f340b` | LICENSE MIT e ASSETS.md presentes. O projeto anuncia 50 templates. Nenhum foi incluído nesta expansão. Remotion tem licença própria. |
+| [Remotion Bits](https://github.com/av/remotion-bits) | `de35fda84b7b6acbe549a0b302a82ef211e8ef1e` | README declara MIT. Revisão individual de assets e dependências pendente, sem importação. |
+| [snapcn](https://github.com/snapcndev/snapcn) | Sem revisão fixada | GitHub respondeu com redirecionamento. Confirmar origem e licença antes de importar. |
+| [Locomotion](https://www.locomotion.pro/) e [RemotionUI](https://remotionui.com/) | Sites consultados, sem revisão de código | Referências de componentes. Direitos de redistribuição de cada componente ainda não comprovados. |
+
+Os itens anteriores de AI Video Library e Hyper Motion conservam suas revisões e avisos na [auditoria original](../apps/design-system/motion-publication-audit.json). Os arquivos de mídia, fontes e dependências mantêm seus avisos próprios. A licença de um template não concede automaticamente direitos sobre a execução do [Remotion](https://www.remotion.dev/license) no serviço. O responsável pela conta precisa comprovar a elegibilidade ou o contrato aplicável antes de habilitar a flag.
+
+As galerias de referência, incluindo CodePen, Motion Array, VideoHive, Pexels, Mixkit e Freesound, não entram automaticamente como assets. Cada arquivo exige verificação de licença, autoria e condições de hospedagem. Os demais endereços do plano seguem como pesquisa pendente de revisão individual.
+
+Para refazer apenas a aula longa, defina `MOTION_DEMO_ONLY=aula-longa`. Ela usa quatro capítulos de 45 segundos. `node scripts/audit-motion-expansion-demos.mjs <pasta-dos-vídeos>` confere duração, streams, volume e quadros amostrados e grava uma folha de contato. A revisão visual da folha complementa as verificações automáticas.
 
 ## Serviços e gates
 
@@ -55,7 +89,7 @@ O Design serve posters versionados com cache imutável. A origem de prévia prev
 
 `MOTION_PREVIEW_ENABLED`, `MOTION_RENDER_ENABLED`, `MOTION_GSAP_CONFIRMED` e `MOTION_REMOTION_LICENSE_CONFIRMED` começam desligadas. Em `MOTION_AUDIENCE=pilot`, cada pessoa informa um código próprio após o login. `MOTION_ACCESS_USER_IDS` lista os IDs de teste e `MOTION_PILOT_CREDENTIALS` guarda no ambiente protegido um objeto JSON que associa cada ID a um código aleatório de pelo menos 32 caracteres. A sessão Motion assinada dura oito horas e cada consulta de mídia e job usa o ID piloto. Sem configuração válida, o acesso fica fechado. Isso separa os dados mesmo quando o login do Design usa uma senha compartilhada. Remova o ID da lista para revogar o acesso.
 
-A migração aditiva `0034_motion_library.sql` cria as tabelas Motion. O worker requer Chromium, FFmpeg, fontes e bucket privado exclusivo em `S3_BUCKET_MOTION`. Configure uma conta de serviço restrita ao bucket por `S3_MOTION_ACCESS_KEY_ID` e `S3_MOTION_SECRET_ACCESS_KEY`, com permissão para consultar a política. A aplicação rejeita a chave compartilhada do Design. A fila limita dez jobs ativos, três por usuário, 120 segundos, 40 recursos e 256 MiB por job. Cada upload aceita até 64 MiB. O worker usa lease, recuperação de interrupções e limpeza periódica. Jobs e mídias vinculadas ficam por 30 dias, uploads sem vínculo por sete dias.
+A migração aditiva `0034_motion_library.sql` cria as tabelas Motion. O worker requer Chromium, FFmpeg, fontes e bucket privado exclusivo em `S3_BUCKET_MOTION`. Configure uma conta de serviço restrita ao bucket por `S3_MOTION_ACCESS_KEY_ID` e `S3_MOTION_SECRET_ACCESS_KEY`, com permissão para consultar a política. A aplicação rejeita a chave compartilhada do Design. A fila limita dez jobs ativos, três por usuário, 1.800 segundos, 40 recursos e 256 MiB por job. Cada upload aceita até 64 MiB. O worker usa lease, recuperação de interrupções e limpeza periódica. Jobs e mídias vinculadas ficam por 30 dias, uploads sem vínculo por sete dias.
 
 Com o bucket configurado, a limpeza periódica continua quando o render é desligado. Uma falha de armazenamento durante a remoção pode deixar arquivos sem vínculo. A operação deve conferir esses arquivos e a política de expiração do bucket no aceite.
 

@@ -21,7 +21,8 @@ export function motionIndex() {
     items: motionCatalog.items.map(item => ({
       id: item.id, name: item.name, category: item.category, kind: item.kind, renderer: item.renderer,
       aspects: item.aspects, duration: item.duration, description: item.description, tags: item.tags,
-      source: { label: item.source.label }, previewVerified: item.previewVerified,
+      source: { label: item.source.label, license: item.source.license }, previewVerified: item.previewVerified,
+      level: item.level, family: item.family, style: item.style,
       ...(item.renderer !== 'ffmpeg' ? { posterFile: item.posterFile ?? `generated/${item.id}.webp` } : {}),
     })),
   }

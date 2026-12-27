@@ -15,15 +15,17 @@ const out = resolve(process.argv[2] ?? '../../artifacts/motion-validation/ui-fil
 mkdirSync(out, { recursive: true })
 const ownMedia = join(out, 'midia-teste.png')
 await sharp({ create: { width: 360, height: 640, channels: 3, background: '#a03322' } }).png().toFile(ownMedia)
-const audit = JSON.parse(readFileSync(join(app, 'motion-publication-audit.json'), 'utf8'))
-const raw = JSON.parse(readFileSync(join(app, 'motion-release', audit.releaseId, 'library/catalog.json'), 'utf8'))
+const stage = process.env.MOTION_EXPANSION_RUNTIME
+const audit = JSON.parse(readFileSync(stage ? join(stage,'expansion-audit.json') : join(app, 'motion-publication-audit.json'), 'utf8'))
+const raw = JSON.parse(readFileSync(stage ? join(stage,audit.releaseId,'library/catalog.json') : join(app, 'motion-release', audit.releaseId, 'library/catalog.json'), 'utf8'))
 const allowed = new Set(audit.items.filter(i => i.decision === 'allow').map(i => i.id))
 const catalog = { ...raw, releaseId: audit.releaseId, items: raw.items.filter(i => allowed.has(i.id)),
   presets: raw.presets.filter(p => p.items.every(i => allowed.has(i.id))) }
 const index = { ...catalog, presets: catalog.presets.map(p => ({ ...p, catalogVersion: catalog.version })),
   items: catalog.items.map(i => ({ id: i.id, name: i.name, category: i.category, kind: i.kind, renderer: i.renderer,
-    aspects: i.aspects, duration: i.duration, description: i.description, tags: i.tags, source: { label: i.source.label },
-    previewVerified: i.previewVerified, ...(i.renderer !== 'ffmpeg' ? { posterFile: i.posterFile ?? `generated/${i.id}.webp` } : {}) })) }
+    aspects: i.aspects, duration: i.duration, description: i.description, tags: i.tags,
+    previewVerified: i.previewVerified, level:i.level, family:i.family, style:i.style, source:{label:i.source.label,license:i.source.license},
+    ...(i.renderer !== 'ffmpeg' ? { posterFile: i.posterFile ?? `generated/${i.id}.webp` } : {}) })) }
 const entry = `import React from 'react'; import {createRoot} from 'react-dom/client';
 import {HashRouter, Routes, Route} from 'react-router-dom';
 import {MotionLibraryView} from './src/features/motion-library/MotionLibraryView';
@@ -61,7 +63,7 @@ const installMock = async (context, preview = false) => {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => {
         if (window.__denyClipboard) throw Error('Bloqueada'); window.__clip = text
       } } })
-  }, { index, catalog, preview, assetBase: pathToFileURL(join(app, 'public/motion-assets') + '/').href })
+  }, { index, catalog, preview, assetBase: pathToFileURL((process.env.MOTION_EXPANSION_PUBLIC ? join(process.env.MOTION_EXPANSION_PUBLIC,'assets') : join(app,'public/motion-assets')) + '/').href })
 }
 try {
   for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'celular', width: 390, height: 844 }]) {
@@ -74,6 +76,19 @@ try {
     await page.locator('article').first().waitFor()
     await page.waitForFunction(() => { const image = document.querySelector('article img'); return image?.complete && image.naturalWidth > 0 })
     await page.screenshot({ path: join(out, `galeria-${viewport.name}.png`) })
+    if (viewport.name === 'desktop') {
+      for (const [label, value] of [['Nível','L5'],['Estilo','paper'],['Licença','MIT'],['Proporção','16:9']])
+        await page.getByLabel(label, { exact:true }).selectOption(value)
+      await page.waitForFunction(() => { const image = document.querySelector('article img'); return image?.complete && image.naturalWidth > 0 })
+      const expanded = catalog.items.find(item => item.expansion && item.level === 'L5' && item.style === 'paper')
+      assert.ok(expanded)
+      await page.goto(url + `#/biblioteca/motion/${expanded.id}`)
+      await page.getByRole('button', { name:'Adicionar ao próximo vídeo' }).click()
+      const next = page.getByRole('dialog', { name:'Próximo vídeo' })
+      await next.getByLabel('Proporção do vídeo').selectOption('16:9')
+      await next.getByRole('button', { name:'Limpar seleção' }).click()
+      await next.getByRole('button', { name:'Fechar' }).click()
+    }
     await page.getByLabel('Buscar recursos').fill('transicoes')
     const normalized = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     const count = catalog.items.filter(item => normalized([item.name, item.description, item.category, item.source.label, ...item.tags].join(' ')).includes('transicoes')).length
@@ -109,8 +124,11 @@ try {
     await page.waitForFunction(() => {
       const item = JSON.parse(localStorage.getItem('rota-design-motion-draft-v1') ?? '{}').items?.[0]
       return item?.params?.demo === 'Teste Motion' && item.params.accent === '#a03322' && item.params.media?.startsWith('midia/')
+    }, undefined, { timeout: 10000 }).catch(async error => {
+      console.error('Rascunho após edição:', await page.evaluate(() => localStorage.getItem('rota-design-motion-draft-v1')))
+      throw error
     })
-    for (const value of catalog.presets.map(p => p.id)) await page.getByRole('dialog').getByRole('combobox').selectOption(value)
+    for (const value of catalog.presets.map(p => p.id)) await page.getByRole('dialog').getByRole('combobox').first().selectOption(value)
     await page.getByRole('button', { name: 'Limpar seleção' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click()
     await page.goto(url + `#/biblioteca/motion/${id}`)

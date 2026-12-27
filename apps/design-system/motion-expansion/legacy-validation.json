@@ -1,0 +1,520 @@
+{
+  "items": [
+    {
+      "id": "avl-editorial-grid",
+      "previewSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "variance": 46.42
+    },
+    {
+      "id": "hm-typewriter",
+      "previewSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "variance": 80.24
+    },
+    {
+      "id": "avl-native-cap-launch-gold-hero",
+      "previewSha256": "fc3a8df3f53f94ecbfa67f404eb510fd2e66a5b58c9a794facccefd999386f18",
+      "passed": true,
+      "variance": 115.6
+    },
+    {
+      "id": "avl-native-cap-parchment-difference-script",
+      "previewSha256": "6dff2867c1d7f51ba7e0527cd3773d522657a97d00ee1f761ac0296b2de89947",
+      "passed": true,
+      "variance": 171.07
+    },
+    {
+      "id": "avl-native-anim-pl-step-badge-frame",
+      "previewSha256": "e5646df194cc89296d99cf5c504c8840d9001074b2e9c0daba1c1d9e048d0631",
+      "passed": true,
+      "variance": 175.22
+    },
+    {
+      "id": "avl-native-anim-pl-note-fan-swing",
+      "previewSha256": "274b2ca9bdd64bb3a33c9177465bca1979346f7f057f514d7b2881f429fbafc8",
+      "passed": true,
+      "variance": 177.06
+    },
+    {
+      "id": "avl-native-anim-pl-headline-match-cut",
+      "previewSha256": "f9671949ac6f697d894208d5742674eaac9954a1b04d97f0a2c2cd8766a4f7e3",
+      "passed": true,
+      "variance": 192.91
+    },
+    {
+      "id": "avl-native-theme-style-marble-grid",
+      "previewSha256": "e3290ad6a3f5052073b44234ec0e58d8fc1de1a7411af6c0f24553945eef71dc",
+      "passed": true,
+      "variance": 217.06
+    },
+    {
+      "id": "avl-native-theme-style-launch-editorial",
+      "previewSha256": "f685e7cd93449b556257c2056332ba8562b10406b24c6586dee1c58ab1222d4d",
+      "passed": true,
+      "variance": 108.11
+    },
+    {
+      "id": "avl-native-theme-style-parchment-lime",
+      "previewSha256": "907fbe9d609b99f27f2bb65fc9426503c4a4e17e000a22cf1b6fac5e0d632e24",
+      "passed": true,
+      "variance": 116.85
+    },
+    {
+      "id": "avl-native-bg-ember-sunlit-grid",
+      "previewSha256": "3f88b8923deee635f35fd813be599da11f85c343ff7aa4a14fe7bb44c27c0587",
+      "passed": true,
+      "variance": 71.43
+    },
+    {
+      "id": "avl-native-bg-halftone-sunburst",
+      "previewSha256": "f151cf07f547a5157c94923dab9098c89bdc7c5b377e2bdd5f8cf6a229a78fad",
+      "passed": true,
+      "variance": 26.07
+    },
+    {
+      "id": "avl-native-bg-lime-signal-halftone",
+      "previewSha256": "059e55b2b0066e1cc2b7211c700e8606d0115fe8a1fd4ee46ad612b395f62c0e",
+      "passed": true,
+      "variance": 47.38
+    },
+    {
+      "id": "avl-native-bg-obsidian-mosaic",
+      "previewSha256": "470d1cf81d9311cffd7c938cf1c1442bf9d9a8291bef573ab9521196296cfe6d",
+      "passed": true,
+      "variance": 34.63
+    },
+    {
+      "id": "avl-native-bg-studio-radial-vignette",
+      "previewSha256": "a49fd1f164ced32854b800403edc3e47d0e851b3f8243ed121879885e2137a93",
+      "passed": true,
+      "variance": 97.95
+    },
+    {
+      "id": "avl-native-asset-cartoon-shrugging",
+      "previewSha256": "09a8f7dfe8f41528404d69cfd096251fc46ba5e7762261d85ba6f0e5666c2afa",
+      "passed": true,
+      "variance": 139.05
+    },
+    {
+      "id": "avl-native-asset-cartoon-pointing",
+      "previewSha256": "4285f93e82cb996e2858d4461ebc8c9959dcdfb5526d287698fc765b650e3d6e",
+      "passed": true,
+      "variance": 155.37
+    },
+    {
+      "id": "avl-native-bg-studio-vignette-spotlight",
+      "previewSha256": "a7e3da7a8c8b6037ed80ec2e6fd644db7408ca2892cfb456273998bf8c4a2c73",
+      "passed": true,
+      "variance": 165.96
+    },
+    {
+      "id": "avl-native-asset-cartoon-asking",
+      "previewSha256": "fac389c4721b76c4c233cc613c4a32d6d297bf58647c96233031235cdb7f8c74",
+      "passed": true,
+      "variance": 173.88
+    },
+    {
+      "id": "avl-native-asset-cartoon-smug",
+      "previewSha256": "57c5b7fe712a76800e750a392d752b6cc40f4a274c0f60ca6ba6cf9c9468f705",
+      "passed": true,
+      "variance": 175.35
+    },
+    {
+      "id": "avl-native-asset-cartoon-laughing",
+      "previewSha256": "ca1f09529a528f67b169f70e7585c02a5c2f4a8c5570d0dbb4a1acaa635d9b2b",
+      "passed": true,
+      "variance": 182.07
+    },
+    {
+      "id": "avl-native-asset-cartoon-scolding",
+      "previewSha256": "178d924d715491295fc096eba9667608e28892b2e03a5bbe4f2a39ee0430358e",
+      "passed": true,
+      "variance": 152.39
+    },
+    {
+      "id": "avl-native-asset-cartoon-shocked",
+      "previewSha256": "5836333e28559e7f5ca4612758b1b967b21265e46b58fe8814d36d15a480f498",
+      "passed": true,
+      "variance": 176.59
+    },
+    {
+      "id": "avl-native-asset-cartoon-arms-folded",
+      "previewSha256": "3974e39bbc7e0cb915c802a43ddb1899d7eaef7d5e791c001f42fc988eb5e985",
+      "passed": true,
+      "variance": 133.29
+    },
+    {
+      "id": "avl-native-asset-cartoon-cheering",
+      "previewSha256": "6246ef9ec2f1ab0afd8cbbc90d783de29ee302f4375787b787e15eff0c6bce28",
+      "passed": true,
+      "variance": 134.2
+    },
+    {
+      "id": "avl-native-asset-cartoon-thinking",
+      "previewSha256": "47562eddf4953c0f5c23bca5358b280c4f6cc3f2be3f3f1e2ded7296072513d8",
+      "passed": true,
+      "variance": 184.54
+    },
+    {
+      "id": "avl-native-asset-cartoon-on-phone",
+      "previewSha256": "65a22ad8b671175b5a75e8ec4e8f809f4856b7b73de7832d8abdba1e030f731e",
+      "passed": true,
+      "variance": 155.51
+    },
+    {
+      "id": "avl-native-asset-cartoon-defeated",
+      "previewSha256": "701dbe2d42fde7edab14c6ce86f46cd99c15c7f8607d0781611fcecf835202e0",
+      "passed": true,
+      "variance": 163.37
+    },
+    {
+      "id": "avl-native-asset-eye",
+      "previewSha256": "918f5f733377df047b3e2e2c6c6f2d017842c337e9ffff2901b8a1ed50b870d5",
+      "passed": true,
+      "variance": 97.13
+    },
+    {
+      "id": "avl-native-asset-hand-point",
+      "previewSha256": "7d23fb01ece6a4099c1b0d123783c35934d8abb819dfc93aed05389af5790325",
+      "passed": true,
+      "variance": 106.73
+    },
+    {
+      "id": "avl-native-asset-hands-typing",
+      "previewSha256": "2c4b88f298b8c511748a6bef309a8049e9a44f2b79b548b527a88550a9e38d53",
+      "passed": true,
+      "variance": 121.68
+    },
+    {
+      "id": "avl-native-asset-planet",
+      "previewSha256": "febb240729da852fd631442751a871a545c9b521e1ff4e29f33a7e41fef60a5d",
+      "passed": true,
+      "variance": 120.89
+    },
+    {
+      "id": "hf-native-app-showcase",
+      "previewSha256": "7505c5396b7841667bdbc89d4c92dfed032853f2b6e84226ef9f7b2918d2ec36",
+      "passed": true,
+      "variance": 273.93
+    },
+    {
+      "id": "hf-native-avatar-match-cut",
+      "previewSha256": "70ca7530903b8da5252c5814c096ab99acee465b409e9258a1a065fe7371cb73",
+      "passed": true,
+      "variance": 52.35
+    },
+    {
+      "id": "hf-native-beat-freeze-cut",
+      "previewSha256": "bed0af484330bd70e4ee2d20e310a5d24464e5e32431607f8419ef46de102f81",
+      "passed": true,
+      "variance": 51.07
+    },
+    {
+      "id": "hf-native-chromatic-radial-split",
+      "previewSha256": "d37ca12a0aa8206d7d99f03ca287bbcc160badd4bd8937db5730f5673afe17d8",
+      "passed": true,
+      "variance": 156.78
+    },
+    {
+      "id": "hf-native-cinematic-zoom",
+      "previewSha256": "8b6a2706f6b370248b445ef9a74a2aab71d6c51f4f39415e026e42d31f5a2d59",
+      "passed": true,
+      "variance": 187.11
+    },
+    {
+      "id": "hf-native-cross-warp-morph",
+      "previewSha256": "667f48c095af8b7c511a008ba71eb36c4f933b28287d0855ea7a018b5a12f6e0",
+      "passed": true,
+      "variance": 152.91
+    },
+    {
+      "id": "hf-native-data-chart",
+      "previewSha256": "dd4ba24b08e7a347f925e247bbadaeea5499ea636e7a5b6719b33c034dfbd820",
+      "passed": true,
+      "variance": 304.94
+    },
+    {
+      "id": "hf-native-converge-to-mark",
+      "previewSha256": "5b96facaee07a95123901fb6b23053156fd3e91eddcefb7e2ac2cff53e83a9f6",
+      "passed": true,
+      "variance": 306.27
+    },
+    {
+      "id": "hf-native-domain-warp-dissolve",
+      "previewSha256": "47b66b538cb4d4340e474ca98231c27d5e112293feebb338dae5cc8810066710",
+      "passed": true,
+      "variance": 171.48
+    },
+    {
+      "id": "hf-native-flash-through-white",
+      "previewSha256": "94a8ccc052de088661fb322fe50712692e92782dfedd738445a1718e9e71b238",
+      "passed": true,
+      "variance": 166.72
+    },
+    {
+      "id": "hf-native-flowchart",
+      "previewSha256": "b880d0cab194bcea807a8ca2b3a3be33240ce8aee2d2d06d013362d6742e991f",
+      "passed": true,
+      "variance": 318.92
+    },
+    {
+      "id": "hf-native-flowchart-vertical",
+      "previewSha256": "3af95dfac42f7d94366a722eb70193d6b10fcb206c57c9eb56adfe9147cefb5b",
+      "passed": true,
+      "variance": 41.9
+    },
+    {
+      "id": "hf-native-glitch",
+      "previewSha256": "b907120429b8ef4b394087436e334ed431235a4372d7e619cab839d1941dd9e6",
+      "passed": true,
+      "variance": 140.29
+    },
+    {
+      "id": "hf-native-editorial-flash-overlay",
+      "previewSha256": "46c9c1d1b3ac064c38ffc632c1f6ab1a8fbdf2d81507a7af93f611615d457f89",
+      "passed": true,
+      "variance": 316.64
+    },
+    {
+      "id": "hf-native-gravitational-lens",
+      "previewSha256": "fee38b2b620d662e64871558b7e3d6fec12eaee716740c81d419d72c133d8034",
+      "passed": true,
+      "variance": 142.3
+    },
+    {
+      "id": "hf-native-light-leak",
+      "previewSha256": "decc0a3f96055d51cb98f11bcb70dc51bdb5fe553d20b8f6246752dd3db25f29",
+      "passed": true,
+      "variance": 145.74
+    },
+    {
+      "id": "hf-native-logo-outro",
+      "previewSha256": "d254cbc2f810bee9fe3d330bff6efe1e782b2909f4bce8b4cc96acd5f782b59b",
+      "passed": true,
+      "variance": 37.11
+    },
+    {
+      "id": "hf-native-macos-notification",
+      "previewSha256": "3dba6905c136cc4a9de85cb068eab9e0eb4a7761e73861ebb94d822379ebe242",
+      "passed": true,
+      "variance": 12.77
+    },
+    {
+      "id": "hf-native-reddit-post",
+      "previewSha256": "e3d69e5513176f22ac9d00d66fbad5a0a72ab727dfcdf639c6c34bd97884f377",
+      "passed": true,
+      "variance": 29.13
+    },
+    {
+      "id": "hf-native-mark-to-wordmark",
+      "previewSha256": "3a69227acc48abf41cadb5637685c701e603649aafd533523b72fe950d71b4b7",
+      "passed": true,
+      "variance": 285.45
+    },
+    {
+      "id": "hf-native-ridged-burn",
+      "previewSha256": "07f299ce7530a2c6dd389c1ece630547e7408953aaf2d298217e4770fa4453f2",
+      "passed": true,
+      "variance": 113.14
+    },
+    {
+      "id": "hf-native-ripple-waves",
+      "previewSha256": "f11c80284838fd843960d3674b0a4f1c7f321e274f97a8321865eafc8ff29bbc",
+      "passed": true,
+      "variance": 183.36
+    },
+    {
+      "id": "hf-native-spotify-card",
+      "previewSha256": "be32cfab5de83bc1a34de67bc18845b257822779c4f9ab0b8850e1bf9c955d12",
+      "passed": true,
+      "variance": 88.89
+    },
+    {
+      "id": "hf-native-sdf-iris",
+      "previewSha256": "bc4e1c437023c55dae7fe14f40a5aafaf8f673dd662013cb8b9acab1942d33e2",
+      "passed": true,
+      "variance": 180.69
+    },
+    {
+      "id": "hf-native-thermal-distortion",
+      "previewSha256": "8a3a7dd29df8d18215cb66a33625e261bbdacdccef723f33c3342a714fa9e8d9",
+      "passed": true,
+      "variance": 149.84
+    },
+    {
+      "id": "hf-native-swirl-vortex",
+      "previewSha256": "f9df3c180c4c9c9f02b1b173da0346d817ad6dd117991af0c54127f3f31bb83c",
+      "passed": true,
+      "variance": 134.36
+    },
+    {
+      "id": "hf-native-starfield",
+      "previewSha256": "07dc0a4dc89c9b70b6d1ebbb5a3cc78b96a23729d04556f3194ceeba0463f344",
+      "passed": true,
+      "variance": 14.85
+    },
+    {
+      "id": "hf-native-us-map-hex",
+      "previewSha256": "440370e88180f6d1e5c5ef0eddb1e3a5635fd83f29893ab7d5af06ede056fa47",
+      "passed": true,
+      "variance": 70.97
+    },
+    {
+      "id": "hf-native-vfx-text-cursor",
+      "previewSha256": "29be73edac06eed3d027fe61c029f5aed787ad063f835a266ea384ba9292d05e",
+      "passed": true,
+      "variance": 101.97
+    },
+    {
+      "id": "hf-native-whip-pan",
+      "previewSha256": "37ac484dffc9956dd2f1ed71ad3be502f3bf6e514069220790782a2117740858",
+      "passed": true,
+      "variance": 164.66
+    },
+    {
+      "id": "hf-native-x-post",
+      "previewSha256": "e93794572661e8fafb61d129b71cb89f80b2a7ca71cf89cb0681922af4e5c94f",
+      "passed": true,
+      "variance": 34.71
+    },
+    {
+      "id": "hf-native-yt-lcd-background",
+      "previewSha256": "3a11603252cef42fc781d5aaf2e4c9d8a8c5146e9fbe4926cfb38fd889634fb9",
+      "passed": true,
+      "variance": 280.48
+    },
+    {
+      "id": "hf-native-caption-clip-wipe",
+      "previewSha256": "671a5af7ea8f484983f2a95ee0017ec34ab22878a91c9b81435de1a56665fdcc",
+      "passed": true,
+      "variance": 23.83
+    },
+    {
+      "id": "hf-native-caption-editorial-emphasis",
+      "previewSha256": "05f07b6c19c08be7390b7e0d49c6276244d3bf8dde765e3c2a886bed9ee4677d",
+      "passed": true,
+      "variance": 38.38
+    },
+    {
+      "id": "hf-native-caption-glitch-rgb",
+      "previewSha256": "c15ece63518b8d24da084468ea6d4bed37183297518633af858efd061034b017",
+      "passed": true,
+      "variance": 48.01
+    },
+    {
+      "id": "hf-native-caption-emoji-pop",
+      "previewSha256": "dada18a83a89ed6d1e495770f63e8643acf634d8efc307b88dddbd3200bdd8bd",
+      "passed": true,
+      "variance": 48.83
+    },
+    {
+      "id": "hf-native-caption-gradient-fill",
+      "previewSha256": "df52f34ac3cbe32fa0acbe59db51d718ae53dd2665234b7299158f9be24d3de4",
+      "passed": true,
+      "variance": 48.86
+    },
+    {
+      "id": "hf-native-caption-kinetic-slam",
+      "previewSha256": "b3c814d476c55a812b0dc8bb4dd680c03be5725dd5cb3e2792024b2db4569ddf",
+      "passed": true,
+      "variance": 46.13
+    },
+    {
+      "id": "hf-native-caption-highlight",
+      "previewSha256": "409f8ececcd644ce836665bca1221dc0a353d1dbc6629e056ee956ad76dba293",
+      "passed": true,
+      "variance": 23.67
+    },
+    {
+      "id": "hf-native-caption-matrix-decode",
+      "previewSha256": "ab6476b234b9ced55dddc499257655f016810bbccbd84e3e79c36b53336a6977",
+      "passed": true,
+      "variance": 33
+    },
+    {
+      "id": "hf-native-caption-neon-glow",
+      "previewSha256": "72ae07437b59f18f7910c1413cecf11338e8c2751f80585953674873e3b650c1",
+      "passed": true,
+      "variance": 30.71
+    },
+    {
+      "id": "hf-native-caption-neon-accent",
+      "previewSha256": "ff88771b981f47b54644bb29c4aaf1ed35c113c53df7a6d7533bfd0b1e0d4226",
+      "passed": true,
+      "variance": 60.07
+    },
+    {
+      "id": "hf-native-caption-parallax-layers",
+      "previewSha256": "e6558d65a8ddbc13cd8fd1d283f069a7f7ba5313adae042b7f0b79dcc362bb9f",
+      "passed": true,
+      "variance": 34.48
+    },
+    {
+      "id": "hf-native-caption-particle-burst",
+      "previewSha256": "a2e77d5e5e258bc01830db44e228577a7ea8c8ea0474d6fc5fe3f0711df5dc1f",
+      "passed": true,
+      "variance": 23.83
+    },
+    {
+      "id": "hf-native-caption-pill-karaoke",
+      "previewSha256": "b9285fc815cfccb42d30bafcbf9520dd04b1843c323393fd1dfc7bb5a1488a19",
+      "passed": true,
+      "variance": 77.03
+    },
+    {
+      "id": "hf-native-grain-overlay",
+      "previewSha256": "71206c1a1a4bb888806e2d50273091bdb60a3f5dbeefe4352e7e3ecfb1fa0a2f",
+      "passed": true,
+      "variance": 260.01
+    },
+    {
+      "id": "hf-native-caption-weight-shift",
+      "previewSha256": "8cbbc544f0888c8751504f5bc25cdd76f0a645588bb64dbd231d2b65b0f3e3d2",
+      "passed": true,
+      "variance": 42.74
+    },
+    {
+      "id": "hf-native-variable-axis-type",
+      "previewSha256": "06feb354e327cba909e214a85abe50ae743398d72b76291036193d62096786f0",
+      "passed": true,
+      "variance": 91.04
+    },
+    {
+      "id": "hf-native-variable-font-flex",
+      "previewSha256": "35a80b9fbfbc43f17851cdee98b5503ba617b086c28b47018495de850bee22b2",
+      "passed": true,
+      "variance": 12.13
+    },
+    {
+      "id": "hf-native-caret-swap",
+      "previewSha256": "c58a44f89adebdf869358d70edd707b531acb47238c5df4b40b9081570d18d18",
+      "passed": true,
+      "variance": 4.01
+    },
+    {
+      "id": "hf-native-kinetic-center-build",
+      "previewSha256": "0edfe027cc001bd537681b22d8e0e1453fda404e50183b3a34356a1a7e0f402b",
+      "passed": true,
+      "variance": 36.69
+    },
+    {
+      "id": "hm-native-thinking-orbs",
+      "previewSha256": "361a8c7d9dca7ccb7433eb23a410c277b00c2b52478b465f7ee06a7d81fed439",
+      "passed": true,
+      "variance": 15.53
+    },
+    {
+      "id": "hm-native-camera",
+      "previewSha256": "9ee0e5fdaa7c5c3256de92ab89a4b618e8f611e2b90157e39512dde9180682a4",
+      "passed": true,
+      "variance": 269.62
+    },
+    {
+      "id": "hm-native-finish",
+      "previewSha256": "6217d6ae76cdb993a429c1e9f4586b4b6cdc6d00aa2d441ff3aff627feab5819",
+      "passed": true,
+      "variance": 103.02
+    }
+  ]
+}

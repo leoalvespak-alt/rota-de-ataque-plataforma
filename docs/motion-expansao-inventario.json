@@ -1,0 +1,334 @@
+{
+  "releaseId": "1.2.0-e42f904c2fc07328",
+  "catalogSha256": "ade9805ddcec121f32ee5c3f49b0a17b56021d2373b0ec155eb862da7ccbba57",
+  "base": 558,
+  "additions": 1150,
+  "total": 1708,
+  "allowed": 1707,
+  "pending": 1,
+  "levels": {
+    "L3": 600,
+    "L4": 250,
+    "L5": 300
+  },
+  "bySourceAndCategory": {
+    "local | Templates completos": {
+      "found": 12,
+      "allowed": 12,
+      "projected": 12,
+      "previewValidated": 12,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Ganchos visuais": {
+      "found": 80,
+      "allowed": 80,
+      "projected": 80,
+      "previewValidated": 80,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Gráficos": {
+      "found": 58,
+      "allowed": 58,
+      "projected": 58,
+      "previewValidated": 58,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Legendas": {
+      "found": 18,
+      "allowed": 18,
+      "projected": 18,
+      "previewValidated": 18,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Transições": {
+      "found": 19,
+      "allowed": 19,
+      "projected": 19,
+      "previewValidated": 19,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Fundos": {
+      "found": 25,
+      "allowed": 25,
+      "projected": 25,
+      "previewValidated": 25,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Temas": {
+      "found": 16,
+      "allowed": 16,
+      "projected": 16,
+      "previewValidated": 16,
+      "pending": 0
+    },
+    "heygen-com/hyperframes | Tipografia animada": {
+      "found": 23,
+      "allowed": 23,
+      "projected": 23,
+      "previewValidated": 23,
+      "pending": 0
+    },
+    "heygen-com/hyperframes | Gráficos": {
+      "found": 48,
+      "allowed": 48,
+      "projected": 48,
+      "previewValidated": 48,
+      "pending": 0
+    },
+    "breslavsky/hyper-motion | Tipografia animada": {
+      "found": 1,
+      "allowed": 1,
+      "projected": 1,
+      "previewValidated": 1,
+      "pending": 0
+    },
+    "reactvideoeditor/remotion-templates | Tipografia animada": {
+      "found": 1,
+      "allowed": 0,
+      "projected": 0,
+      "previewValidated": 0,
+      "pending": 1
+    },
+    "Aaryan6/ai-video-library | Efeitos sonoros": {
+      "found": 40,
+      "allowed": 40,
+      "projected": 40,
+      "previewValidated": 0,
+      "pending": 0
+    },
+    "Aaryan6/ai-video-library | Tipografia animada": {
+      "found": 12,
+      "allowed": 12,
+      "projected": 12,
+      "previewValidated": 12,
+      "pending": 0
+    },
+    "heygen-com/hyperframes | Ganchos visuais": {
+      "found": 105,
+      "allowed": 105,
+      "projected": 105,
+      "previewValidated": 105,
+      "pending": 0
+    },
+    "heygen-com/hyperframes | Transições": {
+      "found": 66,
+      "allowed": 66,
+      "projected": 66,
+      "previewValidated": 66,
+      "pending": 0
+    },
+    "heygen-com/hyperframes | Fundos": {
+      "found": 14,
+      "allowed": 14,
+      "projected": 14,
+      "previewValidated": 14,
+      "pending": 0
+    },
+    "heygen-com/hyperframes | Legendas": {
+      "found": 17,
+      "allowed": 17,
+      "projected": 17,
+      "previewValidated": 17,
+      "pending": 0
+    },
+    "breslavsky/hyper-motion | Ganchos visuais": {
+      "found": 1,
+      "allowed": 1,
+      "projected": 1,
+      "previewValidated": 1,
+      "pending": 0
+    },
+    "breslavsky/hyper-motion | Transições": {
+      "found": 1,
+      "allowed": 1,
+      "projected": 1,
+      "previewValidated": 1,
+      "pending": 0
+    },
+    "breslavsky/hyper-motion | Fundos": {
+      "found": 1,
+      "allowed": 1,
+      "projected": 1,
+      "previewValidated": 1,
+      "pending": 0
+    },
+    "Rota Motion Studio | Templates completos": {
+      "found": 300,
+      "allowed": 300,
+      "projected": 300,
+      "previewValidated": 300,
+      "pending": 0
+    },
+    "Rota Motion Studio | Cenas reutilizáveis": {
+      "found": 600,
+      "allowed": 600,
+      "projected": 600,
+      "previewValidated": 600,
+      "pending": 0
+    },
+    "Rota Motion Studio | Sequências narrativas": {
+      "found": 250,
+      "allowed": 250,
+      "projected": 250,
+      "previewValidated": 250,
+      "pending": 0
+    }
+  },
+  "storage": {
+    "baseline": {
+      "files": 2437,
+      "logicalBytes": 69982549,
+      "uniqueFileBytes": 69965786,
+      "categories": {
+        "code": {
+          "files": 1227,
+          "logicalBytes": 11145360
+        },
+        "indexesAndManifests": {
+          "files": 304,
+          "logicalBytes": 3174289
+        },
+        "other": {
+          "files": 43,
+          "logicalBytes": 188048
+        },
+        "fonts": {
+          "files": 22,
+          "logicalBytes": 1692372
+        },
+        "thumbnails": {
+          "files": 699,
+          "logicalBytes": 24763286
+        },
+        "assets": {
+          "files": 142,
+          "logicalBytes": 29019194
+        }
+      }
+    },
+    "expansionSource": {
+      "files": 12,
+      "logicalBytes": 88131,
+      "uniqueFileBytes": 88131,
+      "categories": {
+        "code": {
+          "files": 4,
+          "logicalBytes": 37108
+        },
+        "indexesAndManifests": {
+          "files": 3,
+          "logicalBytes": 17673
+        },
+        "other": {
+          "files": 5,
+          "logicalBytes": 33350
+        }
+      }
+    },
+    "git": [
+      "count: 230",
+      "size: 1340",
+      "in-pack: 8400",
+      "packs: 2",
+      "size-pack: 78825",
+      "prune-packable: 0",
+      "garbage: 0",
+      "size-garbage: 0"
+    ],
+    "runtimeStage": {
+      "files": 4878,
+      "logicalBytes": 152748082,
+      "uniqueFileBytes": 85390226,
+      "categories": {
+        "code": {
+          "files": 2455,
+          "logicalBytes": 29148042
+        },
+        "indexesAndManifests": {
+          "files": 610,
+          "logicalBytes": 12244477
+        },
+        "other": {
+          "files": 87,
+          "logicalBytes": 405859
+        },
+        "fonts": {
+          "files": 44,
+          "logicalBytes": 3384744
+        },
+        "thumbnails": {
+          "files": 1398,
+          "logicalBytes": 49526572
+        },
+        "assets": {
+          "files": 284,
+          "logicalBytes": 58038388
+        }
+      }
+    },
+    "publicStage": {
+      "files": 3581,
+      "logicalBytes": 79206883,
+      "uniqueFileBytes": 79206883,
+      "categories": {
+        "thumbnails": {
+          "files": 1860,
+          "logicalBytes": 29905058
+        },
+        "other": {
+          "files": 47,
+          "logicalBytes": 210612
+        },
+        "fonts": {
+          "files": 22,
+          "logicalBytes": 1692372
+        },
+        "indexesAndManifests": {
+          "files": 298,
+          "logicalBytes": 7267469
+        },
+        "code": {
+          "files": 1212,
+          "logicalBytes": 11112178
+        },
+        "assets": {
+          "files": 142,
+          "logicalBytes": 29019194
+        }
+      }
+    },
+    "installedRuntimeDependencies": {
+      "files": 5856,
+      "logicalBytes": 111906660,
+      "uniqueFileBytes": 111906660,
+      "categories": {
+        "other": {
+          "files": 1138,
+          "logicalBytes": 48705094
+        },
+        "indexesAndManifests": {
+          "files": 267,
+          "logicalBytes": 2916468
+        },
+        "code": {
+          "files": 4304,
+          "logicalBytes": 58338025
+        },
+        "dependencies": {
+          "files": 115,
+          "logicalBytes": 488869
+        },
+        "fonts": {
+          "files": 6,
+          "logicalBytes": 135876
+        },
+        "assets": {
+          "files": 26,
+          "logicalBytes": 1322328
+        }
+      }
+    },
+    "availableDiskBytes": 14832291840
+  },
+  "note": "Projeção local. Renderizações e aceite piloto são registrados separadamente."
+}

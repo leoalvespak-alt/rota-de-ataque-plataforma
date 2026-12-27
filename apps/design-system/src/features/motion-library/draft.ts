@@ -1,10 +1,11 @@
 import { get, set, createStore } from 'idb-keyval'
 import JSZip from 'jszip'
-import type { MotionSelection } from './contract'
+import { motionAspects, type MotionSelection } from './contract'
 
 export type DraftEntry = MotionSelection['items'][number] & { instance: string }
 export interface MotionDraft {
   renderer: MotionSelection['renderer']
+  aspect?: MotionSelection['aspect']
   items: DraftEntry[]
 }
 const key = 'rota-design-motion-draft-v1'
@@ -14,12 +15,12 @@ export function readDraft(): MotionDraft {
   try {
     const draft = JSON.parse(localStorage.getItem(key) ?? 'null') as MotionDraft | null
     if (!draft || !['hyperframes', 'remotion'].includes(draft.renderer) || !Array.isArray(draft.items)) return emptyDraft()
-    return draft
+    return { ...draft, aspect: draft.aspect && motionAspects.includes(draft.aspect) ? draft.aspect : '9:16' }
   } catch { return emptyDraft() }
 }
 export function saveDraft(draft: MotionDraft) { localStorage.setItem(key, JSON.stringify(draft)) }
 export function serializeDraft(draft: MotionDraft, version: string): MotionSelection {
-  return { catalogVersion: version, aspect: '9:16', renderer: draft.renderer,
+  return { catalogVersion: version, aspect: draft.aspect ?? '9:16', renderer: draft.renderer,
     items: draft.items.map(({ id, params }, index) => ({ id, order: index + 1, params: { ...params } })) }
 }
 export async function storeMotionFile(file: File): Promise<string> {

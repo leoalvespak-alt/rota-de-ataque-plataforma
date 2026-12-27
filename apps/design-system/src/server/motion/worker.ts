@@ -1,6 +1,7 @@
 import { spawn, execFile } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdtemp, mkdir, readFile, writeFile, rm, stat } from 'node:fs/promises'
+import { createReadStream } from 'node:fs'
+import { mkdtemp, mkdir, readFile, writeFile, rm, stat, statfs } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
@@ -9,12 +10,17 @@ import { Pool } from 'pg'
 import { privateMotionStorage } from './storage'
 import { uploadMotionOutput } from './output'
 import { gsapConfirmed, publishedIdsForRelease } from './publication'
-import { validateMotion, type MotionCatalog, type MotionSelection } from '../../features/motion-library/contract'
+import { motionDimensions, validateMotion, type MotionCatalog, type MotionSelection } from '../../features/motion-library/contract'
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3 })
 const schema = process.env.DESIGN_SCHEMA === 'design' ? 'design' : 'public'
 const table = (name: 'motion_jobs' | 'motion_assets' | 'motion_job_assets') => `"${schema}"."${name}"`
 const hash = (data: Buffer) => createHash('sha256').update(data).digest('hex')
+async function fileHash(path: string) {
+  const digest = createHash('sha256')
+  for await (const chunk of createReadStream(path)) digest.update(chunk)
+  return digest.digest('hex')
+}
 const runFile = promisify(execFile)
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 const root = join(process.cwd(), 'motion-release')
@@ -71,7 +77,8 @@ async function update(job: Job, status: string, extra = '') {
 }
 async function processJob(job: Job) {
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 20 * 60_000)
+  const configuredTimeout = Number(process.env.MOTION_RENDER_TIMEOUT_MS ?? 20 * 60_000)
+  const timeout = setTimeout(() => controller.abort(), Math.min(120 * 60_000, Math.max(60_000, Number.isFinite(configuredTimeout) ? configuredTimeout : 20 * 60_000)))
   const heartbeat = setInterval(() => {
     void pool.query(`UPDATE ${table('motion_jobs')} SET lease_until=now()+interval '2 minutes'
       WHERE id=$1 AND lease_token=$2 AND NOT cancel_requested RETURNING id`, [job.id, job.lease_token])
@@ -87,6 +94,12 @@ async function processJob(job: Job) {
     const allowed = publishedIdsForRelease(job.release_id)
     if (!gsapConfirmed() || job.selection.items.some(item => !allowed.has(item.id))) throw Error('Publicação pendente.')
     if (validateMotion(job.selection, catalog).length) throw Error('Seleção inválida.')
+    const seconds = job.selection.items.reduce((sum, entry) => sum + Number(entry.params.duration ?? 0), 0)
+    const disk = await statfs(dir)
+    const free = Number(disk.bavail) * Number(disk.bsize)
+    // Reserva para vídeo intermediário, saída e arquivos temporários do navegador.
+    const required = 1024 ** 3 + Math.max(1024 ** 3, seconds * 12 * 1024 ** 2)
+    if (free < required) throw Error('Espaço temporário insuficiente.')
     if (job.selection.renderer === 'remotion' && process.env.MOTION_REMOTION_LICENSE_CONFIRMED !== 'true') throw Error('Licença Remotion pendente.')
     const { client, bucket } = await privateMotionStorage()
     for (const [path, id] of Object.entries(job.asset_map)) {
@@ -192,17 +205,18 @@ async function processJob(job: Job) {
     const probe = JSON.parse(stdout) as { streams: { codec_type: string; width?: number; height?: number }[]; format: { duration: string } }
     const video = probe.streams.find(s => s.codec_type === 'video')
     const duration = Number(probe.format.duration)
-    if (video?.width !== 1080 || video.height !== 1920 || !Number.isFinite(duration) || Math.abs(duration - cursor) > 1 ||
+    const [width, height] = motionDimensions(job.selection.aspect)
+    if (video?.width !== width || video.height !== height || !Number.isFinite(duration) || Math.abs(duration - cursor) > 1 ||
         (tracks.length && !probe.streams.some(s => s.codec_type === 'audio'))) throw Error('MP4 inválido.')
     const size = (await stat(finalVideo)).size
-    if (size > 512 * 1024 * 1024) throw Error('MP4 acima do limite.')
-    const checksum = hash(await readFile(finalVideo))
+    if (size > 2 * 1024 * 1024 * 1024) throw Error('MP4 acima do limite.')
+    const checksum = await fileHash(finalVideo)
     const key = `motion/jobs/${job.id}/${job.lease_token}.mp4`
     const removeUploads = await uploadMotionOutput(client, bucket, key, finalVideo, dir, captionFiles)
     const saved = await pool.query(`UPDATE ${table('motion_jobs')} SET status='ready', output_key=$1,
       output_sha256=$2, result=$3, lease_token=NULL, lease_until=NULL, updated_at=now()
       WHERE id=$4 AND lease_token=$5 AND NOT cancel_requested`,
-    [key, checksum, { duration, width: 1080, height: 1920, size, checksum, captions: Boolean(captionFiles.length) }, job.id, job.lease_token])
+    [key, checksum, { duration, width, height, size, checksum, captions: Boolean(captionFiles.length) }, job.id, job.lease_token])
     if (!saved.rowCount) await removeUploads()
   } catch {
     await pool.query(`UPDATE ${table('motion_jobs')} SET status=CASE WHEN cancel_requested THEN 'canceled' ELSE 'failed' END,

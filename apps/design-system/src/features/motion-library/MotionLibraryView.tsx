@@ -3,8 +3,8 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { API_BASE, ApiClientError, apiFetch } from '@/lib/api/client'
 import { MotionPreview } from './MotionPreview'
 import {
-  isMediaRule, motionDefaults, motionPrompt, normalizeMotion, validateMotion,
-  type MotionCatalog, type MotionIndex, type MotionItem, type MotionSelection,
+  isMediaRule, motionAspects, motionDefaults, motionPrompt, motionRelevance, validateMotion,
+  type MotionAspect, type MotionCatalog, type MotionIndex, type MotionItem, type MotionSelection,
 } from './contract'
 import {
   downloadBlob, emptyDraft, exportMotionZip, readDraft, readMotionImport, saveDraft,
@@ -15,7 +15,7 @@ const button = 'rounded-md border border-ui-border bg-ui-panel px-3 py-2 text-sm
 const primary = 'rounded-md bg-brand-red px-3 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-brand-red disabled:opacity-50'
 const field = 'min-w-0 rounded-md border border-ui-border bg-ui-panel px-3 py-2 text-sm text-ui-text'
 const base = '/biblioteca/motion'
-type MotionFilter = 'q' | 'category' | 'source' | 'aspect' | 'renderer' | 'favorites' | 'sort'
+type MotionFilter = 'q' | 'category' | 'source' | 'aspect' | 'renderer' | 'favorites' | 'sort' | 'level' | 'style' | 'license'
 
 function Modal({ title, close, children }: { title: string; close: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -40,7 +40,9 @@ function ItemEditor({ id, releaseId, initial, close, save, editing, validationEr
 }) {
   const [item, setItem] = useState<MotionItem>()
   const [params, setParams] = useState<Record<string, string | number>>({})
+  const [aspect, setAspect] = useState<MotionAspect>('9:16')
   const [error, setError] = useState('')
+  const [pendingFiles, setPendingFiles] = useState(0)
   useEffect(() => {
     let active = true
     apiFetch<{ item: MotionItem }>(`/motion/catalog/${encodeURIComponent(id)}`).then(result => {
@@ -54,7 +56,10 @@ function ItemEditor({ id, releaseId, initial, close, save, editing, validationEr
     {error && <p role="alert">{error}</p>}
     {!item && !error && <p>Carregando recurso…</p>}
     {item && <div className="grid gap-5 md:grid-cols-2">
-      {previewEnabled ? <MotionPreview item={item} params={params} releaseId={releaseId} /> :
+      {previewEnabled ? <div><label className="mb-2 flex items-center gap-2 text-sm">Proporção da prévia
+        <select className={field} value={aspect} onChange={e => setAspect(e.target.value as MotionAspect)}>
+          {motionAspects.filter(a => item.aspects.includes(a)).map(a => <option key={a}>{a}</option>)}
+        </select></label><MotionPreview item={item} params={params} releaseId={releaseId} aspect={aspect} /></div> :
         <div className="space-y-2">{item.renderer !== 'ffmpeg' && <img alt={`Poster de ${item.name}`}
           className="aspect-[4/3] w-full rounded-lg bg-[#171717] object-contain" src={`/motion-assets/${releaseId}/${item.id}.webp`} />}
           <p className="text-sm text-ui-muted">A prévia aguarda a liberação da origem isolada.</p></div>}
@@ -75,7 +80,12 @@ function ItemEditor({ id, releaseId, initial, close, save, editing, validationEr
             accept={rule.type === 'audio' ? 'audio/*' : rule.type === 'words' ? '.json' : rule.accept === 'image' ? 'image/png,image/jpeg,image/webp' : 'image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime'}
             onChange={event => {
               const file = event.target.files?.[0]
-              if (file) void storeMotionFile(file).then(path => update(key, path)).catch(e => setError(String(e.message ?? e)))
+              if (file) {
+                setPendingFiles(count => count + 1)
+                void storeMotionFile(file).then(path => update(key, path))
+                  .catch(e => setError(String(e.message ?? e)))
+                  .finally(() => setPendingFiles(count => count - 1))
+              }
             }} /> : rule.type === 'enum' ? <select className={field} value={params[key] ?? ''} onChange={e => update(key, e.target.value)}>
               {rule.options?.map(option => <option key={option}>{option}</option>)}
             </select> : rule.type === 'json' ? <textarea className={field} rows={5} value={params[key] ?? ''} onChange={e => update(key, e.target.value)} />
@@ -86,7 +96,9 @@ function ItemEditor({ id, releaseId, initial, close, save, editing, validationEr
             {params[key]} <button className="underline" onClick={() => update(key, '')}>Remover mídia</button>
           </span>}
         </label>)}
-        <button className={primary} onClick={() => save(item, params)}>{editing ? 'Salvar ajustes' : 'Adicionar ao próximo vídeo'}</button>
+        <button className={primary} disabled={pendingFiles > 0} onClick={() => save(item, params)}>
+          {pendingFiles ? 'Salvando mídia…' : editing ? 'Salvar ajustes' : 'Adicionar ao próximo vídeo'}
+        </button>
         {validationError && <p role="alert">{validationError}</p>}
       </div>
     </div>}
@@ -146,18 +158,21 @@ export function MotionLibraryView() {
     try { localStorage.setItem('rota-design-motion-favorites-v1', JSON.stringify(next)) } catch { setError('Não foi possível salvar os favoritos.') }
   }
   const filtered = useMemo(() => catalog?.items.filter(item => {
-    const text = normalizeMotion([item.name, item.description, item.category, item.source.label, ...item.tags].join(' '))
-    return text.includes(normalizeMotion(query.get('q') ?? '')) &&
+    return motionRelevance(item, query.get('q') ?? '') >= 0 &&
       (!query.get('category') || item.category === query.get('category')) &&
       (!query.get('source') || item.source.label === query.get('source')) &&
       (!query.get('aspect') || item.aspects.includes(query.get('aspect')!)) &&
       (!query.get('renderer') || item.renderer === query.get('renderer')) &&
+      (!query.get('level') || item.level === query.get('level')) &&
+      (!query.get('style') || item.style === query.get('style')) &&
+      (!query.get('license') || item.source.license === query.get('license')) &&
       (!query.get('favorites') || favorites.includes(item.id))
   }).sort((a, b) => {
     const sort = query.get('sort')
     if (sort === 'nome') return a.name.localeCompare(b.name, 'pt-BR')
     if (sort === 'duracao') return a.duration - b.duration || a.name.localeCompare(b.name, 'pt-BR')
-    return 0
+    const q = query.get('q') ?? ''
+    return q ? motionRelevance(b, q) - motionRelevance(a, q) : 0
   }) ?? [], [catalog, query, favorites])
   // Full parameter schemas are fetched only for the selected resources.
   useEffect(() => {
@@ -177,11 +192,12 @@ export function MotionLibraryView() {
   const save = (item: MotionItem, params: Record<string, string | number>) => {
     const version = catalog?.version ?? '1.1.0'
     const renderer = item.renderer === 'ffmpeg' ? draft.renderer : item.renderer
-    const test: MotionSelection = { catalogVersion: version, aspect: '9:16', renderer, items: [{ id: item.id, order: 1, params }] }
+    const aspect = draft.aspect && item.aspects.includes(draft.aspect) ? draft.aspect : '9:16'
+    const test: MotionSelection = { catalogVersion: version, aspect, renderer, items: [{ id: item.id, order: 1, params }] }
     const problems = validateMotion(test, { ...catalog!, items: [item] }).filter(e => e !== 'Inclua ao menos um recurso visual.')
     if (problems.length) { setError(problems.join(' ')); return }
     if (editing) setDraft(old => ({ ...old, items: old.items.map(entry => entry.instance === editing ? { ...entry, params } : entry) }))
-    else setDraft(old => ({ renderer: old.items.some(entry => catalog?.items.find(i => i.id === entry.id)?.renderer !== 'ffmpeg') ? old.renderer : renderer,
+    else setDraft(old => ({ aspect, renderer: old.items.some(entry => catalog?.items.find(i => i.id === entry.id)?.renderer !== 'ffmpeg') ? old.renderer : renderer,
       items: [...old.items, { id: item.id, order: old.items.length + 1, params, instance: crypto.randomUUID() }] }))
     setError(''); setNotice(editing ? 'Ajustes salvos.' : 'Recurso adicionado ao próximo vídeo.')
     close(); setPanel(true)
@@ -244,7 +260,7 @@ export function MotionLibraryView() {
       }
       const issues = validateMotion(imported, full)
       if (issues.length) throw Error(issues.join(' '))
-      setDraft({ renderer: imported.renderer, items: imported.items.map(entry => ({ ...entry, instance: crypto.randomUUID() })) })
+      setDraft({ renderer: imported.renderer, aspect: imported.aspect, items: imported.items.map(entry => ({ ...entry, instance: crypto.randomUUID() })) })
       setNotice('Seleção importada.'); setError('')
     } catch (e) { setError(String(e instanceof Error ? e.message : e)) }
   }
@@ -286,13 +302,16 @@ export function MotionLibraryView() {
       {!catalog && !error && <p>Carregando catálogo…</p>}
       {catalog && <>
         <div className="flex flex-wrap gap-2">
-          <input className={field + ' flex-1'} placeholder="Buscar por nome, descrição ou tag" aria-label="Buscar recursos"
+          <input className={field + ' min-w-0 basis-full sm:basis-72 sm:grow'} placeholder="Buscar por nome, descrição ou tag" aria-label="Buscar recursos"
             value={query.get('q') ?? ''} onChange={e => change('q', e.target.value)} />
           {([
             ['category', 'Categoria', catalog.categories],
             ['source', 'Origem', [...new Set(catalog.items.map(item => item.source.label))]],
             ['aspect', 'Proporção', [...new Set(catalog.items.flatMap(item => item.aspects))]],
             ['renderer', 'Motor', ['hyperframes', 'remotion', 'ffmpeg']],
+            ['level', 'Nível', [...new Set(catalog.items.flatMap(item => item.level ? [item.level] : []))]],
+            ['style', 'Estilo', [...new Set(catalog.items.flatMap(item => item.style ? [item.style] : []))]],
+            ['license', 'Licença', [...new Set(catalog.items.flatMap(item => item.source.license ? [item.source.license] : []))]],
           ] as [MotionFilter, string, string[]][]).map(([key, label, options]) =>
             <select key={key} aria-label={label} className={field} value={query.get(key) ?? ''} onChange={e => change(key, e.target.value)}>
               <option value="">{label}: todas</option>{options.map(value => <option key={value}>{value}</option>)}
@@ -331,14 +350,19 @@ export function MotionLibraryView() {
         <label className="flex flex-wrap items-center gap-2 text-sm">Preset
           <select className={field} value="" onChange={event => {
             const preset = catalog.presets.find(p => p.id === event.target.value)
-            if (preset) setDraft({ renderer: preset.renderer, items: preset.items.map(entry => ({ ...entry, instance: crypto.randomUUID() })) })
+            if (preset) setDraft({ renderer: preset.renderer, aspect: preset.aspect, items: preset.items.map(entry => ({ ...entry, instance: crypto.randomUUID() })) })
           }}><option value="">Escolher preset</option>{catalog.presets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+        </label>
+        <label className="flex flex-wrap items-center gap-2 text-sm">Proporção do vídeo
+          <select className={field} value={draft.aspect ?? '9:16'} onChange={e => setDraft(old => ({ ...old, aspect: e.target.value as MotionAspect }))}>
+            {motionAspects.map(a => <option key={a} disabled={draft.items.some(entry => !catalog.items.find(i => i.id === entry.id)?.aspects.includes(a))}>{a}</option>)}
+          </select>
         </label>
         {draft.items.map((entry, index) => <div key={entry.instance} draggable
           onDragStart={e => e.dataTransfer.setData('text/plain', String(index))}
           onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); move(Number(e.dataTransfer.getData('text/plain')), index) }}
           className="flex flex-wrap items-center gap-2 rounded border border-ui-border p-2">
-          <span className="flex-1">{index + 1}. {catalog.items.find(item => item.id === entry.id)?.name ?? entry.id}</span>
+          <span className="basis-full sm:basis-auto sm:flex-1">{index + 1}. {catalog.items.find(item => item.id === entry.id)?.name ?? entry.id}</span>
           <button className={button} disabled={!index} onClick={() => move(index, index - 1)}>Subir</button>
           <button className={button} disabled={index === draft.items.length - 1} onClick={() => move(index, index + 1)}>Descer</button>
           <button className={button} onClick={() => open(entry.id, entry.instance)}>Editar</button>

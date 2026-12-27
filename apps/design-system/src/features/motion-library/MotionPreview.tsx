@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { isMediaRule, type MotionItem } from './contract'
+import { isMediaRule, type MotionAspect, type MotionItem } from './contract'
 import { readMotionFile } from './draft'
 
 const previewOrigin = (import.meta.env.VITE_MOTION_PREVIEW_ORIGIN ?? 'https://motion-preview.rotadeataque.com.br').replace(/\/$/, '')
 
-export function MotionPreview({ item, params, releaseId }: {
-  item: MotionItem; params: Record<string, string | number>; releaseId: string
+export function MotionPreview({ item, params, releaseId, aspect = '9:16' }: {
+  item: MotionItem; params: Record<string, string | number>; releaseId: string; aspect?: MotionAspect
 }) {
   const frame = useRef<HTMLIFrameElement>(null)
   const session = useRef(crypto.randomUUID())
@@ -49,11 +49,11 @@ export function MotionPreview({ item, params, releaseId }: {
         if (blob) values[key] = blob
         else values[key] = ''
       }
-      if (active) send('init', { id: item.id, params: values })
+      if (active) send('init', { id: item.id, params: values, aspect })
     }
     void resolveParams().catch(() => { if (active) setFailed(true) })
     return () => { active = false }
-  }, [loaded, safeOrigin, item, params])
+  }, [loaded, safeOrigin, item, params, aspect])
   if (item.renderer === 'ffmpeg') return <div className="space-y-2">
     <audio ref={audio} controls preload="none" src={safeOrigin ? `${previewOrigin}/motion-runtime/${releaseId}/${item.source.file.split('/').map(encodeURIComponent).join('/')}` : undefined} />
     {!safeOrigin && <p>Origem de prévia indisponível.</p>}
@@ -63,7 +63,8 @@ export function MotionPreview({ item, params, releaseId }: {
     <iframe ref={frame} title={`Prévia de ${item.name}`} sandbox="allow-scripts allow-same-origin"
       src={`${previewOrigin}/motion-runtime/${releaseId}/library/preview-online.html`}
       onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
-      className="mx-auto block aspect-[9/16] max-h-[48vh] w-full rounded-lg border border-ui-border bg-[#171717]" />
+      style={{ aspectRatio: aspect.replace(':', ' / ') }}
+      className="mx-auto block max-h-[48vh] w-full rounded-lg border border-ui-border bg-[#171717]" />
     {failed && <div><p role="alert">A prévia não pôde ser carregada. Você ainda pode adicionar o recurso à seleção.</p>
       <img alt={`Poster de ${item.name}`} className="aspect-[4/3] w-full object-contain"
         src={`/motion-assets/${releaseId}/${item.id}.webp`} /></div>}

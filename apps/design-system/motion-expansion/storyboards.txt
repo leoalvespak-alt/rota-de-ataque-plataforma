@@ -1,0 +1,315 @@
+# Rota Motion Studio · roteiros originais de demonstração
+# Grupo, título e quatro momentos narrativos. Dados e nomes são exemplos fictícios.
+## news
+Edital publicado|A publicação de hoje|Onde está o edital|O que muda na preparação|Confira os anexos
+Concurso autorizado|O anúncio da autorização|Órgão e alcance do ato|O que ainda depende de edital|Acompanhe o diário oficial
+Banca definida|A banca foi escolhida|Contrato e data do ato|Padrão de provas anteriores|Revise o perfil da banca
+Novas vagas previstas|A previsão de vagas|Fonte da estimativa|Diferença entre previsão e oferta|Aguarde o documento oficial
+Retificação de prazo|O prazo foi alterado|Data anterior e nova data|Quem precisa agir|Atualize o calendário
+Retificação de conteúdo|O programa mudou|Trecho antigo e novo|Assuntos afetados|Revise o plano de estudos
+Convocação para etapa|A nova convocação|Lista e critérios|Documentos exigidos|Confira sua situação
+Nomeações publicadas|A publicação de nomeações|Órgão e cargos|Etapas até a posse|Leia os requisitos
+Resultado preliminar|Saiu o resultado|Critério de classificação|Prazo de recurso|Consulte a lista oficial
+Resultado definitivo|O resultado final|O que foi homologado|Próximas etapas|Guarde a publicação
+Inscrições abertas|Começaram as inscrições|Período e taxa|Como conferir o cadastro|Acesse o edital
+Isenção de taxa|O pedido de isenção|Condições previstas|Comprovação exigida|Confira o prazo
+Locais de prova|O local foi divulgado|Consulta individual|Planeje o deslocamento|Separe os documentos
+Prova adiada|A mudança de data|Motivo publicado|Impacto na preparação|Reorganize a semana
+Prova antecipada|O calendário mudou|Nova data oficial|Prioridades imediatas|Reveja seus horários
+Novos cargos no edital|Cargos incluídos|Requisitos por cargo|Diferenças relevantes|Leia as atribuições
+Vagas por região|A distribuição regional|Mapa das vagas|Regras de escolha|Confira a região
+Remuneração inicial|O valor anunciado|Parcelas do vencimento|Condições de pagamento|Leia a tabela oficial
+Jornada de trabalho|A carga horária|Regime por cargo|Efeitos na rotina|Consulte as atribuições
+Etapa discursiva|A prova discursiva|Formato e extensão|Critérios de correção|Confira o espelho
+Teste físico|O teste anunciado|Índices por modalidade|Etapas eliminatórias|Consulte o regulamento
+Avaliação de títulos|O calendário de títulos|Documentos aceitos|Limites de pontuação|Separe os comprovantes
+Recurso de questão|A questão contestada|Fundamento do recurso|Prazo e canal|Revise o enunciado
+Chamamento de cadastro|A chamada publicada|Ordem de classificação|Prazo de apresentação|Confira a convocação
+Novo edital municipal|A seleção municipal|Cargos e lotação|Requisitos locais|Leia a lei aplicável
+Seleção estadual|A seleção estadual|Distribuição por órgão|Etapas previstas|Confira o cronograma
+Concurso federal|A seleção federal|Estrutura de cargos|Etapas e lotação|Consulte o edital
+Calendário semanal|As datas da semana|Inscrições em curso|Provas próximas|Organize os lembretes
+Oportunidades do mês|O recorte do mês|Editais confirmados|Prazos que se cruzam|Monte sua lista
+Entrevista com autoridade|A declaração em contexto|Trecho autorizado|O que foi confirmado|Consulte a fonte
+Nota de esclarecimento|A nota divulgada|Pergunta respondida|Efeito para candidatos|Acompanhe novos atos
+Suspensão de seleção|A suspensão oficial|Ato e abrangência|Prazos suspensos|Aguarde comunicação
+Reabertura de inscrições|O período reaberto|Quem pode se inscrever|Novos limites|Confira a data final
+Comparativo de versões|Duas versões do edital|Mudanças marcadas|Impacto por cargo|Revise a versão vigente
+Boletim de bancas|As bancas da semana|Seleções confirmadas|O que segue indefinido|Salve as fontes
+## lesson
+Princípio da legalidade|Uma decisão administrativa|A regra aplicável|Limites da atuação|Teste com um caso
+Controle de constitucionalidade|Uma lei questionada|Vias de controle|Efeitos da decisão|Compare as vias
+Atos administrativos|Um ato concreto|Elementos do ato|Vício identificado|Classifique o caso
+Responsabilidade civil|O dano observado|Nexo e conduta|Excludentes possíveis|Confira o raciocínio
+Crase em contexto|Uma frase de prova|Regência e artigo|Substituição de teste|Revise a frase
+Concordância verbal|O sujeito da frase|Núcleo identificado|Caso especial|Reescreva o verbo
+Pontuação e sentido|A frase sem vírgula|Duas leituras possíveis|Pausa e estrutura|Escolha a leitura
+Porcentagem sucessiva|Um preço inicial|Primeira variação|Segunda variação|Calcule o resultado
+Equação do segundo grau|O problema de raízes|Organização dos termos|Cálculo do discriminante|Confira as soluções
+Probabilidade condicional|O universo inicial|Evento conhecido|Nova amostra|Calcule a proporção
+Média ponderada|Notas com pesos|Produtos parciais|Soma dos pesos|Encontre a média
+Desvio padrão|Dois conjuntos|Mesma média|Dispersões diferentes|Interprete o resultado
+Juros compostos|O capital inicial|Primeiro período|Crescimento acumulado|Compare os montantes
+Partidas dobradas|Uma operação contábil|Contas envolvidas|Débito e crédito|Confira o balanço
+Ativo e passivo|Uma empresa fictícia|Recursos disponíveis|Obrigações assumidas|Monte a equação
+Lógica proposicional|Duas proposições|Conectivos em uso|Tabela verdade|Verifique a conclusão
+Equivalência lógica|Uma afirmação|Negação do enunciado|Forma equivalente|Teste os valores
+Redes de computadores|Um pacote em trânsito|Camadas de rede|Roteamento|Recapitule o caminho
+Segurança da informação|Um acesso suspeito|Fatores de autenticação|Privilégios mínimos|Revise o controle
+Banco de dados relacional|Duas tabelas|Chave primária|Relacionamento|Leia a consulta
+Planejamento estratégico|Um objetivo público|Diagnóstico|Indicadores|Avalie o plano
+Gestão de pessoas|Uma equipe pública|Papéis definidos|Conflito de prioridades|Escolha a ação
+Legislação em camadas|Uma regra geral|Regra específica|Aplicação ao caso|Confira a hierarquia
+Biomecânica básica|Um movimento observado|Forças envolvidas|Mudança de apoio|Explique o equilíbrio
+Geografia regional|Um território|Relevo e clima|Ocupação humana|Leia o mapa
+História administrativa|Uma mudança de período|Contexto institucional|Efeito no Estado|Organize a sequência
+Funções matemáticas|Uma relação de entrada|Representação gráfica|Variação da saída|Interprete o domínio
+Estatística amostral|Uma população|Seleção da amostra|Possível viés|Avalie a inferência
+Arquivologia e documentos|Um documento recebido|Classificação|Prazo de guarda|Determine o destino
+Ética no serviço público|Um dilema cotidiano|Interesse público|Risco de conflito|Justifique a decisão
+Direitos fundamentais|Uma situação concreta|Garantia envolvida|Limites da restrição|Examine a proteção
+Licitações em etapas|Uma necessidade pública|Planejamento|Seleção do fornecedor|Acompanhe a execução
+Orçamento público|Uma receita prevista|Autorização de despesa|Execução|Leia os resultados
+Leitura de gráficos|Um gráfico divulgado|Escalas dos eixos|Distorção possível|Faça a leitura correta
+Interpretação textual|Um trecho de prova|Tese e argumentos|Inferência válida|Justifique a resposta
+## study
+Revisão espaçada|A primeira leitura|Intervalos crescentes|Recuperação sem consulta|Agende a próxima revisão
+Estudo ativo|O material de estudo|Perguntas próprias|Resposta de memória|Registre as lacunas
+Ciclo de estudos|Tempo disponível|Distribuição por peso|Retorno ao ciclo|Ajuste a próxima volta
+Flashcards eficazes|Uma pergunta curta|Resposta objetiva|Erro recorrente|Reescreva o cartão
+Caderno de erros|Uma questão errada|Causa do erro|Regra correta|Programe a revisão
+Rotina pré-edital|Horizonte de preparação|Base comum|Carga sustentável|Revise a semana
+Rotina pós-edital|O edital chegou|Prioridade por peso|Tempo até a prova|Feche o ciclo
+Gestão de pausas|Uma sessão longa|Sinais de fadiga|Pausa definida|Retome a tarefa
+Questões por assunto|Um assunto escolhido|Bloco de treino|Padrão de erro|Ajuste a prática
+Revisão de véspera|Conteúdo já estudado|Erros frequentes|Limite de tempo|Encerre a revisão
+Metas semanais|A meta de estudo|Horas disponíveis|Entrega observável|Revise o plano
+Tempo por questão|Uma prova simulada|Tempo gasto|Questões difíceis|Defina o ritmo
+Memorização por contraste|Dois conceitos próximos|Diferença central|Exemplo contrário|Teste a distinção
+Leitura de lei seca|Um artigo selecionado|Estrutura da regra|Exceções|Recupere sem olhar
+Mapas mentais úteis|Um tema central|Ramos principais|Relações cruzadas|Reconstrua o mapa
+Simulado diagnóstico|Uma prova curta|Resultado inicial|Distribuição dos erros|Escolha prioridades
+Revisão por incidência|Lista de assuntos|Frequência observada|Lacunas próprias|Monte a sequência
+Retomada após pausa|Dias sem estudo|Inventário do que lembra|Bloco de retorno|Ajuste a carga
+Alternância de disciplinas|Dois tipos de tarefa|Troca planejada|Custo de contexto|Escolha a ordem
+Estudo em deslocamento|Tempo curto|Material de consulta|Recuperação oral|Registre o avanço
+Planejamento mensal|Calendário real|Marcos de prova|Semanas disponíveis|Reserve revisões
+Prática deliberada|Uma habilidade difícil|Exercício específico|Feedback imediato|Repita com ajuste
+Revisão cumulativa|Conteúdo antigo|Novo conteúdo|Questões misturadas|Marque o retorno
+Controle de distrações|Uma sessão interrompida|Gatilho identificado|Ambiente ajustado|Teste a nova sessão
+Escolha de prioridades|Três matérias|Peso e dificuldade|Tempo disponível|Decida o primeiro bloco
+## story
+Jornada de aprovação|O início da jornada|Uma rotina difícil|O ponto de mudança|A aprovação em contexto
+Da reprovação ao retorno|O resultado anterior|Os erros encontrados|A mudança de método|O novo ciclo
+Primeira semana no cargo|A convocação|O primeiro dia|A adaptação|O aprendizado
+Estudo e trabalho|A jornada diária|O tempo disponível|Uma escolha difícil|A rotina possível
+Mudança de carreira|A profissão anterior|O motivo da mudança|O período de estudo|A nova função
+Diário de uma candidata|Uma anotação inicial|A semana de provas|A dúvida central|O balanço
+Nos bastidores de um edital|A necessidade do órgão|A equipe responsável|A publicação|O impacto
+Uma biblioteca à noite|O espaço de estudo|Os materiais usados|Uma dificuldade|A solução encontrada
+Uma prova em quatro atos|A chegada ao local|A leitura da prova|A decisão difícil|A saída
+O percurso de uma questão|O enunciado original|As hipóteses|O fundamento|A resposta
+História de uma banca|O contexto inicial|Uma seleção anterior|Uma mudança de padrão|A leitura atual
+O ano de preparação|O primeiro plano|O meio do ano|O edital publicado|O balanço final
+Uma família na jornada|A rotina compartilhada|O tempo de estudo|O apoio possível|O próximo passo
+O estudo interrompido|O plano original|A interrupção|A retomada gradual|A rotina revisada
+Um domingo de simulado|A preparação|A execução|O resultado|A revisão
+O caminho do recurso|A questão contestada|A pesquisa do fundamento|O protocolo|A resposta oficial
+A construção de um plano|O ponto de partida|As restrições|A primeira versão|O ajuste
+Da teoria à prática|O conceito inicial|O exercício|O erro revelador|A aplicação correta
+Um mapa de oportunidades|As regiões possíveis|O custo de mudança|As vagas confirmadas|A decisão informada
+Uma equipe de estudo|A formação do grupo|A divisão de temas|A divergência|A revisão conjunta
+O caderno antigo|A anotação esquecida|O erro recorrente|O novo exercício|A correção
+O dia da convocação|A notícia recebida|A leitura da lista|Os documentos|A preparação
+O professor prepara a aula|O objetivo da aula|O exemplo escolhido|A pergunta difícil|A síntese
+Um edital em leitura|A primeira página|As exigências|Os anexos|O plano de ação
+Um resultado inesperado|A expectativa inicial|O dado observado|A hipótese revisada|O próximo teste
+## humor
+O cronograma impossível|O plano de dez horas|A agenda real|O minuto de descanso|Um plano que cabe
+O rei dos marca-textos|O texto chegando|Todas as cores|A página fluorescente|A pergunta que faltou
+O edital de 400 páginas|A capa do edital|O índice interminável|O anexo surpresa|A primeira tarefa
+O simulado confiante|A previsão otimista|A primeira questão|A troca de resposta|A lição do erro
+O despertador do estudo|O alarme cedo|O segundo alarme|O café salvador|O primeiro bloco
+O cartão infinito|A pergunta curta|A resposta enorme|A reação do cartão|A versão enxuta
+O grupo de estudos|O assunto do grupo|A mensagem paralela|O debate sem fim|O retorno ao tema
+O PDF misterioso|O nome do arquivo|A versão final|A versão final nova|O arquivo certo
+O assunto favorito|A matéria querida|A hora extra|A matéria esquecida|O equilíbrio possível
+A caneta desaparecida|A mesa pronta|A busca pela caneta|A caneta na mão|A questão retomada
+O fiscal do relógio|O tempo planejado|Os segundos correndo|A questão longa|A decisão de pular
+O planner decorado|A capa impecável|As abas coloridas|A semana em branco|O primeiro bloco feito
+O resumo do resumo|O capítulo inteiro|O resumo inicial|A frase final|A ideia essencial
+O cartão difícil|A pergunta recorrente|A resposta quase certa|A surpresa do verso|O novo exemplo
+A banca enigmática|O comando simples|A exceção escondida|A alternativa longa|A leitura atenta
+O intervalo de cinco minutos|A pausa prevista|A distração crescente|O alarme de retorno|A sessão retomada
+O material de apoio|A pasta organizada|Os arquivos duplicados|O nome desconhecido|A limpeza da lista
+A questão traiçoeira|A primeira impressão|O detalhe no comando|A escolha precipitada|A releitura
+O edital imaginário|A vaga sonhada|O requisito ignorado|A nota de rodapé|O requisito real
+O domingo de revisão|A manhã livre|O plano gigante|O tempo acabando|A revisão essencial
+O estudo em dupla|A divisão de tarefas|Os ritmos diferentes|O encontro perdido|O acordo de horários
+O gráfico otimista|A curva perfeita|O eixo cortado|A escala revelada|O gráfico honesto
+A palavra exceto|O enunciado longo|O olhar apressado|A palavra decisiva|A segunda leitura
+O primeiro flashcard|A pilha pequena|A pilha crescente|A revisão atrasada|A rotina simples
+O ciclo sem fim|A primeira volta|A matéria longa|O retorno atrasado|O limite por bloco
+## promotion
+Apresentação institucional|O desafio de estudar|A proposta da plataforma|Um percurso demonstrado|Conheça o Rota
+Campanha de início de mês|O novo mês|O plano disponível|A primeira semana|Veja as opções
+Campanha pós-edital|O edital chegou|O tempo disponível|O plano demonstrado|Conheça a ferramenta
+Campanha de revisão|O volume acumulado|Os pontos frágeis|O roteiro de revisão|Explore o recurso
+Apresentação de assinatura|A necessidade do aluno|Os recursos incluídos|As condições do plano|Consulte a oferta
+Comparação de planos|Dois perfis de uso|Recursos por plano|Condições vigentes|Escolha com contexto
+Campanha de lançamento|O recurso anunciado|A tarefa que atende|Uma demonstração|Veja como acessar
+Convite para diagnóstico|A dúvida inicial|O diagnóstico oferecido|O resultado de exemplo|Faça o diagnóstico
+Campanha de questões|A dificuldade prática|O banco demonstrado|O comentário da resposta|Veja o fluxo
+Campanha de flashcards|O conteúdo recorrente|O cartão demonstrado|A revisão agendada|Conheça os cartões
+Campanha de simulados|A preparação da prova|A sessão de treino|A leitura do resultado|Teste um simulado
+Campanha de planejamento|A rotina disponível|O plano proposto|O ajuste semanal|Monte seu plano
+Campanha de métricas|O histórico de estudo|O painel demonstrado|Uma decisão possível|Veja seus indicadores
+Campanha de edital verticalizado|O edital em PDF|Os assuntos organizados|O progresso registrado|Consulte o recurso
+Campanha de retomada|O tempo afastado|O plano revisado|O primeiro bloco|Retome seus estudos
+Anúncio para iniciantes|A primeira dúvida|O caminho de entrada|Uma tarefa inicial|Conheça a plataforma
+Anúncio para candidatos avançados|A base já estudada|Os erros recorrentes|A revisão dirigida|Veja o fluxo avançado
+Campanha de estudo móvel|O intervalo disponível|A tela de estudo|A tarefa curta|Confira a experiência
+Campanha de metas|O objetivo do mês|A meta semanal|O acompanhamento|Defina sua meta
+Campanha de conteúdo em PDF|O tema de aula|O material disponível|A leitura orientada|Veja a biblioteca
+Campanha de atualização|O conteúdo mudou|O aviso recebido|O plano revisado|Confira as novidades
+Anúncio com depoimento autorizado|O contexto do aluno|O relato autorizado|O recurso usado|Veja a demonstração
+Campanha de lançamento regional|O concurso local|Os assuntos comuns|A preparação demonstrada|Consulte as opções
+Vídeo de boas-vindas|O primeiro acesso|O menu principal|A primeira tarefa|Comece pelo plano
+Convite para aula demonstrativa|A dúvida da aula|O conceito central|O exemplo apresentado|Assista à aula
+## feature
+Plano individualizado|As condições de estudo|O plano sugerido|O ajuste de horários|Veja o resultado
+Planejamento adaptativo|Uma semana prevista|Uma tarefa perdida|O plano recalculado|Confira a nova ordem
+Edital verticalizado|O documento original|A lista de assuntos|O progresso por tema|Abra um assunto
+Métricas de acerto|O histórico de respostas|A taxa por assunto|O recorte por período|Escolha uma revisão
+Banco de questões|O filtro de disciplina|A lista encontrada|A resposta comentada|Salve uma questão
+Flashcards|Uma pergunta criada|O cartão respondido|O intervalo de revisão|Confira a fila
+Simulado|A seleção de questões|O cronômetro|A correção final|Leia o desempenho
+Assistente de estudo|A pergunta enviada|O contexto informado|A resposta revisada|Confira a fonte
+Atualizações de edital|O aviso recebido|O trecho alterado|O impacto no plano|Abra a versão
+Painel de progresso|A visão geral|O recorte semanal|O assunto pendente|Escolha a próxima tarefa
+Calendário de provas|A agenda inicial|O prazo cadastrado|O lembrete|Confira a data
+Biblioteca de aulas|A busca por tema|A aula localizada|O material associado|Retome a leitura
+Histórico de tentativas|A primeira resposta|As novas tentativas|A evolução observada|Revise o erro
+Filtros de questões|O filtro de banca|O recorte por ano|O assunto escolhido|Abra a lista
+Marcação de favoritos|Um item útil|A marcação|A lista salva|Abra o favorito
+Notas de estudo|O trecho destacado|A anotação própria|A consulta posterior|Edite a nota
+Relatório de desempenho|O período selecionado|Os indicadores|A comparação anterior|Exporte o relatório
+Ciclo de disciplinas|As matérias escolhidas|Os blocos distribuídos|A pausa do ciclo|Retome a sequência
+Importação de material|O arquivo escolhido|A leitura do formato|A confirmação|Abra o material
+Painel de revisão|Os temas vencidos|A ordem sugerida|A revisão concluída|Confira a fila
+## compare
+Dois cargos e remuneração|Os cargos comparados|Vencimentos iniciais|Parcelas distintas|Leia as condições
+Vagas por carreira|As carreiras listadas|Vagas por cargo|Distribuição regional|Confira a fonte
+Requisitos de formação|Dois requisitos|Escolaridade exigida|Condições específicas|Leia os editais
+Bancas e formatos|Duas bancas|Tipos de questão|Regras de pontuação|Planeje o treino
+Editais de anos distintos|As versões selecionadas|Assuntos incluídos|Assuntos retirados|Revise as diferenças
+Jornadas de trabalho|Dois regimes|Horas semanais|Regras do cargo|Confira as atribuições
+Métodos de revisão|Dois métodos|Tempo empregado|Recuperação observada|Escolha o teste
+Pré e pós-edital|Dois momentos|Base comum|Prioridade temporal|Ajuste a rotina
+Concorrência por vaga|Os números inscritos|Vagas disponíveis|Razão calculada|Compare com cautela
+Notas de corte|Duas seleções|Escalas de nota|Critérios distintos|Leia o contexto
+Benefícios por cargo|Os benefícios listados|Condições de acesso|Limites por regime|Confira a norma
+Etapas de seleção|Duas seleções|Ordem das etapas|Caráter eliminatório|Planeje o prazo
+Disciplinas por edital|Dois programas|Assuntos em comum|Conteúdo exclusivo|Priorize a base
+Questões objetivas e discursivas|Dois formatos|Critérios de correção|Tempo necessário|Monte o treino
+Tempo e acerto|Dois blocos|Tempo médio|Taxa de acerto|Escolha o ajuste
+Planos de estudo|Dois calendários|Horas por matéria|Cobertura de temas|Compare a carga
+Distribuição de vagas|Duas regiões|Vagas imediatas|Cadastro de reserva|Confira a lotação
+Provas de anos diferentes|Dois cadernos|Peso por disciplina|Mudança de perfil|Revise o histórico
+Materiais de estudo|Dois formatos|Tempo de leitura|Uso em revisão|Escolha o material
+Carreiras por atribuição|Duas carreiras|Tarefas principais|Requisitos distintos|Leia a descrição
+## metrics
+Evolução de acertos|O período inicial|Acertos por semana|Mudanças observadas|Defina a revisão
+Horas de estudo|A carga semanal|Tempo por disciplina|Semanas atípicas|Ajuste a meta
+Incidência por assunto|O conjunto de provas|Contagem por tema|Base da proporção|Escolha prioridades
+Distribuição de questões|O total analisado|Grupos por disciplina|Percentuais calculados|Leia os limites
+Nota de corte histórica|A série disponível|Escala da prova|Mudanças de regra|Interprete a série
+Ranking de assuntos|Os assuntos contados|Ordem por frequência|Empates registrados|Confira a base
+Tempo por questão|Os tempos medidos|Mediana e extremos|Questões demoradas|Planeje o treino
+Erros por causa|Os erros registrados|Grupos por motivo|Padrão dominante|Escolha uma ação
+Progresso do edital|Os tópicos previstos|Tópicos concluídos|Revisões pendentes|Atualize o plano
+Cobertura de disciplinas|O universo de temas|Cobertura atual|Lacunas por peso|Escolha o próximo
+Taxa de revisão|Os cartões previstos|Revisões concluídas|Atrasos acumulados|Ajuste a fila
+Comparação mensal|Dois períodos|Base de comparação|Variação observada|Confira o contexto
+Distribuição de notas|As notas coletadas|Faixas de resultado|Concentração observada|Leia a dispersão
+Planejado e realizado|As horas previstas|As horas registradas|Diferença por tema|Revise a meta
+Desempenho por banca|As provas selecionadas|Acertos por banca|Tamanho da amostra|Escolha o treino
+Variação por disciplina|A base inicial|Série por matéria|Oscilações recentes|Revise a hipótese
+Tempo de revisão|As sessões registradas|Tempo por tema|Pontos de demora|Ajuste o bloco
+Frequência de estudo|Os dias disponíveis|Dias estudados|Sequências interrompidas|Retome a rotina
+Taxa de abandono|As questões iniciadas|Questões concluídas|Motivos registrados|Escolha a correção
+Projeção identificada|Os dados históricos|Hipótese adotada|Faixa projetada|Leia a incerteza
+## tutorial
+Criar um plano|Abra o planejamento|Informe seus horários|Confira a distribuição|Salve o plano
+Configurar horários|Abra as preferências|Selecione os dias|Revise a carga|Salve a agenda
+Importar material|Abra a biblioteca|Escolha o arquivo|Confira a leitura|Abra o material
+Resolver uma questão|Escolha a disciplina|Leia o enunciado|Marque a resposta|Leia o comentário
+Criar flashcard|Abra os cartões|Escreva a pergunta|Informe a resposta|Salve o cartão
+Revisar flashcards|Abra a fila|Responda ao cartão|Registre a lembrança|Confira a próxima data
+Montar simulado|Escolha os filtros|Defina a quantidade|Inicie a sessão|Confira o resultado
+Ler métricas|Abra o painel|Selecione o período|Leia o recorte|Escolha uma revisão
+Verticalizar edital|Abra o edital|Selecione o cargo|Confira os tópicos|Salve a lista
+Filtrar questões|Abra o banco|Escolha a banca|Refine por assunto|Abra o resultado
+Salvar favorito|Abra o recurso|Marque o favorito|Acesse a coleção|Reabra o item
+Registrar uma nota|Selecione um trecho|Abra a anotação|Escreva a nota|Salve e confira
+Revisar erros|Abra o histórico|Filtre respostas erradas|Leia o fundamento|Agende o retorno
+Alterar uma meta|Abra o plano|Selecione a meta|Ajuste a carga|Confirme a mudança
+Consultar atualizações|Abra os avisos|Escolha uma alteração|Leia o trecho|Confira o impacto
+Retomar uma sessão|Abra o histórico|Localize a sessão|Confira o ponto salvo|Continue a tarefa
+Exportar relatório|Abra o painel|Selecione o período|Confira os dados|Baixe o arquivo
+Organizar disciplinas|Abra o ciclo|Selecione matérias|Distribua os blocos|Salve a ordem
+Consultar uma aula|Busque o tema|Abra a aula|Leia o material|Marque o progresso
+Reagendar revisão|Abra a fila|Escolha o tema|Ajuste a data|Confirme o retorno
+## mapping
+Direito constitucional por tema|O conjunto de provas|Direitos fundamentais|Controle constitucional|Defina a prioridade
+Direito administrativo por tema|A base de questões|Atos administrativos|Responsabilidade civil|Monte a sequência
+Português por assunto|Os itens selecionados|Interpretação textual|Gramática aplicada|Priorize as lacunas
+Matemática por assunto|As provas analisadas|Álgebra e funções|Probabilidade|Distribua o treino
+Informática por tema|O recorte por banca|Redes e sistemas|Segurança|Escolha o próximo tema
+Contabilidade por tema|A base contábil|Patrimônio|Lançamentos|Revise as relações
+Administração por assunto|Os itens coletados|Planejamento|Gestão de pessoas|Organize os blocos
+Legislação por cargo|O edital selecionado|Normas gerais|Normas específicas|Marque os tópicos
+Raciocínio lógico por banca|As provas da banca|Proposições|Equivalências|Escolha os exercícios
+Estatística por assunto|A amostra analisada|Medidas centrais|Dispersão|Planeje a revisão
+Geografia por tema|O conjunto de provas|Território|População|Priorize o mapa
+História por período|A base histórica|Períodos recorrentes|Mudanças institucionais|Organize a linha
+Arquivologia por assunto|Os itens selecionados|Classificação|Guarda documental|Monte os cartões
+Ética por banca|As questões reunidas|Princípios|Dilemas práticos|Escolha os casos
+Mapa de edital fiscal|O programa fiscal|Disciplinas de peso|Assuntos recorrentes|Distribua o tempo
+Mapa de edital policial|O programa policial|Etapas e matérias|Temas comuns|Revise a base
+Mapa de edital bancário|O programa bancário|Conhecimentos básicos|Conhecimentos específicos|Monte o ciclo
+Mapa de edital administrativo|O programa do cargo|Normas locais|Conteúdo geral|Escolha prioridades
+Recorrência entre bancas|Duas bases de provas|Assuntos compartilhados|Diferenças de ênfase|Planeje a prática
+Matriz de dificuldade|Os assuntos listados|Acerto observado|Peso no edital|Escolha o foco
+## question
+Múltipla escolha comentada|O enunciado|As alternativas|A justificativa|Confira a resposta
+Certo ou errado|A afirmação|A regra aplicável|O detalhe decisivo|Marque o resultado
+Questão de crase|A frase proposta|A regência|O teste de substituição|Confira a alternativa
+Questão de porcentagem|Os valores iniciais|A base do cálculo|A operação|Confira o resultado
+Questão de legalidade|O caso administrativo|A norma aplicável|A conduta permitida|Justifique a resposta
+Questão de lógica|As proposições|A tabela verdade|A equivalência|Confira a conclusão
+Questão contábil|A operação descrita|As contas envolvidas|O lançamento|Confira o saldo
+Questão de estatística|Os dados fornecidos|A medida pedida|O cálculo|Interprete a resposta
+Questão de informática|O cenário técnico|O conceito cobrado|As alternativas|Confira o fundamento
+Questão de interpretação|O texto de apoio|A tese central|A inferência|Justifique a escolha
+Questão de licitações|A situação de compra|A regra do procedimento|A exceção|Confira o enquadramento
+Questão de funções|A expressão fornecida|O domínio|O cálculo pedido|Confira a solução
+Questão de redes|O pacote transmitido|A camada envolvida|O encaminhamento|Marque a resposta
+Questão discursiva|O comando da banca|Os pontos exigidos|A resposta estruturada|Confira o espelho
+Revisão de questão anulada|A questão original|O fundamento contestado|A decisão publicada|Registre o aprendizado
+## interview
+Entrevista com aprovado|O contexto do relato|A rotina de estudos|A dificuldade central|A orientação final
+Depoimento sobre revisão|O período de preparo|O método usado|O resultado percebido|O limite do relato
+Conversa com professor|A pergunta inicial|A explicação|O exemplo prático|A síntese autorizada
+Entrevista sobre banca|O contexto da prova|A análise do padrão|Um exemplo comentado|A recomendação
+Relato de mudança de carreira|A situação anterior|A decisão tomada|O período de transição|O balanço pessoal
+Entrevista com especialista|A pergunta central|O fundamento|A ressalva|A conclusão
+Pronunciamento em contexto|A fala autorizada|O ato relacionado|O alcance da fala|A fonte oficial
+Podcast sobre rotina|A pergunta do episódio|A resposta do convidado|O exemplo relatado|A ideia central
+Depoimento de primeira prova|A preparação|A chegada|A experiência|O que foi aprendido
+Conversa sobre planejamento|A rotina disponível|A escolha do método|O ajuste realizado|A lição prática
+Entrevista sobre questões|A dificuldade relatada|A técnica de leitura|O exemplo|A recomendação
+Relato de retorno aos estudos|O período de pausa|O plano de retorno|A adaptação|A reflexão final
+Entrevista sobre edital|O documento em pauta|O requisito explicado|A dúvida recorrente|A leitura indicada
+Conversa sobre dados|A pergunta sobre métricas|A origem dos dados|A interpretação|A limitação
+Depoimento de uso da plataforma|O objetivo do aluno|O recurso demonstrado|A experiência relatada|O próximo passo

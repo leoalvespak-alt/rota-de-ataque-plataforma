@@ -19,7 +19,7 @@ import { join } from 'node:path'
 const schema = process.env.DESIGN_SCHEMA === 'design' ? 'design' : 'public'
 const table = (name: 'motion_assets' | 'motion_jobs' | 'motion_job_assets') => `"${schema}"."${name}"`
 const selectionSchema = z.object({
-  catalogVersion: z.string().max(20), aspect: z.literal('9:16'), renderer: z.enum(['hyperframes', 'remotion']),
+  catalogVersion: z.string().max(20), aspect: z.enum(['9:16', '16:9', '4:5', '1:1']), renderer: z.enum(['hyperframes', 'remotion']),
   items: z.array(z.object({ id: z.string().max(180), order: z.number().int().positive(),
     params: z.record(z.string(), z.union([z.string().max(40000), z.number().finite()])) })).min(1).max(40),
 })

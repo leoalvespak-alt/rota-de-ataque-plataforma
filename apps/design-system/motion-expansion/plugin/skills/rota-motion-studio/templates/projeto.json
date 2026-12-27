@@ -1,0 +1,33 @@
+{
+  "title": "Título do projeto",
+  "flow": "autonomo",
+  "mode": "editorial",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 8,
+  "brief": {
+    "objective": "Apresentar a relação central",
+    "audience": "Definir pelo pedido",
+    "platform": "Definir pelo pedido",
+    "message": "Uma mudança observável",
+    "nextAction": ""
+  },
+  "references": [],
+  "safeInsets": [86, 192, 194, 442],
+  "assets": [],
+  "scenes": [
+    {
+      "id": "abertura",
+      "start": 0,
+      "end": 3,
+      "intent": "Apresentar a relação central"
+    },
+    {
+      "id": "desfecho",
+      "start": 3,
+      "end": 8,
+      "intent": "Mostrar a consequência"
+    }
+  ]
+}

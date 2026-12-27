@@ -1,0 +1,12 @@
+{
+  "catalogSha256": "ade9805ddcec121f32ee5c3f49b0a17b56021d2373b0ec155eb862da7ccbba57",
+  "rendererSha": "93ba1b7dcea46737acac8d0b02d0fc199d6766696b60bce22da7246e111bbd01",
+  "passed": 1150,
+  "failed": 0,
+  "aspects": [
+    "9:16",
+    "16:9",
+    "4:5",
+    "1:1"
+  ]
+}

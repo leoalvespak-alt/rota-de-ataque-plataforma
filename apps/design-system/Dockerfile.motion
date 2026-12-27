@@ -12,6 +12,9 @@ RUN pnpm install --frozen-lockfile --filter @plataforma/design-system... --filte
 FROM dependencies AS motion-source
 COPY apps/design-system apps/design-system
 RUN node apps/design-system/scripts/stage-motion-runtime.mjs /tmp/motion-release \
+    && cp apps/design-system/motion-publication-audit.json apps/design-system/motion-publication-audits/$(node -p "require('./apps/design-system/motion-release/current.json').releaseId").json \
+    && cp /tmp/motion-release/expansion-audit.json apps/design-system/motion-publication-audit.json \
+    && rm /tmp/motion-release/expansion-audit.json \
     && rm -rf apps/design-system/motion-release apps/design-system/public/motion-assets \
     && mv /tmp/motion-release apps/design-system/motion-release
 

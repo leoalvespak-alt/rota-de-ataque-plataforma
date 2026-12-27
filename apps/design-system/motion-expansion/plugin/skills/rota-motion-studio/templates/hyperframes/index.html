@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Composição Rota</title>
+  <style>
+    html, body { margin: 0; }
+    #main { position: relative; width: __WIDTH__px; height: __HEIGHT__px; overflow: hidden; }
+    #ground { position: absolute; inset: 0; background: #eae3d3; }
+  </style>
+</head>
+<body>
+  <main id="main" data-composition-id="main" data-start="0" data-duration="__DURATION__"
+        data-width="__WIDTH__" data-height="__HEIGHT__" data-fps="__FPS__">
+    <div id="ground"></div>
+  </main>
+  <script src="gsap.min.js"></script>
+  <script src="motion.js"></script>
+  <script src="graphics.js"></script>
+  <script src="composition.js"></script>
+</body>
+</html>

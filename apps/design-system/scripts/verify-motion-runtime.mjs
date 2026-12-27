@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 const app = fileURLToPath(new URL('../', import.meta.url))
 const staged = resolve(process.argv[2])
-const audit = JSON.parse(readFileSync(join(app, 'motion-publication-audit.json'), 'utf8'))
+const expandedAudit = join(staged, 'expansion-audit.json')
+const audit = JSON.parse(readFileSync(existsSync(expandedAudit) ? expandedAudit : join(app, 'motion-publication-audit.json'), 'utf8'))
 const root = join(staged, audit.releaseId)
 const catalog = JSON.parse(readFileSync(join(root, 'library/catalog.json'), 'utf8'))
 const allowed = new Set(audit.items.filter(i => i.decision === 'allow').map(i => i.id))
@@ -16,7 +17,7 @@ for (const item of catalog.items.filter(i => !allowed.has(i.id))) {
   if (!needed.has(item.source.file) && existsSync(join(root, item.source.file))) throw Error(`Fonte pendente no runtime: ${item.id}`)
 }
 const dir = mkdtempSync(join(tmpdir(), 'rota-runtime-test-'))
-const runtime = join(app, 'motion-release', audit.releaseId)
+const runtime = root
 const cli = join(root, 'scripts/library.mjs')
 const defaults = item => Object.fromEntries(Object.entries(item.parameters).map(([key, rule]) => [key, rule.default]))
 const entry = (item, order) => ({ id: item.id, order, params: defaults(item) })

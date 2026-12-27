@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stageExpansionRuntime } from '../motion-expansion/build.mjs'
+import { reviewedAudit } from '../motion-expansion/legacy-review.mjs'
 
 // Prepara somente os arquivos autorizados para as imagens da API e do worker.
 const app = fileURLToPath(new URL('../', import.meta.url))
@@ -15,6 +17,9 @@ const history = join(app, 'motion-publication-audits')
 const audits = [audit, ...(existsSync(history) ? readdirSync(history).filter(f => f.endsWith('.json'))
   .map(f => JSON.parse(readFileSync(join(history, f), 'utf8'))) : [])]
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+const currentRelease = join(base,current.releaseId)
+const currentCatalog = JSON.parse(readFileSync(join(currentRelease,'library/catalog.json'),'utf8'))
+const reviewed = reviewedAudit(app,audit,currentCatalog,currentRelease)
 mkdirSync(out, { recursive: true })
 copyFileSync(join(base, 'current.json'), join(out, 'current.json'))
 for (const record of audits) {
@@ -23,7 +28,8 @@ for (const record of audits) {
   const catalogBytes = readFileSync(join(source, 'library/catalog.json'))
   if (sha(catalogBytes) !== record.catalogSha256) throw Error('Catálogo divergente.')
   const catalog = JSON.parse(catalogBytes), manifest = JSON.parse(readFileSync(join(source, 'manifest.json'), 'utf8'))
-  const allowed = new Set(record.items.filter(item => item.decision === 'allow').map(item => item.id))
+  const effective = record.releaseId === current.releaseId ? reviewed : record
+  const allowed = new Set(effective.items.filter(item => item.decision === 'allow').map(item => item.id))
   const paths = new Set()
   for (const item of catalog.items.filter(item => allowed.has(item.id))) {
     for (const path of [item.source.file, item.renderFile, item.previewFile, item.posterFile, ...item.dependencies].filter(Boolean)) paths.add(path)
@@ -45,3 +51,5 @@ for (const record of audits) {
   console.log(`${record.releaseId}: ${allowed.size} IDs autorizados no runtime.`)
 }
 if (!audits.some(record => record.releaseId === current.releaseId)) throw Error('Auditoria atual ausente.')
+const expanded = stageExpansionRuntime(app, out, current.releaseId, reviewed)
+console.log(`Release expandida ${expanded.releaseId}: ${expanded.additions.length} recursos originais.`)

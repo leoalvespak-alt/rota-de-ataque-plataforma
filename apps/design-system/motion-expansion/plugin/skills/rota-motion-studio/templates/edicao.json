@@ -1,0 +1,19 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "clips": [
+    {
+      "path": "captura.mp4",
+      "in": 1.2,
+      "out": 4.2,
+      "speed": 1
+    },
+    {
+      "path": "b-roll.mp4",
+      "in": 0,
+      "out": 2,
+      "speed": 1
+    }
+  ]
+}
