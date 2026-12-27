@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { motionDefaults, motionDimensions, motionPrompt, motionRelevance, normalizeMotion, validateMotion, type MotionCatalog, type MotionSelection } from './contract'
+import { motionDefaults, motionDimensions, motionPrompt, motionRelevance, normalizeMotion, validateMotion, type MotionCatalog, type MotionItem, type MotionSelection } from './contract'
 
 const root = join(process.cwd(), 'motion-release')
 const current = JSON.parse(readFileSync(join(root, 'current.json'), 'utf8')) as { releaseId: string }
@@ -14,13 +14,16 @@ const selection: MotionSelection = {
 
 describe('contrato Motion', () => {
   it('confere proporções e duração de composições longas', () => {
-    const expanded = { ...item, aspects: ['9:16','16:9','4:5','1:1'], parameters: {
-      ...item.parameters, duration: { ...item.parameters.duration, max: 1800 },
+    const durationRule = item.parameters.duration
+    if (!durationRule) throw Error('Parâmetro de duração ausente.')
+    const expanded: MotionItem = { ...item, aspects: ['9:16','16:9','4:5','1:1'], parameters: {
+      ...item.parameters, duration: { ...durationRule, max: 1800 },
     } }
-    const long = { ...selection, aspect: '16:9' as const, items: [{ id:item.id, order:1, params:{...motionDefaults(expanded),duration:1800} }] }
+    const longItem = { id:item.id, order:1, params:{...motionDefaults(expanded),duration:1800} }
+    const long = { ...selection, aspect: '16:9' as const, items: [longItem] }
     expect(motionDimensions('16:9')).toEqual([1920,1080])
     expect(validateMotion(long,{...catalog,items:[expanded]})).toEqual([])
-    expect(validateMotion({...long,items:[{...long.items[0],params:{...long.items[0].params,duration:1801}}]},
+    expect(validateMotion({...long,items:[{...longItem,params:{...longItem.params,duration:1801}}]},
       {...catalog,items:[expanded]}).length).toBeGreaterThan(0)
   })
   it('ordena termos equivalentes e descarta consultas sem correspondência', () => {

@@ -206,7 +206,7 @@ async function processJob(job: Job) {
     const video = probe.streams.find(s => s.codec_type === 'video')
     const duration = Number(probe.format.duration)
     const [width, height] = motionDimensions(job.selection.aspect)
-    if (video?.width !== width || video.height !== height || !Number.isFinite(duration) || Math.abs(duration - cursor) > 1 ||
+    if (!video || video.width !== width || video.height !== height || !Number.isFinite(duration) || Math.abs(duration - cursor) > 1 ||
         (tracks.length && !probe.streams.some(s => s.codec_type === 'audio'))) throw Error('MP4 inválido.')
     const size = (await stat(finalVideo)).size
     if (size > 2 * 1024 * 1024 * 1024) throw Error('MP4 acima do limite.')
