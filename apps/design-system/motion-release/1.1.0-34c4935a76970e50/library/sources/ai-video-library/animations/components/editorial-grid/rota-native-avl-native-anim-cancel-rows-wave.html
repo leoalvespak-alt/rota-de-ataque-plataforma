@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+<meta charset="utf-8" />
+<title>Editorial Grid: Status Rows Flip to Cancelled</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="cancel-rows-wave" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../../../native-runtime/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = {
+    duration: 3.2, headline: "CANCELLED", live: "ACTIVE", dead: "CANCELLED", rowsAt: 0.05, flipAt: 0.95, outAt: 2.92, presenter: "a",
+    plans: [["Pro", "$199 / mo"], ["Team", "$49 / seat"], ["Basic", "$19 / mo"], ["Studio", "$99 / mo"]],
+  };
+window.ROTA_NATIVE_DEFAULTS=JSON.parse(JSON.stringify(CONFIG)); Object.assign(CONFIG,window.ROTA_NATIVE_PARAMS);
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter, { shot: { s: 1.3, top: 446, cx: 464 } }); cam(a, { s: 1.36, top: 432, cx: 458 }, CONFIG.duration, "none", 0);
+  EG.rows(tl, A.back, CONFIG.plans, { at: CONFIG.rowsAt, flip: CONFIG.flipAt, out: CONFIG.outAt, live: CONFIG.live, dead: CONFIG.dead });
+  EG.word(tl, A.back, CONFIG.headline, [72, 300, 936, 238], { at: CONFIG.flipAt - 0.1, out: CONFIG.outAt, col: "red" });
+  tl.to(S.red, { opacity: 0.8, duration: 0.5 }, CONFIG.flipAt + 0.1); EG.ring(tl, S, 540, 900, CONFIG.flipAt + 0.1, "red"); EG.rim(tl, a, "Rred", CONFIG.flipAt + 0.2, 0.9, 0.4); EG.rim(tl, a, "Lred", CONFIG.flipAt + 0.2, 0.4, 0.4);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cancel-rows-wave"] = tl;
+})();
+</script>
+
+
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

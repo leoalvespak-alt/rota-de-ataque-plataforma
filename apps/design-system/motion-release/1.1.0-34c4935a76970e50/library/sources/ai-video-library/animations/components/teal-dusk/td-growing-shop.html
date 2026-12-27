@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Two Shops, One Grows Floor By Floor</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-growing-shop" data-start="0" data-duration="4.0" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="gs"></svg><div id="gs-t" class="td-title" style="left:64px;top:130px;font-size:138px;color:#FBF3E6"></div></div><div class="td-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { title: ["Their growth"], big: "Their shop", small: "Your shop" };
+  const DUR = 4.0, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  const X = TD.tx, CR = TD.CR, K = TD.K, win = (x, y, w, h, k) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#0A2C31"/><g class="gs-l" data-k="${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="url(#td-lamp)"/><path d="M${x + w / 2} ${y}V${y + h}M${x} ${y + h * .48}H${x + w}" stroke="#C97A3A" stroke-opacity=".55" stroke-width="5"/></g>`, A = [0, 1, 2, 3];
+  const shop = (m) => `<rect y="-330" width="600" height="330" fill="${m ? "#F3E7D3" : "#C9D6D3"}"/>${win(34, -160, 168, 118, 0)}${win(398, -160, 168, 118, 1)}<rect x="240" y="-172" width="120" height="172" rx="14" fill="#14565B"/><rect x="256" y="-154" width="88" height="96" rx="8" fill="url(#td-lamp)"/><rect x="-14" y="-244" width="628" height="16" rx="8" fill="#14565B"/>${Array.from({ length: 8 }, (_, k) => `<path d="M${k * 75} -232h75v46a37.5 37.5 0 0 1 -75 0z" fill="${k % 2 ? CR : "#FF8A5C"}"/>`).join("")}<rect x="60" y="-316" width="480" height="62" rx="16" fill="${m ? "url(#td-ag)" : "#14565B"}"/>${X(m ? CONFIG.big : CONFIG.small, 300, -270, 46, m ? K : CR)}`;
+  const floor = (k) => `<g id="gs-f${k}"><rect x="${k % 2 ? 12 : 0}" y="${-520 - 190 * k}" width="${k % 2 ? 576 : 600}" height="194" fill="${k % 2 ? "#2A8C92" : "#1F767C"}"/><rect x="-10" y="${-338 - 190 * k}" width="620" height="16" rx="8" fill="${CR}"/>${A.map((n) => win(46 + n * 134, -484 - 190 * k, 98, 112, 2 + k * 4 + n)).join("")}</g>`;
+  const sky = [[-30, 150, 420], [130, 110, 600], [250, 170, 360], [430, 120, 520], [560, 160, 700], [730, 130, 460], [870, 120, 640], [1000, 140, 400]].map(([x, w, h]) => `<rect x="${x}" y="${1480 - h}" width="${w}" height="${h}" rx="8"/>`).join(""), cloud = (k) => `<g class="gs-c"><rect x="-120" y="-24" width="240" height="56" rx="28"/><circle cx="-34" cy="-26" r="46"/><circle cx="34" cy="-40" r="58"/></g>`;
+  const man = (c) => `<g class="gs-m"><path stroke="#0B2E33" stroke-width="11" stroke-linecap="round"/><rect x="-21" y="-92" width="42" height="66" rx="20" fill="${c}"/><circle cy="-114" r="20" fill="#FFD9B0"/><rect x="16" y="-58" width="24" height="28" rx="6" fill="#FFC35A"/></g>`;
+  q("#gs").innerHTML = `<rect width="1080" height="1920" fill="url(#td-dusk)"/><g id="gs-s"><circle r="430" fill="url(#td-glow)"/><circle r="200" fill="url(#td-orb)"/></g><g fill="${CR}" opacity=".5">${cloud()}${cloud()}${cloud()}</g><g fill="#0F474D">${sky}</g><rect y="1480" width="1080" height="440" fill="#0A2C31"/><rect y="1480" width="1080" height="18" fill="#2A8C92"/><path id="gs-r" d="M-300 1640H1400" stroke="${CR}" stroke-opacity=".3" stroke-width="12" stroke-dasharray="70 60" stroke-linecap="round"/><g id="gs-a">${[3, 2, 1, 0].map(floor).join("")}<g id="gs-o"><rect x="-16" y="-1112" width="632" height="26" rx="13" fill="${CR}"/><rect x="70" y="-1166" width="120" height="58" rx="10" fill="#14565B"/><path d="M470 -1112V-1262" stroke="${CR}" stroke-width="9" stroke-linecap="round"/><path id="gs-g" fill="url(#td-ag)"/></g>${shop(true)}</g><g id="gs-b">${shop(false)}</g>${["#FF8A5C", CR, "#FFC35A", "#2A8C92", "#FF8A5C"].map(man).join("")}`;
+  const LT = TD.qq(".gs-l"), CL = TD.qq(".gs-c"), MN = TD.qq(".gs-m"), PM = [[-120, 250, .7, 1.5], [1180, 420, 1.2, 1.9], [-150, 330, 1.6, 1.5], [1200, 380, 2, 1.6], [-130, 300, 2.3, 1.3]], CP = [[170, 560, .8], [930, 420, .62], [560, 760, .5]];
+  TD.drive(tl, 0, DUR, (t) => { const g = io((t - .9) / .9), s2 = lerp(.74, .4, g), set = (e, v) => e.setAttribute("transform", v); set(q("#gs-a"), `translate(${lerp(72, 84, g).toFixed(1)} 1480) scale(${lerp(.74, .925, g).toFixed(4)})`); set(q("#gs-b"), `translate(${(1030 - 600 * s2).toFixed(1)} 1480) scale(${s2.toFixed(4)})`);
+    let off = 0; A.forEach((k) => { off += 190 * (1 - back((t - 1.1 - k * .3) / .5)); set(q("#gs-f" + k), `translate(0 ${off.toFixed(1)})`); }); set(q("#gs-o"), `translate(0 ${off.toFixed(1)})`);
+    let f = "M470 -1258"; for (let x = 0; x <= 110; x += 10) f += `L${470 + x} ${(-1258 + 9 * Math.sin(x / 18 - t * 9) * x / 110).toFixed(1)}`; for (let x = 110; x >= 0; x -= 10) f += `L${470 + x} ${(-1194 + 9 * Math.sin(x / 18 - t * 9) * x / 110).toFixed(1)}`; q("#gs-g").setAttribute("d", f + "Z");
+    LT.forEach((e) => { const k = +e.dataset.k, a = k < 2 ? .4 + k * .12 : 1.45 + Math.floor((k - 2) / 4) * .3 + ((k * 5) % 4) * .09; e.style.opacity = cl((t - a) / .12); }); set(q("#gs-s"), `translate(800 ${lerp(1500, 640, out(t / 2.6)).toFixed(1)})`); CL.forEach((e, k) => set(e, `translate(${CP[k][0] + (k % 2 ? -1 : 1) * t * 16} ${CP[k][1]}) scale(${CP[k][2]})`)); q("#gs-r").setAttribute("stroke-dashoffset", (-t * 60).toFixed(1));
+    MN.forEach((e, k) => { const [a, b, s, d] = PM[k], p = cl((t - s) / d), w = 13 * Math.sin(t * 13 + k); set(e, `translate(${lerp(a, b, p).toFixed(1)} ${(1480 - 6 * Math.abs(Math.sin(t * 13 + k))).toFixed(1)}) scale(${a < b ? 1 : -1} 1)`); e.style.opacity = p <= 0 || p >= 1 ? 0 : Math.min(1, (1 - p) * 8); e.firstElementChild.setAttribute("d", `M-5 -34L${(-5 + w).toFixed(1)} 0M5 -34L${(5 - w).toFixed(1)} 0`); }); });
+  TD.words(tl, "#gs-t", CONFIG.title, 1.3, .2);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-growing-shop"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

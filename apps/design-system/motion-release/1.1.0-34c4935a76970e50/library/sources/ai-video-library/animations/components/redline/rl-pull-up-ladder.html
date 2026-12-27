@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Pull-up ladder beside valuation card</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="rl-pull-up-ladder" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="rl-persp">
+    <div id="rig" class="rl-rig">
+      <div id="world" class="rl-world">
+        <div class="rl-desk" data-rl-desk></div>
+        <div id="mc" class="rl-doc" style="left:392px;top:520px;width:636px;height:690px;background:#fff;padding:38px 42px">
+          <div style="display:flex;justify-content:space-between;font-size:30px;font-weight:600;color:#5B554D">
+            <span style="color:#141210">NASDAQ: MRLN</span>
+            <span>Market cap</span>
+          </div>
+          <div style="font-size:138px;font-weight:800;line-height:1.12;letter-spacing:-0.03em;margin-top:34px;position:relative;display:inline-block">
+            $410B
+            <i id="h2t" class="rl-hl" style="left:0;bottom:8px;width:100%;height:18px"></i>
+          </div>
+          <div style="position:relative;display:inline-block;margin-top:18px;padding:12px 24px;border-radius:10px;background:#141210;color:#fff;font-size:32px;font-weight:600">
+            Oct 14, 2026
+            <span style="position:absolute;top:-12px;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#FF3B1F;box-shadow:inset 4px 4px 0 rgba(255,255,255,0.4)"></span>
+          </div>
+          <svg style="position:absolute;left:42px;right:42px;bottom:98px;width:552px;height:210px" viewBox="0 0 552 210" fill="none">
+            <g stroke="#141210" stroke-opacity="0.11" stroke-width="2"><path d="M0 190H552M0 128H552M0 66H552"/></g>
+            <path d="M0 176 L72 158 L142 166 L216 124 L298 134 L388 82 L470 92 L552 22 L552 200 L0 200 Z" fill="rgba(255,59,31,0.14)"/>
+            <path d="M0 176 L72 158 L142 166 L216 124 L298 134 L388 82 L470 92 L552 22" stroke="#FF3B1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="552" cy="22" r="12" fill="#fff"/><circle cx="552" cy="22" r="8" fill="#FF3B1F"/>
+          </svg>
+          <div style="position:absolute;right:42px;bottom:34px;font-size:30px;font-weight:600;color:#5B554D">$118.40 at close, Oct 14</div>
+        </div>
+        <div id="lad" style="position:absolute;left:50px;top:220px;width:300px;height:1120px">
+          <svg style="position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 24px 20px rgba(50,38,26,0.28))" width="300" height="1120" fill="none" stroke="#FF3B1F" stroke-width="20" stroke-linecap="round" stroke-dasharray="1">
+            <path id="rl1" pathLength="1" d="M48 1120V-700"/>
+            <path id="rl2" pathLength="1" d="M252 1120V-700"/>
+            <path id="rg0" pathLength="1" d="M48 1020H252"/>
+            <path id="rg1" pathLength="1" d="M48 860H252"/>
+            <path id="rg2" pathLength="1" d="M48 700H252"/>
+            <path id="rg3" pathLength="1" d="M48 540H252"/>
+            <path id="rg4" pathLength="1" d="M48 380H252"/>
+            <path id="rg5" pathLength="1" d="M48 220H252"/>
+            <path id="rg6" pathLength="1" d="M48 60H252"/>
+            <path id="rg7" pathLength="1" d="M48 -100H252"/>
+          </svg>
+        </div>
+        <div id="ev" class="rl-chip" style="left:52px;top:1388px;width:300px;height:98px;line-height:98px;font-size:36px">Everyone else</div>
+      </div>
+    </div>
+  </div>
+  <img id="light" class="rl-light" data-rl-light alt="" />
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    label: "Everyone else"
+  };
+  RL.fill();
+  document.querySelector("#ev").textContent = CONFIG.label;
+  const tl = gsap.timeline({ paused: true });
+  gsap.set(["#rl1", "#rl2", "#rg0", "#rg1", "#rg2", "#rg3", "#rg4", "#rg5", "#rg6", "#rg7"], { strokeDashoffset: 1 });
+  gsap.set("#h2t", { scaleX: 0 });
+  gsap.set("#mc", { rotation: 1.4 });
+  tl.set("#rig", { scale: 0.94, rotationX: 10, rotationY: -3 }, 0);
+  tl.to("#rig", { scale: 1.0, rotationX: 2, rotationY: 2, duration: 1.2, ease: "sine.inOut" }, 0);
+  RL.draw(tl, "#rl1", 0.16, 0.56, "power2.out");
+  RL.draw(tl, "#rl2", 0.22, 0.56, "power2.out");
+  for (let i = 0; i < 8; i++) RL.draw(tl, `#rg${i}`, 0.34 + i * 0.08, 0.16, "power2.out");
+  tl.fromTo("#ev", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.65);
+  tl.fromTo("#mc", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.48, ease: "power4.out" }, 0.3);
+  tl.to("#lad", { y: -1180, duration: 0.72, ease: "power3.in" }, 1.6);
+  tl.to("#ev", { opacity: 0.62, duration: 0.4 }, 1.85);
+  tl.to("#rig", { scale: 1.05, rotationX: 0, rotationY: -2, duration: 1.4, ease: "power2.inOut" }, 1.8);
+  RL.stroke(tl, "#h2t", 2.25, 0.42, "power2.inOut");
+  tl.to("#light", { x: 48, y: 40, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rl-pull-up-ladder"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

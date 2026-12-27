@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Boxed Word-by-Word Caption</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/crimson-noir/theme.css" />
+<style>
+#bx .cn-line{top:1262px}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="crimson-word-box" data-start="0" data-duration="2.8" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="a"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="a"></div></div>
+  <div class="cn-vig"></div><div class="cn-fall"></div>
+  <div id="bx" class="cn-layer"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { words: [["Today", 0.1], ["I'm", 0.46], ["using", 0.66], ["all", 1.05], ["of", 1.3], ["it", 1.5], ["here", 1.75]] };
+  const DUR = 2.8, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#cam", { scale: 1.26 }, { scale: 1.32, duration: DUR, ease: "none" }, 0);
+  CN.boxes(tl, "#bx", CONFIG.words, 2.65);
+  tl.set({}, {}, DUR);
+  window.__timelines["crimson-word-box"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

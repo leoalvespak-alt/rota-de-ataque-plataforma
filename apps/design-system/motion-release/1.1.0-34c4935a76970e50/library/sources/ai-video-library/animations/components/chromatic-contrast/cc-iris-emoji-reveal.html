@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Circular Iris Reveal + Floating Reaction Emojis</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-iris-emoji-reveal" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ier-mb" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="ier-mb-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="iris" class="cc-scene cc-light">
+    <div id="grp" class="cc-abs" style="inset:0;">
+      <img id="em-joy" class="cc-prop" style="width:185px;" alt="" />
+      <img id="em-melt" class="cc-prop" style="width:310px;" alt="" />
+      <img id="em-diag" class="cc-prop" style="width:140px;" alt="" />
+      <div id="txt" class="cc-txt-d" style="position:absolute;left:244px;top:912px;font-size:100px;font-weight:600;letter-spacing:-0.048em;">
+        <span id="w1" style="display:inline-block;"></span>&nbsp;<span id="w2" style="display:inline-block;"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    word1: "stop",
+    word2: "acting",
+    emojiJoy: "../../../themes/styles/chromatic-contrast/assets/emoji-joy.png",
+    emojiMelt: "../../../themes/styles/chromatic-contrast/assets/emoji-melting.png",
+    emojiDiag: "../../../themes/styles/chromatic-contrast/assets/emoji-diagonal.png"
+  };
+
+  document.getElementById("w1").textContent = CONFIG.word1;
+  document.getElementById("w2").textContent = CONFIG.word2;
+  document.getElementById("em-joy").src = CONFIG.emojiJoy;
+  document.getElementById("em-melt").src = CONFIG.emojiMelt;
+  document.getElementById("em-diag").src = CONFIG.emojiDiag;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#grp", { x: 0, filter: "none" }, 0);
+  tl.fromTo("#iris", { clipPath: "circle(14px at 50% 50%)" }, { clipPath: "circle(1300px at 50% 50%)", duration: 0.34, ease: "sine.in" }, 0.12);
+  tl.fromTo("#w1", { opacity: 0 }, { opacity: 1, duration: 0.10 }, 0.24);
+  tl.fromTo("#w2", { opacity: 0 }, { opacity: 1, duration: 0.20 }, 0.38);
+
+  tl.fromTo("#em-joy", { x: 654, y: 372, scale: 0.35, opacity: 0, rotation: -6 }, { x: 654, y: 362, scale: 0.96, opacity: 1, rotation: 0, duration: 0.34, ease: "back.out(1.6)" }, 0.42);
+  tl.to("#em-joy", { scale: 1.08, x: 676, y: 336, duration: 1.4, ease: "sine.inOut" }, 0.76);
+
+  tl.fromTo("#em-melt", { x: 642, y: 1054, scale: 0.4, opacity: 0, rotation: -5 }, { x: 642, y: 1038, scale: 1.02, opacity: 1, rotation: 0, duration: 0.34, ease: "back.out(1.5)" }, 0.46);
+  tl.to("#em-melt", { scale: 1.24, x: 654, y: 1058, duration: 1.4, ease: "sine.inOut" }, 0.80);
+
+  tl.fromTo("#em-diag", { x: 88, y: 884, scale: 0.25, opacity: 0, rotation: -12 }, { x: 88, y: 884, scale: 1.02, opacity: 1, rotation: 0, duration: 0.26, ease: "back.out(1.8)" }, 0.62);
+  tl.to("#em-diag", { x: 72, scale: 1.08, duration: 1.3, ease: "sine.inOut" }, 0.88);
+
+  // Whip out left with horizontal blur
+  tl.set("#grp", { filter: "url(#ier-mb)" }, 2.38);
+  tl.fromTo("#ier-mb-blur", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: 0.18, ease: "power2.in" }, 2.38);
+  tl.fromTo("#grp", { x: 0 }, { x: -1180, duration: 0.38, ease: "power3.inOut" }, 2.38);
+  tl.to("#ier-mb-blur", { attr: { stdDeviation: "0 0" }, duration: 0.16 }, 2.60);
+  tl.set("#grp", { filter: "none" }, 2.78);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-iris-emoji-reveal"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

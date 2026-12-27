@@ -1,0 +1,38 @@
+/* Marigold: natural-colour speaker, mixed-type lockups, one warm yellow accent, black and white rooms. 1080x1920 stage. */
+@font-face { font-family: "MgInter"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "MgInterItalic"; src: url("../../../assets/fonts/inter-latin-700-italic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "MgAnton"; src: url("../../../assets/fonts/anton-regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "MgScript"; src: url("../../../assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "MgCaslon"; src: url("../../../assets/fonts/libre-caslon-condensed-700.woff2") format("woff2"); font-display: block; }
+:root { --mg-yellow: #FFCD30; --mg-yellow-ink: #F0B000; --mg-ink: #111113; --mg-paper: #FBFBFA; --mg-red: #EC1E2C; --mg-black: #030303; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff; font-family: "MgInter", Arial, sans-serif; }
+.mg-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--mg-black); }
+.mg-layer { position: absolute; inset: 0; }
+
+/* rooms */
+.mg-black { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 100%, rgba(255,255,255,.07), transparent 75%), repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 13px), var(--mg-black); }
+.mg-white { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 56% at 50% 50%, transparent 30%, var(--mg-paper) 92%), repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 2px, transparent 2px 120px), repeating-linear-gradient(90deg, rgba(0,0,0,.13) 0 2px, transparent 2px 120px), var(--mg-paper); }
+
+/* photographic stand-in (a fictional, generated presenter): replace with the real clip and its cutout, in its own colours */
+.mg-room { position: absolute; inset: 0; background-size: cover; background-position: 50% 40%; }
+.mg-subject { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.mg-fall { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(0,0,0,.62) 92%), radial-gradient(ellipse 80% 70% at 50% 42%, transparent 55%, rgba(0,0,0,.42)); }
+
+/* lockup */
+.mg-lock { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; }
+.mg-row { display: flex; align-items: baseline; justify-content: center; gap: 18px; white-space: nowrap; }
+.mg-g { font: 600 64px/1.12 "MgInter"; letter-spacing: -.03em; }
+.mg-i { font: 88px/1.08 "MgInterItalic"; letter-spacing: -.04em; }
+.mg-c { font: 250px/1.06 "MgAnton"; letter-spacing: -.012em; }
+.mg-s { font: 226px/.86 "MgScript"; letter-spacing: -.035em; }
+.mg-k { font: 128px/1.04 "MgCaslon"; letter-spacing: -.01em; }
+.mg-y { color: var(--mg-yellow); text-shadow: 0 0 14px rgba(255,190,40,.42), 0 0 60px rgba(255,180,20,.50); }
+.mg-onwhite { color: var(--mg-ink); }
+.mg-onwhite .mg-y { color: var(--mg-yellow-ink); text-shadow: none; }
+.mg-ch { display: inline-block; white-space: pre; will-change: transform, filter, opacity; }
+.mg-glow { filter: drop-shadow(0 0 8px rgba(255,255,255,.5)) drop-shadow(0 0 34px rgba(255,255,255,.35)); }
+.mg-glow-y { filter: drop-shadow(0 0 10px rgba(255,200,40,.6)) drop-shadow(0 0 40px rgba(255,180,20,.45)); }
+
+/* finishing: film grain over everything, warm film leak for cuts back to the speaker */
+.mg-grain { position: absolute; inset: -260px; opacity: .10; mix-blend-mode: overlay; pointer-events: none; }

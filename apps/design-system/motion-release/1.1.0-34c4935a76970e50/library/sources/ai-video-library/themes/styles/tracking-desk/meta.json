@@ -1,0 +1,41 @@
+{
+  "id": "theme-style-tracking-desk",
+  "group": "styles",
+  "slug": "tracking-desk",
+  "title": "Tracking Desk",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "AI, tech, and visual-forensics explainers of 45 to 85 seconds combining a natural talking head with live UI windows, continuous camera flights, cursor moves, and one amber tracking motif",
+  "desc": "A deep navy architectural cutting mat carrying crisp white rounded UI windows, a black-and-white cursor, and one warm amber (#ffbe2e) accent for highlights, reticles, and 3D wireframes. Opens with a live floating clip card over the natural presenter, dives through a glowing iris transition onto the desk, glides continuously between boards with van Wijk camera flights and real motion blur, and pairs word-by-word growing white caption cards with sparse UI sound effects.",
+  "palette": [
+    "#0b1f40",
+    "#fdfdfb",
+    "#10151f",
+    "#ffbe2e",
+    "#5c6678",
+    "#0f1624"
+  ],
+  "how": "Link themes/styles/tracking-desk/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/tracking-desk/THEME.md",
+  "preview": "themes/styles/tracking-desk/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "navy",
+    "cutting-mat",
+    "desk",
+    "ui",
+    "cursor",
+    "amber",
+    "tracking",
+    "reticle",
+    "iris",
+    "talking-head",
+    "van-wijk",
+    "clean",
+    "premium"
+  ]
+}

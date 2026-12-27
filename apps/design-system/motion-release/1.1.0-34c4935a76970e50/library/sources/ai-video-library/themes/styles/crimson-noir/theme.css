@@ -1,0 +1,40 @@
+/* Crimson Noir — reusable theme tokens & primitives (1080x1920 9:16 stage)
+   Dark half: low-key room, glowing white type, crimson flash-in. Light half: white room, crimson type.
+   Swap --cr and --cr-rgb to re-skin to any accent. */
+@font-face { font-family: "InterTightV"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root {
+  --cr: #E8152E;
+  --cr-rgb: 232, 21, 46;
+  --ink: #0B0E13;
+  --paper: #FBFAF8;
+  --money: #40D678;
+  --glow: 0 0 14px rgba(255, 255, 255, .30), 0 0 60px rgba(255, 255, 255, .42);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); font-family: "InterTightV", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+.cn-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+.cn-layer { position: absolute; inset: 0; }
+
+/* dark room: photographic stand-in, already defocused and cool with one warm lamp. The real footage gets the grade in THEME.md. */
+.cn-room { position: absolute; inset: 0; background-size: 100% 100%; }
+.cn-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 72% 62% at 50% 42%, transparent 42%, rgba(0, 0, 0, .46) 100%); }
+
+/* white room */
+.cn-white { position: absolute; inset: 0; background: radial-gradient(ellipse 76% 60% at 50% 48%, var(--paper) 40%, #e9e7e4 100%); }
+
+/* type */
+.cn-line { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; line-height: 1; }
+.cn-l { font-weight: 300; font-size: 84px; letter-spacing: -.045em; text-shadow: var(--glow); }
+.cn-b { font-weight: 700; font-size: 100px; letter-spacing: -.045em; text-shadow: var(--glow); }
+.cn-x { font-weight: 900; font-size: 176px; letter-spacing: -.032em; text-shadow: var(--glow); }
+.cn-giant { font-weight: 900; letter-spacing: -.03em; transform-origin: 50% 100%; text-shadow: var(--glow); }
+.cn-red { color: var(--cr); text-shadow: 0 0 60px rgba(var(--cr-rgb), .45); }
+.cn-ink { color: var(--cr); font-weight: 800; letter-spacing: -.05em; text-shadow: 0 0 26px rgba(var(--cr-rgb), .28); }
+.cn-box { display: inline-block; background: var(--cr); color: #fff; font-weight: 700; font-size: 66px; letter-spacing: -.035em; line-height: 82px; padding: 0 20px; border-radius: 7px; }
+.cn-ch { display: inline-block; white-space: pre; will-change: transform, filter, opacity; }
+.cn-fade { -webkit-mask-image: linear-gradient(180deg, #000 44%, rgba(0, 0, 0, .03) 88%); mask-image: linear-gradient(180deg, #000 44%, rgba(0, 0, 0, .03) 88%); }
+
+/* photographic stand-in for the presenter cutout (swap for a real matte); light falls off below the chin so white type reads */
+.cn-subject { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.cn-fall { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 56%, rgba(5, 7, 10, .58) 72%, rgba(5, 7, 10, .80) 100%); pointer-events: none; }
+.cn-grain { position: absolute; inset: -260px; opacity: .10; mix-blend-mode: overlay; pointer-events: none; }

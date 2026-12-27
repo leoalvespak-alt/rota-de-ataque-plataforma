@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ember Coin — Version rolls over, price stays</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/ember-coin/theme.css" />
+</head>
+<body>
+<div id="stage" class="ec-stage" data-composition-id="ec-same-price-roll" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/ember-coin/ec-kit.js"></script>
+<script src="../../../themes/styles/ember-coin/ec-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 3.0,
+    face: null,                    // stamped on the coin: null = the bolt, "logo.svg" or "logo.png" = your logo, "AI" = short text
+    unit: "PER MONTH, SAMPLE NUMBERS",
+    rows: [
+      { name: "Model", fixed: "5.", from: "4", to: "5", price: ["$4", "$20"], pill: "same as 5.4", img: "../../../themes/styles/ember-coin/assets/curve-close.webp" },
+      { name: "Mini", fixed: "5.", from: "4", to: "5", price: ["$2", "$10"], pill: "same as 5.4", img: "../../../themes/styles/ember-coin/assets/curve-close-teal.webp" },
+    ],
+    caption: { text: "for the", key: "SAME PRICE", at: 1.5 },
+  };
+  const tl = gsap.timeline({ paused: true });
+  EC.scene.samePrice(document.getElementById("stage"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["ec-same-price-roll"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Romance Comic: 1960s romance comic page. Four print inks on cream paper. */
+@font-face { font-family: "RcTitle"; src: url("../../../assets/fonts/bowlby-one.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "RcVoice"; src: url("../../../assets/fonts/comic-neue-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+@font-face { font-family: "RcCap"; src: url("../../../assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "RcCap"; src: url("../../../assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+:root { --rc-page: #ead9b5; --rc-box: #f3e3bd; --rc-balloon: #fbf1d6; --rc-ink: #120f0e; --rc-teal: #17808d; --rc-teal-deep: #0a4a55; --rc-red: #ff3b38; --rc-red-flat: #e2332f; }
+.rc-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--rc-page); font-family: "RcCap"; }
+.rc-stage * { box-sizing: border-box; margin: 0; }
+.rc-page, .rc-fill { position: absolute; inset: 0; } .rc-page { overflow: hidden; background: var(--rc-page); }
+.rc-fill > img, .rc-in > img { position: absolute; }
+/* panel: an inked window; .rc-in is what the camera moves */
+.rc-panel { position: absolute; border: 9px solid var(--rc-ink); overflow: hidden; background: #14707d; } .rc-in { position: absolute; inset: 0; }
+.rc-frame { position: absolute; inset: 0; z-index: 20; pointer-events: none; border: 26px solid var(--rc-page); } .rc-frame::after { content: ""; position: absolute; inset: 0; border: 9px solid var(--rc-ink); }
+.rc-dots { position: absolute; inset: -40px; background: radial-gradient(var(--rc-teal-deep) 24%, transparent 26%) 0 0/20px 20px, var(--rc-teal); }
+.rc-photo { filter: contrast(1.05) saturate(.94); }
+.rc-title { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "RcTitle"; line-height: 1; color: #f7e7c0; text-shadow: 7px 7px 0 var(--rc-ink); -webkit-text-stroke: 10px var(--rc-ink); paint-order: stroke fill; white-space: nowrap; font-variant-numeric: tabular-nums; } .rc-title.r { color: var(--rc-red); }
+.rc-box { position: absolute; background: var(--rc-box); border: 6px solid var(--rc-ink); color: var(--rc-ink); font: italic 700 50px/1.08 "RcVoice"; padding: 16px 26px 18px; text-transform: uppercase; white-space: nowrap; } .rc-box.r { background: var(--rc-red-flat); color: var(--rc-balloon); }
+.rc-balloon { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 10; } .rc-balloon svg { position: absolute; inset: 0; overflow: visible; width: 1080px; height: 1920px; }
+.rc-balloon div { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font: italic 700 56px/1.03 "RcVoice"; text-transform: uppercase; color: var(--rc-ink); }
+/* cutting: one line cut out of a printed page */
+.rc-cutting { position: absolute; background: #fff; box-shadow: 0 14px 26px rgba(18,15,14,.45); padding: 16px 24px 18px; transform-origin: 0 50%; z-index: 9; font: 500 52px/1.2 Georgia, "Times New Roman", serif; color: #1b1a19; white-space: nowrap; }
+.rc-cutting mark { position: relative; background: none; color: inherit; } .rc-cutting mark i { position: absolute; z-index: -1; left: -6px; right: -6px; bottom: 2px; height: 52%; background: #ff6f66; transform-origin: 0 50%; } .rc-cutting > span { position: relative; z-index: 1; display: inline-block; }
+.rc-burst { position: absolute; z-index: 21; } .rc-burst div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font: italic 700 44px/1 "RcVoice"; color: var(--rc-balloon); text-transform: uppercase; }
+/* captions: words sit on one black strip and land one by one */
+.rc-cap { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; z-index: 30; font: 600 52px/1.15 "RcCap"; color: #f7e7c0; } .rc-cap span { display: inline-block; background: var(--rc-ink); padding: 13px 7px 13px 8px; } .rc-cap span:first-child { padding-left: 24px; } .rc-cap span:last-child { padding-right: 24px; } .rc-cap .k { color: #ff5650; font-weight: 800; }
+.rc-grain { position: absolute; inset: 0; z-index: 40; opacity: .13; mix-blend-mode: multiply; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"); }

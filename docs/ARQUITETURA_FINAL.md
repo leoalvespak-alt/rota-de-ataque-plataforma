@@ -1,5 +1,9 @@
 # Arquitetura editorial vigente
 
+## Biblioteca Motion do Design
+
+O código local acrescenta catálogo versionado, prévia em origem isolada, API de jobs e worker de vídeo ao Design. A liberação operacional permanece condicionada às verificações descritas em [Biblioteca Motion](BIBLIOTECA_MOTION.md). O Prospector mantém sua fronteira atual.
+
 ## Correção do Radar em 19/10/2026
 
 O [runbook de tarefas editoriais](runbooks/task-runtime.md#radar-coleta-e-fila-de-classificação-19102026) descreve a correção do acúmulo histórico do PCI. A coleta diária incremental consulta apenas a listagem atual; varredura histórica exige modo `full` explícito. Registros sem data ficam fora da seleção para IA. A fila elegível contém somente notícias com publicação confirmada nos últimos 30 dias, excluindo datas futuras, e é contada separadamente do acervo. O DeepSeek classifica; o JEV é uma verificação posterior para aprovação automática e sua falha conserva a revisão humana.

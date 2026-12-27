@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Crowd Shrinks to 3 Tiles → Pixel Word Assembly</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#bg { z-index: 0; }
+#hero { z-index: 1; }
+#pres { z-index: 2; transform: translateY(190px); }
+#vig { z-index: 3; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-crowd-to-few-pixels" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="bg" class="lt-layer" width="1080" height="1920"></canvas>
+  <canvas id="hero" class="lt-layer" width="1080" height="1920"></canvas>
+  <img id="pres" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-b.webp" alt="" />
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/lime-tv/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    word: "VIP ONLY",
+    tileCoords: [[140, 560], [540, 230], [940, 560]]
+  };
+
+  const { cl, pr, io, out, inn, back, rnd, cells, drawLime, drawDark, drawPic, PIC_PERSON, PIC_BUILDING } = window.LT;
+  const B = document.getElementById("bg").getContext("2d");
+  const H = document.getElementById("hero").getContext("2d");
+  const WORD = cells(CONFIG.word);
+  const PICK = CONFIG.tileCoords;
+
+  function render(t) {
+    // Living world: acid lime -> dark iris at 1.45s
+    drawLime(B, t);
+    if (t >= 1.45) {
+      const e = io(pr(t, 1.45, 0.44));
+      B.save();
+      B.beginPath();
+      B.arc(540, 230, 2200 * e, 0, 6.2832);
+      B.clip();
+      drawDark(B, t);
+      B.restore();
+      if (e < 1) {
+        B.strokeStyle = "#d3f528";
+        B.lineWidth = 28 * (1 - e);
+        B.beginPath();
+        B.arc(540, 230, 2200 * e, 0, 6.2832);
+        B.stroke();
+      }
+    }
+
+    H.clearRect(0, 0, 1080, 1920);
+    // Phase 1: crowd drops out leaving 3 tiles
+    if (t <= 1.80) {
+      const end = pr(t, 1.44, 0.34);
+      for (let j = 0; j < 15; j++) for (let i = 0; i < 8; i++) {
+        const x = 68 + i * 135, y = 60 + j * 135, d = Math.hypot(x - 540, y - 700);
+        const a = back(pr(t, 0.05 + d / 4600, 0.24));
+        const off = io(pr(t, 0.56 + d / 2800, 0.28));
+        if (a <= 0 || (t > 0.9 && PICK.some(p => Math.abs(p[0] - x) < 105 && Math.abs(p[1] - y) < 105))) continue;
+        drawPic(H, PIC_PERSON, x, y, 11.5 * a * (1 - 0.78 * off) * (1 - end), `rgba(12,15,7,${0.92 - 0.62 * off})`);
+      }
+      PICK.forEach((p, i) => {
+        const e = back(pr(t, 0.78 + i * 0.1, 0.30)), z = e * (1 - inn(end)), b = 96 * z;
+        if (z <= 0.02) return;
+        H.save();
+        H.translate(p[0], p[1] + 6 * Math.sin(t * 4 + i * 2));
+        H.rotate(0.07 * Math.sin(t * 3 + i * 1.7));
+        H.shadowColor = "rgba(30,40,0,.45)"; H.shadowBlur = 30; H.shadowOffsetY = 16;
+        H.fillStyle = "#0c0f07"; H.beginPath(); H.roundRect(-b, -b, 2 * b, 2 * b, 40 * z); H.fill();
+        H.shadowColor = "transparent";
+        drawPic(H, PIC_BUILDING, 0, 0, 15 * z, "#d3f528");
+        H.restore();
+      });
+    }
+
+    // Phase 2: particles assemble from the 3 tiles into the pixel word
+    if (t >= 1.50) {
+      const cw = 920 / WORD.w, ch = 25, x0 = 80, y0 = 264;
+      const ex = pr(t, 2.95, 0.45);
+      const gh = pr(t, 2.05, 0.45) * (1 - pr(t, 2.95, 0.25));
+      if (gh > 0) for (let r = 0; r < 6; r++) {
+        const yy = ((r * 310 - t * 150) % 2000 + 2000) % 2000 - 200;
+        const sh = (r & 1 ? 1 : -1) * (t - 2) * 46;
+        H.fillStyle = `rgba(205,242,34,${0.13 * gh})`;
+        H.beginPath();
+        for (const [a, b] of WORD.c) H.rect(x0 + a * cw + sh, yy + b * ch, cw - 3, ch - 3);
+        H.fill();
+      }
+      WORD.c.forEach(([a, b], i) => {
+        const s = PICK[i % 3];
+        const q = out(pr(t, 1.52 + rnd(i) * 0.28 + a * 0.005, 0.56));
+        if (q <= 0) return;
+        const tx = x0 + a * cw;
+        const ty = y0 + b * ch + 5 * Math.sin(a * 0.22 - t * 6) * pr(t, 2.2, 0.35);
+        const bend = Math.sin(q * Math.PI) * (rnd(i + 9) - 0.5) * 480;
+        const g = inn(cl(ex * 1.5 - rnd(i + 3) * 0.5));
+        const x = s[0] + (tx - s[0]) * q + bend + (rnd(i) - 0.5) * 480 * g;
+        const y = s[1] + (ty - s[1]) * q + bend * 0.4 - 880 * g;
+        const k = 0.5 + 0.5 * q;
+        const sh = cl(1 - Math.abs(((t - 2.15) * 46 % 95) - a - b * 0.6) / 5);
+        H.fillStyle = `rgb(${(211 + 44 * sh) | 0},${(245 + 10 * sh) | 0},${(40 + 190 * sh) | 0})`;
+        H.fillRect(x, y, (cw - 1.5) * k, (ch - 1.5) * k);
+      });
+    }
+  }
+
+  const tl = gsap.timeline({ paused: true }), S = { t: 0 };
+  tl.to(S, { t: CONFIG.duration, duration: CONFIG.duration, ease: "none", onUpdate: () => render(S.t) }, 0);
+  tl.set({}, {}, CONFIG.duration);
+  render(0);
+  window.__timelines["lt-crowd-to-few-pixels"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

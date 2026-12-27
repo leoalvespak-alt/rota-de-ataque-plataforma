@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useDropzone } from 'react-dropzone'
 import { toast } from 'sonner'
 import { useLibraryStore, RENDER_CATEGORIES, type RenderCategory } from '@/stores/useLibraryStore'
@@ -89,6 +90,7 @@ export function RendersView() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-heading text-2xl text-brand-red">Biblioteca de Renders</h2>
+          <Link to="/renders/video" className="rounded-md border border-ui-border px-3 py-2 text-sm">Renders de vídeo</Link>
           <div {...getRootProps()}>
             <input {...getInputProps()} />
             <HeaderPrimaryButton type="button">+ Upload Render (PNG sem fundo)</HeaderPrimaryButton>

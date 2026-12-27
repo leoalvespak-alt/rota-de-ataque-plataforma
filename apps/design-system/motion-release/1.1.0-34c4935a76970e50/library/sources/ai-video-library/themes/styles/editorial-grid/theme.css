@@ -1,0 +1,106 @@
+/* Editorial Grid: warm-dark graded talking head on a 72px architectural grid, giant condensed type behind the head,
+   acid lime for live, crimson for stopped. 1080x1920 stage. */
+@font-face { font-family: "EgAnton"; src: url("../../../assets/fonts/anton-regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "EgInter"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "EgMono"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+:root {
+  --eg-black: #0c0907;      /* ground */
+  --eg-umber: #261c15;      /* warm mid of the graded room */
+  --eg-glass: #1c1714;      /* card body */
+  --eg-lime: #9bff00;       /* live, paid, open, the key word */
+  --eg-lime-hi: #a6ff14;
+  --eg-lime-lo: #8cf000;
+  --eg-red: #ff3342;        /* cancelled, blocked, locked: only after the turn */
+  --eg-red-lo: #e81f31;
+  --eg-white: #ffffff;
+  --eg-bone: #d9d0c7;       /* foot of the white type gradient */
+  --eg-ink: #141004;        /* text on lime */
+  --eg-cell: 72px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff; font-family: "EgInter", Arial, sans-serif; }
+.eg-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--eg-black); }
+.eg-layer, .eg-scene, .eg-3d { position: absolute; inset: 0; }
+.eg-scene { transform-origin: 50% 40%; }
+.eg-3d { perspective: 1600px; perspective-origin: 50% 50%; }   /* one lens for every tilted card, the floor and the ladder */
+.eg-3d > * { position: absolute; left: 540px; top: 960px; }
+
+/* ---- set: graded room, haze, grid, floor (back to front) ---- */
+.eg-bg { position: absolute; inset: 0; overflow: hidden; }
+.eg-room { position: absolute; inset: -70px; background-size: cover; background-position: 50% 40%; filter: blur(16px) brightness(.40) contrast(1.32) saturate(1.25) sepia(.22); }
+.eg-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,9,7,.62), rgba(12,9,7,.18) 34%, rgba(12,9,7,.34) 62%, rgba(12,9,7,.90) 100%); }
+.eg-haze { position: absolute; inset: 0; mix-blend-mode: screen; }
+.eg-amber { background: radial-gradient(ellipse 520px 640px at 4% 44%, rgba(196,92,28,.44), transparent 72%), radial-gradient(ellipse 620px 420px at 50% 20%, rgba(112,76,46,.30), transparent 74%); }
+.eg-hot { background: radial-gradient(ellipse 560px 640px at 44% 36%, rgba(222,112,36,.55), transparent 72%); opacity: 0; }
+.eg-green { background: radial-gradient(ellipse 440px 760px at 88% 30%, rgba(108,186,8,.62), transparent 74%); opacity: 0; }
+.eg-alert { background: linear-gradient(90deg, transparent 48%, rgba(150,10,24,.30) 62%, rgba(214,18,38,.72) 79%, rgba(150,10,24,.42) 90%, transparent 104%); opacity: 0; }
+.eg-bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,166,84,.55) 0 55%, rgba(255,186,110,.95) 66%, transparent 70%); mix-blend-mode: screen; }
+.eg-grid { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 0v72M0 36h72' stroke='%23fff0de' stroke-opacity='.13' stroke-width='1.4'/%3E%3Cpath d='M29.5 36h13M36 29.5v13' stroke='%23fff0de' stroke-opacity='.30' stroke-width='2.4'/%3E%3C/svg%3E") 0 -12px / var(--eg-cell) var(--eg-cell); }
+.eg-ring { --r: 0px; --x: 50%; --y: 40%; --c: 255,236,214; position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(rgba(var(--c),.9) 2.4px, transparent 2.4px) 0 23px / 72px 72px, linear-gradient(90deg, rgba(var(--c),.9) 2.4px, transparent 2.4px) 35px 0 / 72px 72px, rgba(var(--c),.10);
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) - 170px), #000 var(--r), transparent calc(var(--r) + 80px));
+  mask-image: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) - 170px), #000 var(--r), transparent calc(var(--r) + 80px)); }
+.eg-3d > .eg-floor { left: -1260px; top: 770px; width: 3600px; height: 1500px; transform: translateZ(330px) rotateX(90deg);
+  background: radial-gradient(ellipse 760px 640px at 60% 0%, rgba(140,235,10,.30), transparent 78%), radial-gradient(ellipse 980px 900px at 46% 12%, rgba(214,112,36,.26), transparent 78%), linear-gradient(rgba(255,240,222,.34) 3px, transparent 3px) 0 0 / 91px 91px, linear-gradient(90deg, rgba(255,240,222,.30) 3px, transparent 3px) 44px 0 / 91px 91px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0 48%, transparent 92%); mask-image: linear-gradient(180deg, #000 0 48%, transparent 92%); }
+
+/* ---- presenter: a fictional, generated stand-in. Swap the images for your footage and its cutout ---- */
+.eg-who { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.eg-who > * { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.eg-cut { filter: brightness(.95) contrast(1.06) saturate(1.03); }
+.eg-sil { opacity: .62; }                                      /* soft shadow the person throws on the type */
+.eg-edge { opacity: .80; }                                     /* darkens the last few px of the cutout so no light fringe shows */
+.eg-rim { mix-blend-mode: screen; opacity: 0; }                /* lime or crimson light on one shoulder, follows the graphics */
+
+/* ---- display type behind the head ---- */
+.eg-word { position: absolute; filter: drop-shadow(0 0 22px rgba(255,238,220,.20)); }
+.eg-word > div { position: absolute; inset: 0; }
+.eg-word i { position: absolute; left: 0; top: 0; display: block; font-style: normal; white-space: pre; }
+.eg-word b { display: block; font-weight: 400; font-family: "EgAnton"; line-height: 1.505; transform-origin: 0 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, #fff 21%, #fbf7f2 52%, var(--eg-bone) 78%); }
+.eg-word.lime { filter: drop-shadow(0 0 26px rgba(140,240,0,.52)); }
+.eg-word.lime b { background-image: linear-gradient(180deg, var(--eg-lime-hi) 21%, var(--eg-lime-lo) 78%); }
+.eg-word.red { filter: drop-shadow(0 0 26px rgba(255,40,56,.50)); }
+.eg-word.red b { background-image: linear-gradient(180deg, #ff4a56 21%, var(--eg-red-lo) 78%); }
+.eg-word.line b { background: none; -webkit-text-stroke: 4px rgba(255,250,244,.55); }
+.eg-word.line.lime b { -webkit-text-stroke-color: rgba(155,255,0,.75); }
+.eg-reel { position: absolute; overflow: hidden; }
+.eg-reel s { position: absolute; left: 0; top: 0; display: block; text-decoration: none; font-family: "EgAnton"; text-align: center; }
+.eg-anton { font-family: "EgAnton"; font-weight: 400; line-height: 1; letter-spacing: -.004em; white-space: nowrap; }
+
+/* ---- dark glass: tween --k from 0 to 1 to turn a card crimson ---- */
+.eg-glass { --k: 0; position: absolute; border-radius: 40px; background: linear-gradient(118deg, rgba(74,62,52,.86), rgba(30,23,20,.90) 52%, rgba(52,42,36,.86)); box-shadow: 0 34px 80px rgba(0,0,0,.46); overflow: hidden; }
+.eg-glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(118deg, rgba(104,26,28,.96), rgba(48,11,13,.97) 52%, rgba(80,17,21,.96)); opacity: var(--k); }
+.eg-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255,244,230,.14), transparent 50%); box-shadow: inset 0 0 0 2.6px rgba(255,246,236,.42), inset 0 0 0 calc(var(--k) * 3.4px) rgba(255,92,92,.95); }
+.eg-big { font: 800 72px/1 "EgInter"; letter-spacing: -.025em; white-space: nowrap; }
+.eg-sub { font: 500 42px/1 "EgInter"; color: rgba(255,240,226,.78); letter-spacing: -.01em; white-space: nowrap; }
+.eg-mono { font: 500 40px/1 "EgMono"; white-space: nowrap; }
+.eg-pill { position: absolute; display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 99px; font: 64px/1 "EgAnton"; background: var(--eg-lime); color: var(--eg-ink); white-space: nowrap; }
+.eg-pill.red { background: var(--eg-red); color: #fff; }
+.eg-tile { position: absolute; display: grid; place-items: center; border-radius: 27%; background: rgba(255,246,236,.96); color: #1a120d; }
+.eg-tile svg { width: 60%; height: 60%; }
+.eg-bar { position: absolute; border-radius: 16px; background: rgba(255,246,236,.15); overflow: hidden; }
+.eg-bar i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--eg-lime) 0 17px, transparent 17px 24px); }
+.eg-bar i.red { background: repeating-linear-gradient(90deg, #ff404a 0 17px, transparent 17px 24px); }
+.eg-hl { position: relative; display: inline-block; padding: 0 13px; margin: 0 -3px; }
+.eg-hl u { position: absolute; inset: 4% 0 0; border-radius: 10px; background: var(--eg-lime); transform: scaleX(0); transform-origin: 0 50%; }
+.eg-hl.red u { background: var(--eg-red); }
+.eg-hl span { position: relative; }
+.eg-label { position: absolute; font: 46px/1 "EgAnton"; color: rgba(255,244,232,.84); white-space: nowrap; }
+.eg-glow { filter: drop-shadow(0 0 16px rgba(140,240,0,.55)); }
+
+/* ---- padlock, barrier, framed portrait ---- */
+.eg-lock { position: absolute; left: -118px; top: -118px; width: 236px; height: 236px; }
+.eg-lock svg { position: absolute; left: -62px; top: -62px; width: 360px; height: 360px; overflow: visible; filter: drop-shadow(0 0 26px rgba(255,40,45,.55)); }
+.eg-barrier { width: 460px; height: 2500px; border-right: 9px solid #ffe9e4; box-shadow: 0 0 70px rgba(255,40,56,.55);
+  background: linear-gradient(90deg, rgba(255,60,70,.55) 0 5px, transparent 5px), linear-gradient(rgba(255,130,120,.44) 4px, transparent 4px) 0 0 / 100% 72px, linear-gradient(90deg, rgba(255,130,120,.30) 5px, transparent 5px) 0 0 / 92px 100%, linear-gradient(90deg, rgba(120,6,18,.55), rgba(206,14,34,.66)); }
+.eg-frame-room, .eg-frame-cut { position: absolute; inset: 0; }
+.eg-frame-room div { position: absolute; inset: 0; background-size: cover; filter: brightness(.42) contrast(1.2) saturate(1.15) sepia(.15); }
+.eg-frame-line, .eg-frame-shadow { position: absolute; border-radius: 26px; }
+.eg-frame-line { box-shadow: inset 0 0 0 3px rgba(255,245,232,.80); }
+.eg-frame-line.top { clip-path: inset(110px 0 0 0); }          /* second copy of the line, over the shoulders but not over the head */
+.eg-frame-shadow { box-shadow: 0 44px 90px 10px rgba(0,0,0,.70); }
+
+/* ---- finish: vignette and film grain, on top of everything ---- */
+.eg-finish { position: absolute; inset: 0; pointer-events: none; z-index: 60; }
+.eg-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1330px at 50% 47%, transparent 46%, rgba(6,4,3,.46)), linear-gradient(180deg, transparent 74%, rgba(8,5,4,.72)); }
+.eg-grain { position: absolute; inset: -260px; opacity: .13; mix-blend-mode: overlay; background: url("assets/grain.webp") 0 0 / 480px 480px; }

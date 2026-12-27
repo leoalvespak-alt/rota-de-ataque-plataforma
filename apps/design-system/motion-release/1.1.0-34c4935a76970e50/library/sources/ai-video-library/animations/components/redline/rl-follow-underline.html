@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Behind-head Follow close with underline</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="rl-follow-underline" data-start="0" data-duration="2.8" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam" style="position:absolute;inset:0;transform-origin:540px 920px">
+    <div class="rl-room" data-rl-bg="c"></div>
+    <div class="rl-shade"></div>
+    <div style="position:absolute;inset:0">
+      <div id="hd" class="rl-hook" style="top:378px;font-size:56px;line-height:70px;font-weight:600;letter-spacing:-0.02em"></div>
+      <div class="rl-msk" style="top:444px;height:250px;font-size:230px;line-height:240px"><span id="fw"></span></div>
+      <i id="ul" class="rl-ul" style="left:130px;top:664px;width:820px"></i>
+    </div>
+    <img class="rl-subject" data-rl-fg="c" alt="" />
+  </div>
+  <div class="rl-cs"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 2.8,
+    handle: "@creatorhandle",
+    word: "Follow"
+  };
+  RL.fill();
+  document.querySelector("#hd").textContent = CONFIG.handle;
+  document.querySelector("#fw").textContent = CONFIG.word;
+
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#ul", { scaleX: 0 });
+  tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.04, y: -18, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+  tl.fromTo("#hd", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.25);
+  tl.fromTo("#fw", { yPercent: 108 }, { yPercent: 0, duration: 0.44, ease: "power4.out" }, 0.38);
+  RL.stroke(tl, "#ul", 1.1, 0.36, "power3.inOut");
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rl-follow-underline"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

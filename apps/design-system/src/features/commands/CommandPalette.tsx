@@ -5,6 +5,7 @@ import { useFeatureFlags } from '@/domain/featureFlags'
 
 interface Props { onTab: (tab: AppTab) => void; onSave: () => void; onExport: () => void }
 const tabs: { id: AppTab; title: string }[] = [
+  { id: 'motion', title: 'Abrir Biblioteca Motion' },
   { id: 'create', title: 'Abrir Criar arte' }, { id: 'brand', title: 'Abrir Marca' }, { id: 'ai-config', title: 'Abrir IA' }, { id: 'renders', title: 'Abrir Renders' }, { id: 'history', title: 'Abrir Histórico' },
 ]
 

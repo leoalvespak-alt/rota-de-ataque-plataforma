@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Stretched Glow Word Behind Head</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#g{top:655px;transform:scaleY(1.75)}
+#w{display:inline-block}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-behind-head-giant" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="d"></div><div class="cn-vig"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="d"></div></div>
+  <div class="cn-fall"></div>
+  <div class="cn-line cn-l" style="top:1290px"><span id="s"></span></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { setup: "I quit", word: "COMFORT", hit: 0.65 };
+  const DUR = 3.0, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#back").innerHTML = '<div id="g" class="cn-line cn-giant"><span id="w"></span></div>'; $("#w").textContent = CONFIG.word;
+  const fit = () => { $("#w").style.fontSize = "200px"; $("#w").style.fontSize = (200 * 960) / $("#w").offsetWidth + "px"; }; fit(); if (document.fonts) document.fonts.ready.then(fit);
+  $("#s").textContent = CONFIG.setup;
+  CN.letters(tl, "#s", 0.12); CN.out(tl, "#s", 0.55);
+  CN.pop(tl, "#w", CONFIG.hit);
+  tl.fromTo("#cam", { scale: 1.2 }, { scale: 1.02, duration: 0.34, ease: "power4.out" }, CONFIG.hit - 0.05);
+  tl.to("#cam", { x: 9, y: -7, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, CONFIG.hit + 0.02); tl.to("#cam", { x: 0, y: 0, duration: 0.08 }, CONFIG.hit + 0.28);
+  tl.to("#cam", { scale: 1.06, duration: 1.8, ease: "none" }, CONFIG.hit + 0.4);
+  CN.out(tl, "#g", 2.75);
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-behind-head-giant"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

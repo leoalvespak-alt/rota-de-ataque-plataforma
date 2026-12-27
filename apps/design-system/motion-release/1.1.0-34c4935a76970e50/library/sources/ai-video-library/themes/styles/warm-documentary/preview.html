@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Warm Documentary: 15 second preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="wd-stage" data-composition-id="warm-documentary-preview" data-start="0" data-duration="15.27" data-fps="30" data-width="1080" data-height="1920">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="theme.js"></script>
+<script>
+(function () {
+  // everything sits on the beat: b(n) is beat n at 110 BPM
+  const tl = gsap.timeline({ paused: true }), b = (n) => n * WD.P, sc = (x, y, g) => WD.scene(tl, "#stage", b(x), y === undefined ? undefined : b(y), g), S = { immediateRender: false, ease: "none" };
+  let s = sc(0, 3.5), p = WD.photo(s, "robot"); tl.fromTo(p, { scale: 1.02 }, { scale: 1.08, duration: b(3.5) - 0.34, ease: "none" }, 0); WD.crash(tl, p, b(3.5) - 0.34);
+  WD.cap(tl, s, "This *robot* now", { still: true, until: b(1.7) }); WD.cap(tl, s, "does *the dishes*", { at: b(1.7) });
+  s = sc(3.5, 5, "orange"); WD.shake(tl, WD.cap(tl, s, "*and drops them.*", { at: b(3.5) + 0.03, y: 960, times: 0.14 }), b(3.5) + 0.05);
+  s = sc(5, 6); WD.rewind(tl, s, "robot", b(5), b(1));
+  s = sc(6, 9.5); p = WD.photo(s, "hall"); WD.pullOut(tl, p, b(6), { hold: b(1.4) }); WD.cap(tl, s, "there *isn't one*", { at: b(6) + 0.1, y: 1240, until: b(7.8) }); WD.cap(tl, s, "there are *400.*", { at: b(8), y: 1240 });
+  s = sc(9.5, 14); WD.photo(s, "hall"); WD.wave(tl, s, { at: b(9.5), x: 530, y: 820, steps: [[b(2.5), 380], [b(3), 640], [b(3.5), 2100]], dimAt: b(1) }); WD.cap(tl, s, "when *one* slips", { at: b(10), y: 1330, until: b(12) }); WD.cap(tl, s, "*399 others* learn", { at: b(12), y: 1330 });
+  s = sc(14, 17, "paper"); WD.cap(tl, s, "*400 robots,* *one brain*", { at: b(14) + 0.1, y: 470, times: [0.1, 0.24, 0.7, 0.86] }); WD.gridToOne(tl, s, b(14) + 0.02, { fold: 0.4, core: 0.65, glow: 1.05 });
+  s = sc(17, 20, "paper"); WD.cap(tl, s, "right *nine times in ten*", { at: b(17) + 0.1, y: 470, times: 0.15 }); WD.nineOfTen(tl, s, b(17) + 0.02, { bad: b(1.5) });
+  s = sc(20, 23.5, "paper"); WD.cap(tl, s, "one part *the post*", { at: b(20) + 0.15, y: 430, until: b(22.4) }); WD.searchDrop(tl, s, b(20) + 0.02, { drop: b(2.4), html: "<b>Meet the new robot hall.</b><p>Today we are opening the largest robot kitchen in the world.</p><p>400 robots work here day and night, and every one of them learns from all the others.</p>" }); WD.cap(tl, s, "*left out.*", { at: b(22.4) + 0.02, y: 430 });
+  s = sc(23.5, 25.2, "paper"); WD.speakerCard(tl, s, b(23.5) + 0.02, { speaks: b(0.9) }); WD.cap(tl, s, "he *said it* himself.", { at: b(23.5) + 0.15, y: 1370, times: 0.13 }); WD.tag(s, "Name, Show name", 1480);
+  s = sc(25.2, 28); p = WD.photo(s, "hall"); tl.fromTo(p, { scale: 1.08 }, { scale: 1.03, duration: b(2.8), ...S }, b(25.2)); WD.night(tl, s, b(26)); WD.cap(tl, s, "all day", { at: b(25.2), y: 960, until: b(26) - 0.05 }); WD.cap(tl, s, "and *all night.*", { at: b(26) - 0.05, y: 960 });
+  tl.set({}, {}, 15.27);
+  window.__timelines["warm-documentary-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

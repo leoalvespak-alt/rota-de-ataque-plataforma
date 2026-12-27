@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Gaze — Spotlight Kinetic CTA</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-gaze/theme.css" />
+<style>
+  .ast-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  .ch { display: inline-block; }
+  #a-top { position: absolute; left: 315px; top: 852px; font-weight: 400; font-size: 84px; line-height: 1; letter-spacing: -.01em; color: #1c1c1c; white-space: nowrap; }
+  #a-hero { position: absolute; left: 0; top: 927px; width: 1080px; text-align: center; font-weight: 700; font-size: 120px; line-height: 1.05; letter-spacing: -.02em; color: #cf444c; white-space: nowrap; }
+  #b-pan { position: absolute; left: 0; top: 0; width: 2100px; height: 1920px; }
+  #b-top { position: absolute; left: 463px; top: 669px; font-weight: 400; font-size: 72px; line-height: 1; letter-spacing: -.01em; color: #1a1a1a; white-space: nowrap; }
+  #b-hero { position: absolute; left: 144px; top: 684px; font-weight: 700; font-size: 228px; line-height: 1; letter-spacing: -.025em; color: #cb2529; white-space: nowrap; }
+  #b-sub { position: absolute; left: 654px; top: 864px; font-weight: 400; font-size: 93px; line-height: 1; letter-spacing: -.01em; color: #1a1a1a; white-space: nowrap; }
+  #c1-top { position: absolute; left: 699px; top: 846px; font-weight: 400; font-size: 76px; line-height: 1; letter-spacing: -.01em; color: #2c2c2c; white-space: nowrap; }
+  #c1-hero { position: absolute; left: 108px; top: 876px; font-weight: 700; font-size: 212px; line-height: 1; letter-spacing: -.025em; color: #e92c31; white-space: nowrap; }
+  #c2-top { position: absolute; left: 210px; top: 690px; font-weight: 400; font-size: 72px; line-height: 1; letter-spacing: -.01em; color: #2c2c2c; white-space: nowrap; }
+  #c2-hero { position: absolute; left: 102px; top: 708px; font-weight: 700; font-size: 216px; line-height: 1; letter-spacing: -.025em; color: #e82b30; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage" class="crg-stage" data-composition-id="crg-spotlight-kinetic-cta" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="crg-spotlight"></div>
+  <svg id="asts" class="ast-svg" viewBox="0 0 1080 1920">
+    <g id="ast-tr"><polygon id="ast-tr-p" fill="none" stroke="#111111" stroke-width="3.6"/></g>
+    <g id="ast-bl"><polygon id="ast-bl-p" fill="none" stroke="#111111" stroke-width="3.6"/></g>
+  </svg>
+
+  <div id="pa" class="crg-layer">
+    <div id="a-top"><span id="a-w1" class="ch">the</span>&nbsp;<span id="a-w2" class="ch">more</span></div>
+    <div id="a-hero">opportunities</div>
+  </div>
+
+  <div id="pb" class="crg-layer">
+    <div id="b-pan">
+      <div id="b-top">the more</div>
+      <div id="b-hero">opportunities</div>
+      <div id="b-sub"><span id="b-w1" class="ch">you</span>&nbsp;<span id="b-w2" class="ch">create</span></div>
+    </div>
+  </div>
+
+  <div id="c1" class="crg-layer">
+    <div id="c1-top">stop</div>
+    <div id="c1-hero">scrolling</div>
+  </div>
+
+  <div id="c2" class="crg-layer">
+    <div id="c2-top">Start</div>
+    <div id="c2-hero">Creating</div>
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    leadWords: ["the", "more"],
+    leadHero: "opportunities",
+    leadSub: ["you", "create"],
+    cta1Top: "stop",
+    cta1Hero: "scrolling",
+    cta2Top: "Start",
+    cta2Hero: "Creating",
+  };
+
+  document.getElementById("a-w1").textContent = CONFIG.leadWords[0];
+  document.getElementById("a-w2").textContent = CONFIG.leadWords[1];
+  document.getElementById("a-hero").textContent = CONFIG.leadHero;
+  document.getElementById("b-top").textContent = CONFIG.leadWords.join(" ");
+  document.getElementById("b-hero").textContent = CONFIG.leadHero;
+  document.getElementById("b-w1").textContent = CONFIG.leadSub[0];
+  document.getElementById("b-w2").textContent = CONFIG.leadSub[1];
+  document.getElementById("c1-top").textContent = CONFIG.cta1Top;
+  document.getElementById("c1-hero").textContent = CONFIG.cta1Hero;
+  document.getElementById("c2-top").textContent = CONFIG.cta2Top;
+  document.getElementById("c2-hero").textContent = CONFIG.cta2Hero;
+
+  function astPts(R, hw) {
+    const out = [], ir = hw / Math.sin(Math.PI / 5), tb = Math.sqrt(Math.max(0, R * R - hw * hw));
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 2 * Math.PI) / 5, ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca, va = a + Math.PI / 5;
+      out.push((ca * tb - nx * hw).toFixed(1) + "," + (sa * tb - ny * hw).toFixed(1));
+      out.push((ca * tb + nx * hw).toFixed(1) + "," + (sa * tb + ny * hw).toFixed(1));
+      out.push((Math.cos(va) * ir).toFixed(1) + "," + (Math.sin(va) * ir).toFixed(1));
+    }
+    return out.join(" ");
+  }
+  const ap = astPts(186, 30.75);
+  document.getElementById("ast-tr-p").setAttribute("points", ap);
+  document.getElementById("ast-bl-p").setAttribute("points", ap);
+
+  gsap.set(["#pb", "#c1", "#c2", "#asts", "#c1-top", "#c1-hero", "#c2-top"], { autoAlpha: 0 });
+  gsap.set("#ast-bl", { x: 189, y: 1605, rotation: 18, svgOrigin: "0 0" });
+  gsap.set("#ast-tr", { x: 912, y: 84, rotation: 18, svgOrigin: "0 0" });
+
+  const tl = gsap.timeline({ paused: true });
+
+  // Beat A: blurred radial-spotlight intro stack
+  tl.set("#pa", { autoAlpha: 1 }, 0);
+  tl.fromTo("#a-w1", { opacity: 0.4, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 0);
+  tl.fromTo("#a-w2", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0.12);
+  tl.fromTo("#a-hero", { opacity: 0, filter: "blur(18px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "power2.out" }, 0.2);
+
+  // Beat B: oversized horizontal pan + "you create" + corner asterisks enter
+  tl.set("#pa", { autoAlpha: 0 }, 0.8);
+  tl.set("#pb", { autoAlpha: 1 }, 0.8);
+  tl.fromTo("#b-pan", { x: 0 }, { x: -239, duration: 0.82, ease: "power2.out", immediateRender: false }, 0.8);
+  tl.set(["#b-w1", "#b-w2"], { opacity: 0, filter: "blur(12px)" }, 0.8);
+  tl.to("#b-w1", { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 1.04);
+  tl.to("#b-w2", { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 1.18);
+  tl.set("#asts", { autoAlpha: 1 }, 1.2);
+  tl.to("#ast-bl", { x: 150, y: 1605, rotation: 10, duration: 0.48, ease: "power2.out" }, 1.2);
+  tl.to("#ast-tr", { x: 878, y: 93, rotation: 4, duration: 0.48, ease: "power2.out" }, 1.2);
+
+  // Beat C1: asymmetric "stop" / "scrolling"
+  tl.set("#pb", { autoAlpha: 0 }, 1.72);
+  tl.set("#c1", { autoAlpha: 1 }, 1.72);
+  tl.to("#c1-top", { autoAlpha: 1, duration: 0.24, ease: "power1.inOut" }, 1.76);
+  tl.set("#c1-hero", { autoAlpha: 1 }, 1.9);
+
+  // 2-frame clean spotlight pause -> Beat C2: "Start" / "Creating"
+  tl.set("#c1", { autoAlpha: 0 }, 2.52);
+  tl.set("#c2", { autoAlpha: 1 }, 2.586);
+  tl.to("#c2-top", { autoAlpha: 1, duration: 0.34, ease: "power1.inOut" }, 2.66);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["crg-spotlight-kinetic-cta"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

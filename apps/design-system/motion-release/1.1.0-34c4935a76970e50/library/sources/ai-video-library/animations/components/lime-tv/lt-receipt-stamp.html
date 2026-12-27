@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Printing Receipt + Slammed Stamp</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#bg { z-index: 0; }
+#slot2 { position: absolute; left: 76px; top: 664px; width: 928px; height: 88px; border-radius: 44px; background: linear-gradient(#3a4720, #151a0c); box-shadow: 0 26px 50px rgba(0,0,0,.6), inset 0 5px 0 rgba(211,245,40,.55); z-index: 1; }
+#rcW { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; overflow: hidden; z-index: 2; }
+#rc { position: absolute; left: 130px; top: 0; width: 820px; height: 1100px; background: linear-gradient(90deg, #e0f1cb, #f7ffe9 12%, #f7ffe9 88%, #dcedc6); }
+#rc .z { position: absolute; left: 0; top: -23px; width: 820px; height: 24px; background: linear-gradient(135deg, transparent 12px, #f2fce2 12px) 0 0 / 34px 24px repeat-x; }
+#rc p { position: absolute; left: 0; width: 820px; text-align: center; white-space: nowrap; }
+.rl { font-size: 58px; line-height: 84px; letter-spacing: -0.8px; }
+.rb { font-family: var(--lt-font-pix); font-size: 230px; line-height: 180px; }
+#rl1 { top: 24px; } #rb1 { top: 108px; } #rl2 { top: 366px; } #ds1 { top: 326px; } #ds2 { top: 646px; }
+.ds { position: absolute; left: 44px; width: 732px; height: 6px; background: repeating-linear-gradient(90deg, #0c0f07 0 20px, transparent 20px 34px); }
+#rnot { position: absolute; left: 50px; top: 456px; width: 720px; height: 156px; background: var(--lt-ink); color: var(--lt-lime); font-family: var(--lt-font-pix); font-size: 146px; line-height: 150px; text-align: center; white-space: nowrap; }
+#pres { z-index: 3; transform: translateY(190px); }
+#vig { z-index: 4; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-receipt-stamp" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="bg" class="lt-layer" width="1080" height="1920"></canvas>
+  <div id="slot2"></div>
+  <div id="rcW">
+    <div id="rc">
+      <div class="z"></div>
+      <p class="rl" id="rl1"></p>
+      <p class="rb" id="rb1"></p>
+      <div class="ds" id="ds1"></div>
+      <p class="rl" id="rl2"></p>
+      <div id="rnot"></div>
+      <div class="ds" id="ds2"></div>
+    </div>
+  </div>
+  <img id="pres" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-a.webp" alt="" />
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/lime-tv/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    topLabel: "Your monthly plan",
+    topStatus: "PAID",
+    bottomLabel: "Strongest model",
+    stamp: "NOT INCLUDED"
+  };
+
+  document.getElementById("rl1").textContent = CONFIG.topLabel;
+  document.getElementById("rb1").textContent = CONFIG.topStatus;
+  document.getElementById("rl2").textContent = CONFIG.bottomLabel;
+  document.getElementById("rnot").textContent = CONFIG.stamp;
+
+  const { drawDark } = window.LT;
+  const B = document.getElementById("bg").getContext("2d");
+
+  const tl = gsap.timeline({ paused: true }), S = { t: 0 };
+  tl.to(S, { t: CONFIG.duration, duration: CONFIG.duration, ease: "none", onUpdate: () => drawDark(B, S.t) }, 0);
+  tl.fromTo("#slot2", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "back.out(1.4)" }, 0.04);
+  tl.fromTo("#rc", { y: 760, rotation: 0.6 }, { y: 520, duration: 0.34, ease: "power2.out" }, 0.08);
+  [[0.46, 410], [0.74, 300], [1.02, 224], [1.38, 120], [1.62, 10], [1.84, -96]].forEach(([a, y]) => {
+    tl.to("#rc", { y, duration: 0.18, ease: "power2.out" }, a);
+  });
+  tl.set("#rnot", { opacity: 0 }, 0);
+  tl.fromTo("#rnot", { scale: 1.55, rotation: -8, opacity: 0 }, { scale: 1, rotation: -2.4, opacity: 1, duration: 0.22, ease: "power3.in" }, 2.12);
+  tl.to("#rc", { x: 8, duration: 0.05 }, 2.34);
+  tl.to("#rc", { x: 0, duration: 0.18, ease: "power2.out" }, 2.39);
+  tl.set({}, {}, CONFIG.duration);
+
+  drawDark(B, 0);
+  window.__timelines["lt-receipt-stamp"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

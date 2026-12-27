@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Swinging 3D Lanyard Pass Flip</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#bg { z-index: 0; }
+#passW { z-index: 2; perspective: 1500px; perspective-origin: 540px 640px; }
+#passSw, #passR { position: absolute; inset: 0; transform-style: preserve-3d; }
+#passSw { transform-origin: 540px -260px; }
+#passR { transform-origin: 540px 660px; }
+.strap { position: absolute; left: 506px; top: -500px; width: 68px; height: 770px; background: repeating-linear-gradient(180deg, #0c0f07 0 70px, #8fae12 70px 84px, #0c0f07 84px 140px); }
+.face { position: absolute; left: 190px; top: 230px; width: 700px; height: 900px; border-radius: 52px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 40px 70px rgba(0,0,0,.6); }
+#pFr { background: linear-gradient(160deg, #e4ff4c, #cdf222 45%, #aed30e); }
+#pBk { background: #0c0f07; }
+.slot { position: absolute; left: 270px; top: 34px; width: 160px; height: 30px; border-radius: 15px; background: #0c0f07; }
+#pBk .slot { background: var(--lt-lime); }
+#pFr .br { position: absolute; left: 54px; top: 106px; font-size: 56px; letter-spacing: -1px; display: flex; align-items: center; gap: 18px; }
+#pFr .br i { width: 60px; height: 60px; border-radius: 16px; background: var(--lt-ink); display: inline-flex; align-items: center; justify-content: center; color: var(--lt-lime); font-style: normal; font-family: var(--lt-font-pix); font-size: 46px; }
+#pFr .big { position: absolute; left: 52px; top: 256px; font-family: var(--lt-font-pix); font-size: 296px; line-height: 214px; }
+#pFr .bar { position: absolute; left: 54px; bottom: 54px; width: 592px; height: 112px; background: repeating-linear-gradient(90deg, #0c0f07 0 8px, transparent 8px 14px, #0c0f07 14px 18px, transparent 18px 30px, #0c0f07 30px 44px, transparent 44px 52px); }
+#pSh { position: absolute; left: -500px; top: -100px; width: 260px; height: 1200px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); }
+#pBk .card { position: absolute; left: 32px; top: 96px; width: 636px; height: 616px; border-radius: 34px; background: radial-gradient(circle at 50% 42%, #29360f, #0d1208 75%); border: 4px solid rgba(211,245,40,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+#pBk .ring { width: 240px; height: 240px; border-radius: 50%; border: 12px solid var(--lt-lime); display: flex; align-items: center; justify-content: center; font-family: var(--lt-font-pix); font-size: 130px; color: var(--lt-lime); }
+#pBk .sub { font-family: var(--lt-font-mono); font-size: 30px; color: var(--lt-mint); letter-spacing: 2px; }
+#pBk .vo { position: absolute; left: 0; top: 737px; width: 700px; text-align: center; font-family: var(--lt-font-pix); font-size: 196px; line-height: 150px; color: var(--lt-lime); }
+#vig { z-index: 3; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-lanyard-pass-flip" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="bg" class="lt-layer" width="1080" height="1920"></canvas>
+  <div id="passW" class="lt-layer">
+    <div id="passSw"><div id="passR">
+      <div class="strap"></div>
+      <div class="face" id="pFr">
+        <div class="slot"></div>
+        <div class="br"><i id="badgeMark">S</i><span id="brandName"></span></div>
+        <div class="big" id="frontTitle"></div>
+        <div class="bar"></div>
+        <div id="pSh"></div>
+      </div>
+      <div class="face" id="pBk">
+        <div class="slot"></div>
+        <div class="card"><div class="ring" id="backNum"></div><div class="sub" id="backSub"></div></div>
+        <div class="vo" id="backTitle"></div>
+      </div>
+    </div></div>
+  </div>
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/lime-tv/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    brand: "SIGNAL LAB",
+    mark: "S",
+    frontLines: ["INVITE", "ONLY"],
+    backNumber: "01",
+    backSubtitle: "RESTRICTED BUILD",
+    backTitle: "PRIVATE"
+  };
+
+  document.getElementById("badgeMark").textContent = CONFIG.mark;
+  document.getElementById("brandName").textContent = CONFIG.brand;
+  document.getElementById("frontTitle").innerHTML = CONFIG.frontLines.join("<br>");
+  document.getElementById("backNum").textContent = CONFIG.backNumber;
+  document.getElementById("backSub").textContent = CONFIG.backSubtitle;
+  document.getElementById("backTitle").textContent = CONFIG.backTitle;
+
+  const { drawDark } = window.LT;
+  const B = document.getElementById("bg").getContext("2d");
+
+  const tl = gsap.timeline({ paused: true }), S = { t: 0 };
+  tl.to(S, { t: CONFIG.duration, duration: CONFIG.duration, ease: "none", onUpdate: () => drawDark(B, S.t) }, 0);
+  tl.set("#pBk", { rotationY: 180 }, 0);
+  tl.fromTo("#passSw", { y: -1500 }, { y: 0, duration: 0.62, ease: "power4.out" }, 0.05);
+  tl.fromTo("#passSw", { rotation: -20 }, { rotation: 12, duration: 0.60, ease: "sine.inOut" }, 0.05);
+  [-8, 5, -3.2, 1.8].forEach((r, i) => tl.to("#passSw", { rotation: r, duration: 0.56, ease: "sine.inOut" }, 0.65 + i * 0.56));
+  tl.fromTo("#passR", { rotationY: -26 }, { rotationY: 10, duration: 1.25, ease: "sine.inOut" }, 0.08);
+  tl.to("#passR", { rotationY: 180, duration: 0.60, ease: "back.inOut(1.2)" }, 1.48);
+  tl.to("#passR", { rotationY: 189, duration: 0.66, ease: "sine.inOut" }, 2.10);
+  tl.to("#passR", { rotationY: 360, duration: 0.42, ease: "power2.in" }, 2.78);
+  tl.fromTo("#passR", { scale: 1 }, { scale: 1.07, duration: 2.6, ease: "sine.inOut" }, 0.25);
+  tl.to("#passR", { scale: 4.2, duration: 0.44, ease: "power3.in" }, 2.86);
+  tl.fromTo("#pSh", { x: 0 }, { x: 1400, duration: 0.9, ease: "power2.inOut" }, 0.65);
+  tl.to("#passW", { opacity: 0, duration: 0.1, ease: "none" }, 3.22);
+  tl.set({}, {}, CONFIG.duration);
+
+  drawDark(B, 0);
+  window.__timelines["lt-lanyard-pass-flip"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Deploy — Design System + Prospector
 
+## Release Motion local
+
+O workflow inclui a imagem `rota-design-motion`. O Compose inicia o worker e a origem de prévia com flags desligadas por padrão. Antes de liberar, confira direitos, bucket privado, DNS, capacidade e política de rede. Consulte [Biblioteca Motion](../docs/BIBLIOTECA_MOTION.md) para gates, retenção e recuperação. O script local de build inclui a imagem do worker quando a alternativa de release local for autorizada.
+
 Este stack tem produção no host WSL2, com imagens construídas pelo GitHub
 Actions e publicadas no GHCR. O WSL2 é o host de produção, não uma cópia de
 desenvolvimento: o Cloudflare Tunnel publica o serviço sem expor PostgreSQL,

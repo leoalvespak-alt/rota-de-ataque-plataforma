@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+<meta charset="utf-8" /><title>Halftone Sunburst</title>
+<style>
+:root { --base: #17808d; --dot: #0a4a55; --ray: #0f5f6b; --size: 20px; --cx: 50%; --cy: 42%; --move: 4s; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--base); }
+i { position: fixed; inset: -60px; }
+.dots { background: radial-gradient(var(--dot) 24%, transparent 26%) 0 0/var(--size) var(--size), var(--base); animation: d var(--move) linear infinite; }
+.rays { opacity: .55; background: repeating-conic-gradient(from 0deg at var(--cx) var(--cy), var(--ray) 0 6deg, transparent 6deg 12deg); }
+.grain { inset: 0; opacity: .14; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes d { to { transform: translate(var(--size), var(--size)); } }
+</style></head><body><i class="dots"></i><i class="rays"></i><i class="grain"></i>
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body></html>

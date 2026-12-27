@@ -33,6 +33,12 @@ const WizardView = wrap(() =>
 const CreateTab = wrap(() =>
   import('./CreateTab').then((m) => ({ default: m.CreateTab })),
 )
+const MotionLibraryView = wrap(() =>
+  import('@/features/motion-library/MotionLibraryView').then(m => ({ default: m.MotionLibraryView })),
+)
+const MotionJobsView = wrap(() =>
+  import('@/features/motion-library/MotionJobsView').then(m => ({ default: m.MotionJobsView })),
+)
 
 // ── Sub-abas editoriais ──────────────────────────────────────────
 const EditorialLayout = wrap(() =>
@@ -90,8 +96,11 @@ export const router = createBrowserRouter([
       { path: 'marca', element: <S><BrandView /></S> },
       { path: 'ia', element: <S><AIConfigView /></S> },
       { path: 'renders', element: <S><RendersView /></S> },
+      { path: 'renders/video', element: <S><MotionJobsView /></S> },
       { path: 'historico', element: <S><HistoryView /></S> },
       { path: 'criar', element: <S><CreateTab /></S> },
+      { path: 'biblioteca/motion', element: <S><MotionLibraryView /></S> },
+      { path: 'biblioteca/motion/:id', element: <S><MotionLibraryView /></S> },
       { path: 'wizard', element: <S><WizardView /></S> },
       {
         path: 'teses',

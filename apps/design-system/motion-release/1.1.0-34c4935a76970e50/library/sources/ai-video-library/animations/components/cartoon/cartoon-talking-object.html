@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cartoon: An object comes alive and runs</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: Marker; src: url("../../../assets/fonts/permanent-marker-latin-400.woff2") format("woff2"); font-display: block; }
+html, body { margin: 0; background: #e3ddcf; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e3ddcf; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="cartoon-talking-object" data-start="0" data-duration="4.6" data-fps="24" data-width="1080" data-height="1920">
+  <svg id="paperbg"></svg>
+  <svg id="toons"></svg>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/cartoon/template/engine/poses.js"></script>
+<script src="../../../themes/styles/cartoon/template/engine/rig.js"></script>
+<script src="../../../themes/styles/cartoon/template/engine/draw.js"></script>
+<script>
+// CONFIG: who is in it, what they say, what they do. Every field: themes/styles/cartoon/guide/scene.md
+ART.phone = s => {
+  const on = s.pose === 'plugged', level = on ? grow(s.since, .1, .8) : .04, a = s.mood === 'wild' ? Math.sin(s.t * 22) * 18 : 0;
+  return limb([[-50, -40], [-54, -6]]) + limb([[50, -40], [54, -6]]) + foot(-60, -4, s.dir) + foot(48, -4, s.dir)
+    + limb([[-128, -250], [-176, -200 + a], [-168, -130 - a]]) + hand('rest', -168, -130 - a, 90) + limb([[128, -250], [176, -200 - a], [168, -130 + a]]) + hand('rest', 168, -130 + a, 90)
+    + round(-128, -500, 256, 462, 40, 'dark') + round(-106, -474, 212, 410, 20, 'sky', 4)
+    + round(-90, -150, 180, 56, 12, 'white', 5) + round(-83, -143, 12 + 154 * level, 42, 7, level > .3 ? 'green' : 'red', 0)
+    + put(s.face, -4, -330, 0, .92);
+};
+ART.plug = () => ink('M30,0 C120,10 110,200 260,190', 14) + ink('M30,0 C120,10 110,200 260,190', 6, 'white') + box(-34, -34, 68, 68, 'white') + box(-62, -20, 28, 12, 'grey', 5) + box(-62, 8, 28, 12, 'grey', 5);
+var SCENE = {
+  seconds: 4.6,
+  cast: { phone: { draw: 'phone', skin: ['#bcd9e4', '#8fb4c2', '#fbf8f2'], at: 180, size: .9, faces: 'right' } },
+  beats: [
+    ['phone', 0, 'empty', 'tired'], ['phone', .9, 'empty', 'shock'], ['phone', 1.3, 'empty', 'wild', { go: 372, over: 1.1 }],
+    ['phone', 2.5, 'plugged', 'waiting'], ['phone', 3.5, 'plugged', 'laugh'],
+  ],
+  things: [{ art: 'plug', at: [550, 880], from: .6, in: 'drop', behind: true }],
+  words: [{ text: '1%', to: 2.5, at: [360, 380], size: 130, color: 'red' }, { text: '100%', from: 3.4, at: [360, 380], size: 130, color: 'green' }],
+};
+</script>
+<script src="../../../themes/styles/cartoon/template/engine/director.js"></script>
+<script>
+(function () {
+  const film = stage(document.getElementById("paperbg"), document.getElementById("toons"));
+  let now = -1;
+  const draw = (t) => { now = t; film.show(Math.floor(t * FPS + 1e-4)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: 4.6, duration: 4.6, ease: "none" }, 0);
+  window.__timelines["cartoon-talking-object"] = tl;
+  draw(0); document.fonts.load("60px Marker").then(() => draw(now));
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

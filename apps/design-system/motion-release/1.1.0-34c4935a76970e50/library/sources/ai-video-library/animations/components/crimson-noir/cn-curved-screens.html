@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Curved 3D Screen Carousel</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#view{position:absolute;inset:0;perspective:1080px;perspective-origin:50% 50%}
+#ring{position:absolute;left:540px;top:1040px;transform-style:preserve-3d}
+.pn{position:absolute;transform-style:preserve-3d}
+.sl{position:absolute;background-repeat:no-repeat;backface-visibility:hidden}
+#sh{position:absolute;left:110px;top:1330px;width:860px;height:70px;border-radius:50%;background:rgba(0,0,0,.24);filter:blur(34px)}
+.hd{top:470px;font-size:150px}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-curved-screens" data-start="0" data-duration="3.6" data-fps="60" data-width="1080" data-height="1920">
+<div class="cn-white"></div><div id="sh"></div>
+  <div id="view"><div id="ring"></div></div>
+  <div id="hd"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    items: [["Banking", "../../../themes/styles/crimson-noir/assets/screen-meeting.jpg"], ["Design", "../../../themes/styles/crimson-noir/assets/screen-presentation.jpg"], ["Property", "../../../themes/styles/crimson-noir/assets/screen-city.jpg"]],
+    at: [0.1, 1.25, 2.4],
+  };
+  const DUR = 3.6, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  // concave cylinder built from thin slices; swap the images for real footage stills or frames
+  const curved = (host, src, w = 980, h = 551, R = 1180, n = 44) => {
+    const arc = w / R;
+    for (let i = 0; i < n; i++) {
+      const a = -arc / 2 + (arc * (i + 0.5)) / n, s = document.createElement("div"), sw = w / n + 3;
+      s.className = "sl"; s.style.cssText = `width:${sw}px;height:${h}px;left:${-w / n / 2}px;top:${-h / 2}px;background-image:url(${src});background-size:${w}px ${h}px;background-position:${-(w / n) * i}px 0;transform-origin:${w / n / 2}px 50%;transform:translate3d(${R * Math.sin(a)}px,0,${R * (1 - Math.cos(a)) - i * 0.02}px) rotateY(${-a}rad);` + (i === 0 ? "border-radius:26px 0 0 26px;" : i === n - 1 ? "border-radius:0 26px 26px 0;" : "");
+      host.appendChild(s);
+    }
+  };
+  const ST = 0.98, D = 1180;
+  CONFIG.items.forEach(([label, src], i) => {
+    const a = i * ST, p = document.createElement("div"); p.className = "pn"; p.style.transform = `rotateY(${a}rad) translateZ(${-D}px)`; $("#ring").appendChild(p); curved(p, src);
+    $("#hd").insertAdjacentHTML("beforeend", `<div class="cn-line cn-ink hd"><span id="h${i}">${label}</span></div>`);
+    CN.letters(tl, "#h" + i, CONFIG.at[i], { flash: false, stagger: 0.008, dur: 0.2 }); CN.out(tl, "#h" + i, i + 1 < CONFIG.items.length ? CONFIG.at[i + 1] - 0.12 : 3.4);
+  });
+  tl.fromTo("#ring", { z: 700, rotationY: 8 }, { z: D - 90, rotationY: 0, duration: 0.7, ease: "power4.out" }, 0);
+  CONFIG.at.slice(1).forEach((t, i) => {
+    tl.to("#ring", { rotationY: (-(i + 1) * ST * 180) / Math.PI, duration: 0.46, ease: "power3.inOut" }, t - 0.3);
+    tl.fromTo("#view", { filter: "blur(0px)" }, { filter: "blur(7px)", duration: 0.16, yoyo: true, repeat: 1, ease: "power1.inOut" }, t - 0.2);
+  });
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-curved-screens"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

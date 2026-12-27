@@ -9,6 +9,7 @@ const PATH_TO_TAB: Record<string, AppTab> = {
   renders: 'renders',
   historico: 'history',
   criar: 'create',
+  biblioteca: 'motion',
   wizard: 'wizard',
   teses: 'editorial',
 }
@@ -20,6 +21,7 @@ export const TAB_TO_PATH: Record<AppTab, string> = {
   renders: '/renders',
   history: '/historico',
   create: '/criar',
+  motion: '/biblioteca/motion',
   wizard: '/wizard',
   editorial: '/teses',
 }

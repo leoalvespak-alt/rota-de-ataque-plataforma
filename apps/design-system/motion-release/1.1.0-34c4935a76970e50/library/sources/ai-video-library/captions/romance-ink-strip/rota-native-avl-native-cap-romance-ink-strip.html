@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+<meta charset="utf-8" />
+<title>Romance Comic: Captions on one ink strip, word by word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/romance-comic/theme.css" />
+</head>
+<body>
+<div id="stage" class="rc-stage" data-composition-id="romance-ink-strip" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+<div id="pages" class="rc-fill"></div>
+</div>
+<script src="../../../../native-runtime/gsap.min.js"></script>
+<script src="../../themes/styles/romance-comic/theme.js"></script>
+<script>
+(function () {
+  // [word, second it is said, 1 = key word]
+  const CONFIG = { y: 1580, groups: [[["Nobody", 0.15], ["told", 0.45], ["them", 0.65], ["to", 0.8], ["stop", 0.95, 1]], [["so", 1.75], ["they", 1.9], ["wrote", 2.1], ["poetry", 2.4, 1]]] };
+  const DUR = 3.4, tl = gsap.timeline({ paused: true }), S = document.querySelector("#pages");
+  const p = RC.page(S), f = RC.panel(p, 26, 26, 1028, 1868); RC.presenter(f.in, "a", 1100, -36, -40); RC.push(tl, f.in, 0, DUR, 1, 1.05, "50% 42%");
+  CONFIG.groups.forEach((g, i) => RC.cap(tl, p, g, CONFIG.y, CONFIG.groups[i + 1] ? CONFIG.groups[i + 1][0][1] - 0.04 : DUR));
+  RC.grain(S); tl.set({}, {}, DUR);
+  window.__timelines["romance-ink-strip"] = tl;
+})();
+</script>
+
+
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

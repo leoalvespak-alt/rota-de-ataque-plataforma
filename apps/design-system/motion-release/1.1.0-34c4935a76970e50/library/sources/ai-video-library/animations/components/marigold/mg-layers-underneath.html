@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Layers lift to show what is underneath</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+#v { position: absolute; inset: 0; perspective: 1400px; }
+.fr { position: absolute; left: 210px; top: 300px; width: 660px; height: 1174px; border-radius: 44px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.34); background: #222; }
+.st { position: absolute; inset: 0; }
+.fg { position: absolute; inset: 0; }
+.fr em { position: absolute; left: 38px; top: 36px; font: 800 36px/40px "MgInter"; font-style: normal; display: flex; gap: 12px; align-items: center; } .fr em i { width: 26px; height: 26px; border-radius: 50%; background: var(--mg-red); }
+.cd { font: 470px/1 "MgAnton"; text-align: center; padding-top: 120px; color: #111113; background: linear-gradient(#111113,#111113) 74px 740px/512px 32px no-repeat, linear-gradient(#c9c7c0,#c9c7c0) 74px 812px/512px 32px no-repeat, linear-gradient(#c9c7c0,#c9c7c0) 74px 884px/300px 32px no-repeat, #faf7f0; }
+.k1 { color: var(--mg-yellow); background: linear-gradient(#fff,#fff) 74px 740px/512px 32px no-repeat, linear-gradient(#444,#444) 74px 812px/512px 32px no-repeat, linear-gradient(#444,#444) 74px 884px/300px 32px no-repeat, #111113; }
+#v { perspective: 2600px; }
+#floor { position: absolute; left: -100px; right: -100px; top: 1180px; height: 760px; background: radial-gradient(ellipse 50% 46% at 50% 50%, rgba(255,190,30,.42), transparent 75%); }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-layers-underneath" data-start="0" data-duration="3.6" data-fps="60" data-width="1080" data-height="1920">
+<div class="mg-white"></div><div id="dark" class="mg-black"></div><div id="floor"></div><div id="v"><div class="fr" id="f0"><div class="mg-layer" data-room></div><div class="fg" data-subject></div><em><i></i>REC</em></div>
+  <div class="st" id="f1"><div class="fr cd k2">3</div><div class="fr cd k1">2</div><div class="fr cd k0">1</div></div>
+  <div class="fr" id="f2"><div class="mg-layer" data-work style="background-size:cover;background-position:50% 50%"></div><svg viewBox="0 0 660 1174" style="position:absolute;inset:0"><path d="M280 520V654L395 587Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="44" y="1100" width="572" height="8" rx="4" fill="#fff" opacity=".4"/><rect x="44" y="1100" width="330" height="8" rx="4" fill="#fff"/></svg></div></div><div id="cap" class="mg-layer"></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.6, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { top: "UNDERNEATH IT ALL", small: "is the", word: "OFFER", tilt: 0.45, reveal: 1.85 };
+  const v = $("#v"); $(".k0").remove(); $(".k2").remove(); v.append($("#f2"), $(".k1"), $("#f0")); $("#f1").remove();          // back to front
+  [["#f0", 0], [".k1", 1], ["#f2", 2]].forEach(([e, k]) => {
+    gsap.set(e, { x: (k - 1) * 345, y: 60, scale: 0.48, rotationX: 0, rotationZ: 0 });
+    tl.to(e, { x: 0, y: 20 - k * 210, scale: 0.78, rotationX: 58, rotationZ: 26, duration: 0.95, ease: "power3.inOut" }, CONFIG.tilt);
+    tl.to(e, { boxShadow: "0 0 0 5px rgba(255,255,255,.9)", duration: 0.4 }, CONFIG.tilt + 0.4);
+    tl.to(e, { filter: "brightness(.38)", y: -10 - k * 210, duration: 0.5 }, CONFIG.reveal - 0.1);
+  });
+  tl.fromTo("#dark", { opacity: 0 }, { opacity: 1, duration: 0.5 }, CONFIG.tilt); tl.fromTo("#floor", { opacity: 0 }, { opacity: 1, duration: 0.35 }, CONFIG.reveal);
+  MG.lockup(tl, "#cap", [[[CONFIG.top, "k", CONFIG.tilt + 0.35]]], { top: 110, size: 0.86, end: CONFIG.reveal + 0.1 });
+  MG.lockup(tl, "#cap", [[[CONFIG.small, "g", CONFIG.reveal - 0.05]], [[CONFIG.word, "cy", CONFIG.reveal + 0.1]]], { top: 1270, size: 1.45 });
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-layers-underneath"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

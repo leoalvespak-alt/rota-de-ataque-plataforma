@@ -1,0 +1,76 @@
+/* Parchment Lime — photographic paper-collage theme, measured frame-by-frame from the reference reel (1080x1920).
+   Numbers here are measurements: disc = 551px, lime = rgb(202,222,0), caption scale 69/99/123/148/171/192. */
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "EdwardianScript"; src: url("../../../assets/fonts/edwardian-script.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "OswaldB"; src: url("../../../assets/fonts/oswald-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+:root {
+  --pl-lime: #CADE00;
+  --pl-paper: #E5E0B9;
+  --pl-paper-edge: #C3B37A;
+  --pl-sky: #0F9EEE;
+  --pl-tile-rim: #EDEDEB;
+  --pl-ink: #2B2B2B;
+  --pl-line: #262626;
+  --pl-ray: #F0B03F;
+  --pl-disc: 551px;
+  --pl-card-r: 40px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--pl-paper); -webkit-font-smoothing: antialiased; }
+
+/* ---- Grounds ---- */
+.pl-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--pl-paper); }
+.pl-scene { position: absolute; inset: 0; isolation: isolate; overflow: hidden; transform-origin: 540px 960px; }
+.pl-paper { background: var(--pl-paper) url("assets/parchment-bg.jpg") center / 1080px 1920px no-repeat; }
+.pl-plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; transform-origin: 0 0; object-fit: cover; }
+.pl-abs { position: absolute; display: block; }
+
+/* ---- Rounded window: a MASK that opens from its own centre; the footage inside never scales.
+   Set --cx/--cy (centre) and --w/--h (size); animate --mw/--mh 0 -> 1. ---- */
+.pl-window {
+  --mw: 1; --mh: 1; --cx: 540px; --cy: 960px; --w: 927px; --h: 1560px;
+  clip-path: inset(
+    calc(var(--cy) - var(--h) * var(--mh) / 2)
+    calc(1080px - var(--cx) - var(--w) * var(--mw) / 2)
+    calc(1920px - var(--cy) - var(--h) * var(--mh) / 2)
+    calc(var(--cx) - var(--w) * var(--mw) / 2)
+    round var(--pl-card-r));
+}
+
+/* ---- Type. Placed by left edge + baseline, see line() in any component ---- */
+.pl-t { position: absolute; white-space: pre; line-height: 1; }
+.pl-t span { display: inline-block; white-space: pre; }
+.pl-sans { font-family: "InterV", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.04em; color: #fff; }
+
+/* The "gold foil" is an inversion: white type in difference mode. Blue denim turns gold, shadow turns cream,
+   skin turns steel blue, the red thread turns cyan. It must share a stacking context with the footage. */
+.pl-foil, .pl-script { color: #fff; mix-blend-mode: difference; }
+.pl-foil { font-family: "InterV", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+.pl-script { font-family: "EdwardianScript", "Snell Roundhand", cursive; font-weight: 400; -webkit-text-stroke: 0.028em #fff; }
+
+/* Fallback for grounds that do not invert to gold (parchment, white, warm walls): the same inverted denim, baked to a texture. */
+.pl-foil-tex { mix-blend-mode: normal; color: transparent; background: url("assets/gold-foil.jpg") center / cover; -webkit-background-clip: text; background-clip: text; }
+.pl-script.pl-foil-tex { -webkit-text-stroke-color: transparent; padding: 0.3em 0.2em; margin: -0.3em -0.2em; }
+.pl-figure { font-family: "OswaldB", Impact, sans-serif; font-weight: 700; letter-spacing: -0.04em; color: var(--pl-ink); -webkit-text-stroke: 0.02em var(--pl-ink); }
+
+/* ---- Props ---- */
+.pl-disc { position: absolute; width: var(--pl-disc); height: var(--pl-disc); margin: calc(var(--pl-disc) / -2) 0 0 calc(var(--pl-disc) / -2); border-radius: 50%; background: var(--pl-lime); }
+.pl-pill {
+  position: absolute; width: 460px; height: 159px; border-radius: 19px; background: var(--pl-lime);
+  box-shadow:
+    inset 0 3px 2px rgba(255, 255, 240, .85), inset -3px 0 2px rgba(255, 255, 235, .75),
+    inset 0 24px 20px -10px rgba(246, 240, 110, .62), inset -22px 0 20px -12px rgba(246, 240, 110, .6),
+    inset 0 -18px 18px -8px rgba(160, 188, 0, .75), inset 22px 0 20px -12px rgba(160, 188, 0, .7);
+}
+.pl-pill.on-paper { filter: drop-shadow(-7px 10px 7px rgba(70, 64, 30, .42)); }
+.pl-pill b { position: absolute; left: 0; right: 0; top: 6px; text-align: center; white-space: pre; font: 700 123px/1 "InterV", system-ui, sans-serif; letter-spacing: -0.03em; color: #fff; }
+.pl-tile {
+  position: absolute; width: 235px; height: 235px; margin: -117.5px 0 0 -117.5px; border-radius: 30px; background: var(--pl-tile-rim); padding: 17px;
+  box-shadow: 26px 30px 34px rgba(40, 44, 0, .42), 9px 12px 12px rgba(40, 44, 0, .34), 2px 4px 3px rgba(40, 44, 0, .3);
+}
+.pl-tile i { display: block; width: 100%; height: 100%; border-radius: 13px; background: var(--pl-sky); box-shadow: inset 0 5px 6px -2px rgba(0, 70, 170, .5), inset -5px 0 6px -2px rgba(0, 70, 170, .45), inset 0 20px 26px -14px rgba(60, 130, 190, .5); }
+.pl-tile img { width: 100%; height: 100%; object-fit: contain; border-radius: 13px; display: block; }
+.pl-photo { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 2px 4px 3px rgba(50, 48, 40, .72); }
+.pl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }

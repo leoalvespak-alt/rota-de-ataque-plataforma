@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Fading Giant Number + Dimmed Room</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#n{top:420px;font-weight:800;font-size:980px;letter-spacing:-.06em;text-shadow:0 0 90px rgba(255,255,255,.35)}
+#dim{background:#000;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-fade-number" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="c"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="c"></div></div>
+  <div class="cn-vig"></div><div class="cn-fall"></div>
+  <div id="dim" class="cn-layer"></div>
+  <div id="n" class="cn-line cn-fade"></div>
+  <div class="cn-line cn-b" style="top:1330px"><span id="l1"></span></div>
+  <div class="cn-line cn-l" style="top:1440px;margin-left:60px"><span id="l2"></span></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { number: "3", label: "studios", sub: "at the same time" };
+  const DUR = 3.0, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#n").textContent = CONFIG.number; $("#l1").textContent = CONFIG.label; $("#l2").textContent = CONFIG.sub;
+  tl.fromTo("#cam", { scale: 1.2 }, { scale: 1.06, duration: 0.4, ease: "power4.out" }, 0.3);
+  tl.to("#dim", { opacity: 0.66, duration: 0.25, ease: "power3.out" }, 0.3);
+  tl.fromTo("#n", { opacity: 0, scale: 1.5, filter: "blur(26px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0.34);
+  tl.to("#n", { scale: 1.05, duration: 1.9, ease: "none" }, 0.76);
+  CN.letters(tl, "#l1", 0.75); CN.letters(tl, "#l2", 1.2);
+  tl.to(["#n", "#l1", "#l2"], { opacity: 0, filter: "blur(20px)", duration: 0.16 }, 2.72); tl.to("#dim", { opacity: 0, duration: 0.2 }, 2.75);
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-fade-number"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

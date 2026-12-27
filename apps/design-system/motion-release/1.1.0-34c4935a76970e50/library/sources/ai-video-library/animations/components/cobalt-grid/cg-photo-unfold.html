@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Photo Unfold on Soft Glyphs</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cg-photo-unfold" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene" class="cg-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 3,
+    photo: null,                                     // square "photo.jpg"; null shows the cash photo
+    glyph: "$",                                      // any single character: %, €, ₹, #, ?
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    lines: [
+      { base: 435, left: 318, words: [{ t: "spend", in: "slide", at: 0, d: .1 }, { t: "it on", k: "b", size: 117, ls: -.036, in: "slide", at: .1, d: .13, gap: 6 }] },
+      { base: 572, cx: 540, words: [{ t: "MORE", k: "h", size: 145, f: "blue", at: .57, d: .1 }, { t: "IDEAS", k: "h", size: 145, f: "blue", at: .67, d: .1, gap: 22 }] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  CG.scene.unfold(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cg-photo-unfold"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

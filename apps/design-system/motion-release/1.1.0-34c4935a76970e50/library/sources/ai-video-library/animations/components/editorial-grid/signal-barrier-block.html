@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: Signals Slam into a Wall</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="signal-barrier-block" data-start="0" data-duration="3" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = { duration: 3.0, headline: "NOVA CLOUD", headlineAt: 0.12, verb: "BLOCKS", startAt: 0.02, hitAt: 1.2, presenter: "a" };
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter, { shot: { s: 1.35, top: 436, cx: 466 } }), h = CONFIG.hitAt; cam(a, { s: 1.38, top: 430, cx: 462 }, h, "none", 0); cam(a, { s: 1.41, top: 424, cx: 458 }, 0.2, "expo.out", h); cam(a, { s: 1.43, top: 420, cx: 456 }, 1.6, "none", h + 0.2);
+  EG.signals(tl, S, A.back, { at: CONFIG.startAt, hit: h, out: CONFIG.duration + 0.1 });
+  EG.word(tl, A.back, CONFIG.headline, [78, 300, 924, 238], { at: CONFIG.headlineAt }); EG.word(tl, A.back, CONFIG.verb, [728, 566, 280, 150], { at: h - 0.03, col: "lime", d: 0.3, st: 0.008 });
+  EG.rim(tl, a, "Llime", 0.2, 0.6, 0.4); EG.rim(tl, a, "Llime", h, 0, 0.1); EG.rim(tl, a, "Rred", h, 1, 0.06); EG.rim(tl, a, "Rred", h + 0.1, 0.65, 0.5);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["signal-barrier-block"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Halftone Sunburst</title>
+<style>
+:root { --base: #17808d; --dot: #0a4a55; --ray: #0f5f6b; --size: 20px; --cx: 50%; --cy: 42%; --move: 4s; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--base); }
+i { position: fixed; inset: -60px; }
+.dots { background: radial-gradient(var(--dot) 24%, transparent 26%) 0 0/var(--size) var(--size), var(--base); animation: d var(--move) linear infinite; }
+.rays { opacity: .55; background: repeating-conic-gradient(from 0deg at var(--cx) var(--cy), var(--ray) 0 6deg, transparent 6deg 12deg); }
+.grain { inset: 0; opacity: .14; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes d { to { transform: translate(var(--size), var(--size)); } }
+</style></head><body><i class="dots"></i><i class="rays"></i><i class="grain"></i></body></html>

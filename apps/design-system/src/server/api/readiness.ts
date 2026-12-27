@@ -29,7 +29,7 @@ export interface DesignReadinessResult {
   reasons: string[]
 }
 
-export const DEFAULT_DESIGN_MIGRATION = '0033_thesis_mapping.sql'
+export const DEFAULT_DESIGN_MIGRATION = '0034_motion_library.sql'
 export const DEFAULT_PROSPECTOR_MIGRATION = '0061_editorial_workflow_safety'
 
 function assertSafeIdentifier(value: string, label: string): string {

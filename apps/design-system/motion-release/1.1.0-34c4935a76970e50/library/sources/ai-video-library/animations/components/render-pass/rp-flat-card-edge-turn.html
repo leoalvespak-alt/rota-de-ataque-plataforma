@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Render Pass — Typed Prompt + 3D Card Edge-On Turn</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/render-pass/theme.css" />
+<style>
+  .deck { position: absolute; left: 0; top: 580px; width: 1080px; height: 620px; perspective: 1500px; }
+  .sheet { position: absolute; left: 80px; top: 30px; width: 920px; height: 518px; transform-style: preserve-3d; }
+  .slab { position: absolute; inset: 0; border-radius: 22px; background: #b7aea2; }
+  .face { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 36px 80px rgba(0,0,0,.6); background: #26211e; }
+  .face img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+</style>
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="rp-flat-card-edge-turn" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <img class="rp-full" src="../../../themes/styles/render-pass/assets/dusk-bg.webp" style="filter:brightness(.65) blur(4px);transform:scale(1.06)" alt="" />
+  <div id="promptCard" class="rp-card" style="left:70px;top:252px;width:940px">
+    <div id="kicker" class="rp-sm" style="position:static;color:var(--rp-accent);font-size:32px;margin-bottom:8px"></div>
+    <div id="typed" style="font-size:44px;font-weight:600;line-height:1.25;letter-spacing:-0.025em"></div>
+  </div>
+
+  <div class="deck">
+    <div id="sheet" class="sheet">
+      <div class="slab" style="transform:translateZ(-14px)"></div>
+      <div class="slab" style="transform:translateZ(-10px)"></div>
+      <div class="slab" style="transform:translateZ(-6px)"></div>
+      <div class="slab" style="transform:translateZ(-2px)"></div>
+      <div class="face"><img src="../../../themes/styles/render-pass/assets/prop-clay.webp" alt="" /></div>
+    </div>
+  </div>
+
+  <div id="word" class="rp-big" style="left:74px;top:1148px;font-size:170px"></div>
+  <div id="meta" class="rp-sm" style="left:478px;top:1182px;font-size:36px"></div>
+  <div class="rp-foot" style="z-index:-1"></div>
+  <div class="rp-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    kicker: "The exact same prompt",
+    prompt: "Build a full 3D miniature scene riding across a wooden desk.",
+    word: "FLAT",
+    meta: "Last year's version\nBaseline pass"
+  };
+
+  document.getElementById("kicker").textContent = CONFIG.kicker;
+  document.getElementById("word").textContent = CONFIG.word;
+  document.getElementById("meta").innerHTML = CONFIG.meta.replace(/\n/g, "<br>");
+
+  const typedEl = document.getElementById("typed");
+  const state = { chars: 0 };
+  function syncType() {
+    const n = Math.round(state.chars);
+    typedEl.innerHTML = CONFIG.prompt.slice(0, n) + `<span style="opacity:0">${CONFIG.prompt.slice(n)}</span>`;
+  }
+
+  const tl = gsap.timeline({ paused: true, onUpdate: syncType });
+  tl.fromTo("#promptCard", { y: 40, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 0.08);
+  tl.fromTo(state, { chars: 0 }, { chars: CONFIG.prompt.length, duration: 1.4, ease: "none" }, 0.25);
+  tl.fromTo("#word", { y: 60, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.3)" }, 1.15);
+  tl.fromTo("#meta", { y: 44, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 1.3);
+  tl.fromTo("#sheet", { rotateY: 8 }, { rotateY: -34, duration: 1.25, ease: "power2.inOut" }, 1.2);
+  tl.to("#sheet", { rotateY: -90, duration: 0.55, ease: "power3.in" }, 2.65);
+  tl.set({}, {}, CONFIG.duration);
+  syncType();
+
+  window.__timelines["rp-flat-card-edge-turn"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

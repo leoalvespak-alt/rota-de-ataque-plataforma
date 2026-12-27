@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Settings Toggle Flow - Demo</title>
+    <script src="../../../../../native-runtime/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #demo {
+        width: 1920px;
+        height: 1080px;
+        display: grid;
+        place-items: center;
+        background: #f8fafc;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .demo-frame {
+        display: grid;
+        place-items: center;
+        min-width: 760px;
+        min-height: 520px;
+        padding: 56px;
+        transform: scale(
+          1.2
+        ); /* ponytail: scale wrapper not GSAP target; GSAP animates .hf-ui-settings-flow and children */
+        transform-origin: center center;
+      }
+      .hf-ui-settings-flow {
+        display: grid;
+        gap: 12px;
+        width: 520px;
+        padding: 18px;
+        border: 1px solid #e4e4e7;
+        border-radius: 28px;
+        background: #ffffff;
+        color: #18181b;
+        font-family: Inter, system-ui, sans-serif;
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 0.1);
+      }
+      .hf-ui-settings-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        padding: 0 16px;
+        border-radius: 18px;
+        background: #f8fafc;
+      }
+      .hf-ui-settings-row div {
+        display: grid;
+        gap: 4px;
+      }
+      .hf-ui-settings-row strong {
+        font-size: 18px;
+      }
+      .hf-ui-settings-row span {
+        color: #71717a;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .hf-ui-settings-row i {
+        position: relative;
+        width: 50px;
+        height: 28px;
+        border-radius: 999px;
+        background: #d4d4d8;
+      }
+      .hf-ui-settings-row i::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      }
+      .hf-ui-settings-row i.on {
+        background: #18181b;
+      }
+      .hf-ui-settings-row i.on::after {
+        transform: translateX(22px);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="demo"
+      data-composition-id="settings-toggle-flow-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="5"
+    >
+      <div class="demo-frame">
+        <div class="hf-ui-settings-flow">
+          <div class="hf-ui-settings-row">
+            <div><strong>Auto captions</strong><span>Generate timed captions</span></div>
+            <i class="on"></i>
+          </div>
+          <div class="hf-ui-settings-row">
+            <div><strong>Brand kit</strong><span>Apply saved colors</span></div>
+            <i class="on"></i>
+          </div>
+          <div class="hf-ui-settings-row">
+            <div><strong>Sound effects</strong><span>Layer subtle UI sounds</span></div>
+            <i></i>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+          ".hf-ui-settings-flow",
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" },
+          0.28,
+        );
+        tl.fromTo(
+          ".hf-ui-settings-row",
+          { x: -18, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.28, stagger: 0.08, ease: "power2.out" },
+          0.55,
+        );
+        tl.fromTo(
+          ".hf-ui-settings-row i.on",
+          { scale: 0.92 },
+          { scale: 1, duration: 0.28, stagger: 0.08, ease: "back.out(1.8)" },
+          0.88,
+        );
+        tl.set({}, {}, 5);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["settings-toggle-flow-demo"] = tl;
+      </script>
+    </div>
+  
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

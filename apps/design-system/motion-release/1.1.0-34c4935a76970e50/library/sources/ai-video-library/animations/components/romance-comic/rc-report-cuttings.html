@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Romance Comic: Lines cut from a report, marker on the key word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/romance-comic/theme.css" />
+</head>
+<body>
+<div id="stage" class="rc-stage" data-composition-id="rc-report-cuttings" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+<div id="pages" class="rc-fill"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/romance-comic/theme.js"></script>
+<script>
+(function () {
+  // sample wording: replace with the exact words of your source
+  const CONFIG = { source: "From the report", lines: ["Both machines stopped work and", "asked for “<mark>time together</mark>”."], at: [0.75, 1.0], mark: 1.65 };
+  const DUR = 3.4, tl = gsap.timeline({ paused: true }), S = document.querySelector("#pages");
+  const p = RC.page(S), top = RC.panel(p, 26, 26, 1028, 760), low = RC.panel(p, 26, 812, 1028, 1082);
+  RC.dots(tl, top.in, 0, DUR); RC.presenter(low.in, "c", 1028, 0, -440); RC.push(tl, low.in, 0, DUR, 1, 1.05, "50% 40%");
+  const pg = RC.el(top.in, "", "position:absolute;left:130px;top:60px;width:780px;height:900px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.4);padding:70px 60px", '<div style="height:900px;opacity:.28;background:repeating-linear-gradient(#1b1a19 0 9px,transparent 9px 36px)"></div>');
+  tl.fromTo(pg, { y: 800, rotation: 5 }, { y: 0, rotation: -2, duration: 0.5, ease: "power3.out" }, 0.1).to(pg, { y: -90, duration: DUR - 0.6, ease: "sine.inOut" }, 0.6);
+  RC.box(tl, p, 0.4, CONFIG.source, 84, 262, { size: 48 });
+  CONFIG.lines.forEach((l, i) => RC.cutting(tl, p, CONFIG.at[i], l, 84 + i * 20, 392 + i * 128, i ? 1.2 : -1.6, CONFIG.mark, 58));
+  RC.grain(S); tl.set({}, {}, DUR);
+  window.__timelines["rc-report-cuttings"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cartoon: Presenter with a growing chart</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: Marker; src: url("../../../assets/fonts/permanent-marker-latin-400.woff2") format("woff2"); font-display: block; }
+html, body { margin: 0; background: #e3ddcf; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e3ddcf; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="cartoon-presenter-chart" data-start="0" data-duration="5.0" data-fps="24" data-width="1080" data-height="1920">
+  <svg id="paperbg"></svg>
+  <svg id="toons"></svg>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/cartoon/template/engine/poses.js"></script>
+<script src="../../../themes/styles/cartoon/template/engine/rig.js"></script>
+<script src="../../../themes/styles/cartoon/template/engine/draw.js"></script>
+<script>
+// CONFIG: who is in it, what they say, what they do. Every field: themes/styles/cartoon/guide/scene.md
+ART.chart = s => ink('M-10,-560 V0 H380', 7) + s.bars.map(([name, x, at, color], i) => {
+  const k = grow(s.t, when(at), .5), h = (26 + x / s.top * 420) * k, left = 24 + i * 180;
+  return k ? box(left, -h, 140, h, color) + label(name, left + 70, 48, 36) + (k > .5 ? label((x > 2 ? count(1, x, k) : x) + 'x', left + 70, -h - 22, 54) : '') : '';
+}).join('');
+var SCENE = {
+  seconds: 5,
+  cast: { noor: { shirt: 'purple', top: 'bun', skin: 'brown', glasses: true, at: 168, size: .78, faces: 'right' } },
+  lines: [['noor', .2, 1.7, 'One percent better daily.'], ['noor', 2.2, 4.0, 'After a year? Thirty-seven times!']],
+  beats: [
+    ['noor', 0, 'rest', 'happy'], ['noor', '@1:better', 'show', 'curious'], ['noor', '@2:Thirty-seven', 'cheer', 'wild'],
+  ],
+  things: [{ art: 'chart', at: [320, 1090], top: 37, bars: [['day 1', 1, '@1:percent', 'teal'], ['year 1', 37, '@2:year', 'yellow']] }],
+};
+</script>
+<script src="../../../themes/styles/cartoon/template/engine/director.js"></script>
+<script>
+(function () {
+  const film = stage(document.getElementById("paperbg"), document.getElementById("toons"));
+  let now = -1;
+  const draw = (t) => { now = t; film.show(Math.floor(t * FPS + 1e-4)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: 5.0, duration: 5.0, ease: "none" }, 0);
+  window.__timelines["cartoon-presenter-chart"] = tl;
+  draw(0); document.fonts.load("60px Marker").then(() => draw(now));
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

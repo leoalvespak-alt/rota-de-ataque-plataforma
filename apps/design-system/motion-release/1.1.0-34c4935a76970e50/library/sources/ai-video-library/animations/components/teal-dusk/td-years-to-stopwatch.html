@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Year Dial Turns Into A Stopwatch</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-years-to-stopwatch" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-room="a"></div></div>
+  <div class="td-layer"></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,0px) scale(1)"><div class="td-layer" data-subject="a"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"><svg viewBox="0 0 1080 1920"><g id="yd"><circle r="800" fill="url(#td-teal)" filter="url(#td-sh)"/><g id="yd-r"></g><path id="yd-p" d="M0 -742l-26 -50h52z" fill="url(#td-ag)"/><circle id="yd-w" r="290" fill="none" stroke="url(#td-ag)" stroke-width="580" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/><circle id="yd-h" r="40" fill="#FBF3E6"/></g></svg><div id="yd-n" class="td-title td-over" style="left:0;top:1370px;width:1080px;text-align:center;font-size:250px;letter-spacing:-.06em;font-variant-numeric:tabular-nums"></div><div id="yd-u" class="td-title td-over" style="left:0;top:1640px;width:1080px;text-align:center;font-size:78px"></div></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { from: 2006, years: 20, unit: "years in business" };
+  const DUR = 3.2, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  let s = ""; for (let k = 0; k < 72; k++) { const a = (-90 + k * 5) * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), r = k % 5 ? 722 : 692; s += `<path d="M${756 * c} ${756 * n}L${r * c} ${r * n}" stroke="${k <= CONFIG.years ? "#FFC35A" : "#FBF3E6"}" stroke-opacity="${k % 5 ? .6 : 1}" stroke-width="${k % 5 ? 6 : 9}" stroke-linecap="round"/>`; if (k % 5 === 0 && k <= CONFIG.years + 5) s += `<g class="yd-y" transform="translate(${644 * c} ${644 * n}) rotate(${-90 + k * 5 + 90})">${TD.tx(CONFIG.from + k, 0, 14, 40, TD.CR, "middle", 500)}</g>`; } q("#yd-r").innerHTML = s; q("#yd-u").textContent = CONFIG.unit;
+  TD.drive(tl, 0, DUR, (t) => { const i = out(t / .7), z = io((t - 1.35) / .5), mx = io((t - 1.4) / .55), my = io((t - 1.52) / .8), o = cl((t - 2.95) / .25), c = 1 - Math.pow(1 - cl(t / 1.1), 2); q("#yd").setAttribute("transform", `translate(${lerp(540, 878, mx).toFixed(1)} ${(lerp(lerp(2050, 1990, i), 1700, z) - 1370 * my).toFixed(1)}) scale(${(lerp(1, .25, z) * (1 - .9 * o * o)).toFixed(4)})`); q("#yd").setAttribute("opacity", 1 - o); q("#yd-r").setAttribute("transform", `rotate(${(-5 * CONFIG.years * c).toFixed(2)})`); q("#yd-n").textContent = Math.round(lerp(1, CONFIG.years, c)); q("#yd-w").setAttribute("stroke-dasharray", `${(100 * sm((t - 1.9) / .95)).toFixed(2)} 100`); });
+  tl.fromTo("#yd-u", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out" }, .5); tl.to("#yd-n,#yd-u", { opacity: 0, y: -50, duration: .28, ease: "power2.in" }, 1.25); tl.to(".yd-y,#yd-p", { opacity: 0, duration: .25 }, 1.4); tl.fromTo("#yd-w,#yd-h", { opacity: 0 }, { opacity: 1, duration: .2 }, 1.8);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-years-to-stopwatch"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

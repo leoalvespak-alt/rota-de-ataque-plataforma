@@ -1,0 +1,39 @@
+{
+  "id": "theme-style-parchment-lime",
+  "group": "styles",
+  "slug": "parchment-lime",
+  "title": "Parchment Lime",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Career, finance and edutainment talking-head reels with numbered steps, especially when the speaker wears blue or another dark, cool colour",
+  "desc": "Real cut-out objects on a flat acid-lime disc (#CADE00) over aged parchment, a rounded window that opens and snaps shut on the speaker, and Edwardian Script or Inter hero words set in difference mode so blue denim inverts to gold. Bevelled Step pills, digit-by-digit amounts, halftone brain and bulb, banknote halo, mirror-tile zoom blur and film-burn cuts.",
+  "palette": [
+    "#cade00",
+    "#e5e0b9",
+    "#c3b37a",
+    "#c4a56a",
+    "#0f9eee",
+    "#262626",
+    "#ffffff"
+  ],
+  "how": "Link themes/styles/parchment-lime/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/parchment-lime/THEME.md",
+  "preview": "themes/styles/parchment-lime/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "parchment",
+    "lime",
+    "collage",
+    "difference-blend",
+    "gold",
+    "script",
+    "edutainment",
+    "talking-head",
+    "steps",
+    "reusable"
+  ]
+}

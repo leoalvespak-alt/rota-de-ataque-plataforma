@@ -18,6 +18,7 @@ import { tokenLogRoutes } from './routes/token-logs'
 import { profileRoutes } from './routes/profiles'
 import { publicationRoutes } from './routes/publications'
 import { creativeUploadRoutes } from './routes/creative-uploads'
+import { motionRoutes } from './routes/motion'
 import { editorialProjectRoutes } from './routes/editorial-projects'
 import { aiRoutes } from './routes/ai'
 import { authRoutes } from './routes/auth'
@@ -55,6 +56,7 @@ app.route('/api/knowledge', knowledgeRoutes).route('/api/campaigns', campaignRou
 app.route('/api/projects', projectRoutes).route('/api/token-logs', tokenLogRoutes).route('/api/profiles', profileRoutes)
 app.route('/api/publications', publicationRoutes)
 app.route('/api/creative-uploads', creativeUploadRoutes)
+app.route('/api/motion', motionRoutes)
 app.route('/api/editorial-projects', editorialProjectRoutes)
 app.route('/api/ai', aiRoutes)
 app.get('/api/metrics', async (c) => c.json(await getEditorialMetrics()))

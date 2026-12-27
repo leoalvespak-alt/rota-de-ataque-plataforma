@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Prep Cards Tick Off Down The Side</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-research-cards" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,-380px) scale(1.34)"><div class="td-layer" data-room="a"></div></div>
+  <div class="td-layer"><svg viewBox="0 0 1080 1920" id="rc"></svg></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,-380px) scale(1.34)"><div class="td-layer" data-subject="a"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { cards: ["Customers", "Goals", "Problem", "Market"] };
+  const DUR = 3.2, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  q("#rc").innerHTML = CONFIG.cards.map((t, k) => { const y = 330 + k * 214; return `<g id="rc-${k}"><rect x="22" y="${y}" width="364" height="190" rx="34" fill="#FBF3E6" filter="url(#td-sh)"/>${TD.tx(t, 54, y + 66, 44, TD.K, "start")}<rect x="54" y="${y + 94}" width="210" height="16" rx="8" fill="#D3DCDA"/><rect x="54" y="${y + 126}" width="290" height="16" rx="8" fill="#D3DCDA"/><rect id="rc-p${k}" x="54" y="${y + 126}" width="290" height="16" rx="8" fill="url(#td-ag)"/><g id="rc-c${k}"><circle cx="338" cy="${y + 52}" r="28" fill="url(#td-ag)"/><path d="M324 ${y + 53}l10 11 18 -22" fill="none" stroke="#0B2E33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; }).join("");
+  CONFIG.cards.forEach((_, k) => { const o = `338 ${382 + k * 214}`; tl.fromTo("#rc-" + k, { x: -560 }, { x: 0, duration: .65, ease: "power3.out" }, .05 + k * .14); tl.fromTo("#rc-p" + k, { scaleX: 0, svgOrigin: "54 0" }, { scaleX: 1, svgOrigin: "54 0", duration: .5, ease: "power2.inOut" }, .75 + k * .34); tl.fromTo("#rc-c" + k, { scale: 0, svgOrigin: o }, { scale: 1, svgOrigin: o, duration: .4, ease: "back.out(2.2)" }, 1.1 + k * .34); tl.to("#rc-" + k, { x: -560, duration: .35, ease: "power3.in" }, DUR - .5 + k * .04); });
+  tl.set({}, {}, DUR);
+  window.__timelines["td-research-cards"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

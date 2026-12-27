@@ -63,6 +63,7 @@ if [[ "${ROTA_EDITORIAL_SKIP_IMAGE_PULL:-false}" == "true" ]]; then
     "ghcr.io/leoalvespak-alt/prospector-platform-migrations:$TAG" \
     "ghcr.io/leoalvespak-alt/prospector-platform-web:$TAG" \
     "ghcr.io/leoalvespak-alt/rota-design-api:$TAG" \
+    "ghcr.io/leoalvespak-alt/rota-design-motion:$TAG" \
     "ghcr.io/leoalvespak-alt/rota-design-web:$TAG"; do
     docker image inspect "$image" >/dev/null 2>&1 || fail "required local image is missing: $image"
   done
@@ -106,6 +107,13 @@ recover_on_failure() {
       if [[ -n "$PREVIOUS_TAG" ]]; then
         IMAGE_TAG="$PREVIOUS_TAG" RELEASE_ID="$PREVIOUS_TAG" "${COMPOSE[@]}" up -d --no-build --no-deps prospector-web design-api design-web editorial-caddy ||
           echo "Previous stack could not be restored; operator action required." >&2
+        if docker image inspect "ghcr.io/leoalvespak-alt/rota-design-motion:$PREVIOUS_TAG" >/dev/null 2>&1; then
+          IMAGE_TAG="$PREVIOUS_TAG" "${COMPOSE[@]}" up -d --no-build --no-deps design-motion-preview design-motion-worker ||
+            echo "Previous Motion services could not be restored." >&2
+        else
+          "${COMPOSE[@]}" stop design-motion-preview design-motion-worker ||
+            echo "Motion services could not be stopped." >&2
+        fi
       else
         echo "Previous immutable tag unavailable; stack recovery requires operator action." >&2
       fi
@@ -140,7 +148,7 @@ echo "--- Running Design System migrations ---"
 
 echo "--- Promoting the production stack ---"
 PROMOTION_STARTED=true
-"${COMPOSE[@]}" up -d --no-build --no-deps prospector-web design-api design-web editorial-caddy
+"${COMPOSE[@]}" up -d --no-build --no-deps prospector-web design-api design-web design-motion-preview design-motion-worker editorial-caddy
 
 wait_for_health() {
   local url="$1"

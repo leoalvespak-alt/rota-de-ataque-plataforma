@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Render Pass — Wireframe Tile Resolve & Loop</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/render-pass/theme.css" />
+<style>
+  .tile-cell { position: absolute; width: 181px; height: 176px; background-size: 1080px 1920px; }
+  .brand-row { position: absolute; left: 160px; top: 248px; display: flex; gap: 18px; align-items: center; font-size: 56px; font-weight: 800; letter-spacing: -0.04em; color: var(--rp-cream); text-shadow: 0 12px 32px rgba(0,0,0,.45); }
+  .brand-dot { width: 52px; height: 52px; border-radius: 14px; background: var(--rp-accent); display: grid; place-items: center; color: var(--rp-ink); font-size: 32px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="rp-wireframe-tile-resolve" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <img id="room" class="rp-full" src="../../../themes/styles/render-pass/assets/presenter-a-room.webp" style="filter:saturate(.92) brightness(.88)" alt="" />
+  <div id="grid" class="rp-layer" style="inset:0"></div>
+  <div id="brand" class="brand-row"><span class="brand-dot">◆</span><span id="brandName"></span></div>
+  <div id="badge" class="rp-lab" style="left:486px;top:254px"></div>
+  <div id="hero" class="rp-big" style="left:70px;top:346px;width:940px;text-align:center;font-size:168px"></div>
+  <img id="subj" class="rp-full" src="../../../themes/styles/render-pass/assets/presenter-a.webp" alt="" />
+  <div class="rp-foot"></div>
+  <div class="rp-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    brand: "Next Gen",
+    badge: "JUST DROPPED",
+    headline: "VERSION 5",
+    wireImage: "../../../themes/styles/render-pass/assets/presenter-a-wire.webp",
+    reverse: false // set true on your final beat to re-mesh into a seamless loop
+  };
+
+  document.getElementById("brandName").textContent = CONFIG.brand;
+  document.getElementById("badge").textContent = CONFIG.badge;
+  document.getElementById("hero").textContent = CONFIG.headline;
+
+  const grid = document.getElementById("grid");
+  const cells = [];
+  for (let r = 0; r < 11; r++) {
+    for (let c = 0; c < 6; c++) {
+      const k = Math.hypot(c - 3.6, r - 4.2) + ((c * 7 + r * 5) % 4) * 0.42;
+      const el = document.createElement("div");
+      el.className = "tile-cell";
+      el.style.left = (c * 180) + "px";
+      el.style.top = (r * 175) + "px";
+      el.style.backgroundImage = `url(${CONFIG.wireImage})`;
+      el.style.backgroundPosition = `-${c * 180}px -${r * 175}px`;
+      grid.appendChild(el);
+      cells.push({ el, k });
+    }
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#hero", { y: 64, opacity: 0, filter: "blur(16px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.3)" }, 0.12);
+  tl.fromTo(["#brand", "#badge"], { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, ease: "power3.out" }, 0.2);
+
+  cells.forEach(({ el, k }) => {
+    const start = CONFIG.reverse ? Math.max(0.2, 2.7 - k * 0.24) : 0.35 + k * 0.21;
+    tl.fromTo(el, { opacity: CONFIG.reverse ? 0 : 1 }, { opacity: CONFIG.reverse ? 1 : 0, duration: 0.18, ease: "none" }, start);
+  });
+
+  tl.fromTo("#subj", { scale: 1.0 }, { scale: 1.03, duration: CONFIG.duration, ease: "none" }, 0);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rp-wireframe-tile-resolve"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

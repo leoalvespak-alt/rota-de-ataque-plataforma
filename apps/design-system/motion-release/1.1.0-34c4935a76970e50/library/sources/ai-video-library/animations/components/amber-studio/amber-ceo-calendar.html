@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio — 5-Day Calendar + Drop-In Hero Block</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/amber-studio/theme.css" />
+<style>
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+.pip-sm {
+  position: absolute; left: 90px; top: 260px; width: 210px; height: 210px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #3d2414, #140b06 78%);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.pill, .glass { backdrop-filter: none; -webkit-backdrop-filter: none; } /* plain dark scene: the blur is invisible and slow */
+</style>
+</head>
+<body>
+<div id="stage" class="amber-stage" data-composition-id="amber-ceo-calendar" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="amber-shade"></div><div class="amber-tint"></div>
+  <div class="pip-sm" id="pip">
+    <div data-speaker="d" data-shot="pip-sm"></div>
+  </div>
+  <div class="amber-ring" id="ring" style="left:85px;top:255px;width:220px;height:220px"></div>
+  <div class="lbl hdr" style="position:absolute;left:335px;top:295px">This week</div>
+  <div class="hdr" style="position:absolute;left:335px;top:332px;font-weight:900;font-size:62px;letter-spacing:-0.04em;transform:skewX(-8deg)">THE FULL WEEK</div>
+  <div id="days" style="position:absolute;left:70px;top:560px;width:940px;height:760px"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/amber-studio/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    days: ["MON", "TUE", "WED", "THU", "FRI"],
+    heroDayIndex: 4,
+    heroTitle: "DEEP<br>TIME",
+    heroSub: "2H",
+  };
+
+  const days = document.getElementById("days");
+  CONFIG.days.forEach((d, k) => {
+    days.insertAdjacentHTML("beforeend",
+      `<div class="glass dcol" style="left:${k * 190}px;top:0;width:170px;height:760px;border-radius:26px">
+         <div class="lbl" style="position:absolute;left:0;width:170px;text-align:center;top:22px">${d}</div>
+       </div>`);
+    const n = k === CONFIG.heroDayIndex ? 2 : 5;
+    for (let j = 0; j < n; j++) {
+      days.insertAdjacentHTML("beforeend",
+        `<div class="tk" style="position:absolute;left:${k * 190 + 18}px;top:${(k === CONFIG.heroDayIndex ? 420 : 90) + j * 120}px;width:134px;height:96px;border-radius:16px;background:rgba(255,243,230,.10)"></div>`);
+    }
+  });
+  days.insertAdjacentHTML("beforeend",
+    `<div id="ceo" style="position:absolute;left:${CONFIG.heroDayIndex * 190 + 18}px;top:90px;width:134px;height:300px;border-radius:18px;background:linear-gradient(160deg,#FFB25C,#FF7A10);box-shadow:0 0 50px rgba(255,138,31,.6);padding:20px 16px;color:#0D0906;font-weight:900;font-size:36px;line-height:1;letter-spacing:-0.03em">${CONFIG.heroTitle}<div class="mono" style="font-size:22px;font-weight:500;margin-top:16px">${CONFIG.heroSub}</div></div>`);
+
+  AS.fill(); // stand-in photo: swap for your footage
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(["#pip", "#ring", ".hdr"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", stagger: 0.06 }, 0.08);
+  tl.fromTo(".dcol", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out", stagger: 0.06 }, 0.16);
+  tl.fromTo(".tk", { opacity: 0, scaleY: 0.4, transformOrigin: "50% 0" }, { opacity: 1, scaleY: 1, duration: 0.38, stagger: 0.025, ease: "power2.out" }, 0.48);
+  tl.fromTo("#ceo", { opacity: 0, y: -220 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 1.25);
+  tl.to(["#days", "#pip", "#ring", ".hdr"], { opacity: 0, duration: 0.25 }, 3.12);
+  AS.cap(tl, "#stage", "protect deep time", "every friday", 1.35, { top: 1420, end: 3.15 });
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["amber-ceo-calendar"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -66,6 +66,15 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.owner }}/rota-design-api:${{ steps.prep.outputs.tag }}
             ${{ env.REGISTRY }}/${{ env.owner }}/rota-design-api:latest
 
+      - name: Build and push Motion worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./apps/design-system/Dockerfile.motion
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.owner }}/rota-design-motion:${{ steps.prep.outputs.tag }}
+
       - name: Build and push Prospector Web
         uses: docker/build-push-action@v6
         with:

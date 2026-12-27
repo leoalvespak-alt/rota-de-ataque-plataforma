@@ -1,0 +1,232 @@
+.motion-scene {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  visibility: hidden;
+  background: var(--bg, #171717);
+  color: var(--fg, #f4f1eb);
+  font-family: Arial, sans-serif;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+.motion-scene * {
+  box-sizing: border-box;
+}
+.motion-scene .content {
+  position: absolute;
+  inset: 250px 106px 445px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+}
+.motion-scene .demo {
+  position: absolute;
+  top: 180px;
+  left: 106px;
+  font-size: 30px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: var(--fg);
+  opacity: 0.75;
+}
+.motion-scene .eyebrow {
+  font-size: 40px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.motion-scene .headline {
+  font-size: 116px;
+  font-weight: 900;
+  line-height: 0.97;
+  letter-spacing: -4px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.motion-scene .sub {
+  font-size: 51px;
+  line-height: 1.15;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.motion-scene .accent {
+  color: var(--accent);
+}
+.motion-scene .rule {
+  height: 12px;
+  background: var(--accent);
+  width: 100%;
+  transform-origin: left;
+}
+.motion-scene .paper {
+  background: #fffdf8;
+  color: #171717;
+  padding: 65px 52px;
+  border-radius: 5px;
+  box-shadow: 0 24px 80px #0006;
+  transform-origin: 50% 50%;
+}
+.motion-scene .paper .eyebrow {
+  font-size: 31px;
+  border-bottom: 3px solid #aaa;
+  padding-bottom: 18px;
+}
+.motion-scene .paper h2 {
+  font-size: 74px;
+  line-height: 1.03;
+  margin: 36px 0;
+}
+.motion-scene .paper p {
+  font-size: 49px;
+  line-height: 1.35;
+  margin: 18px 0;
+}
+.motion-scene .mark {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.motion-scene .mark i {
+  position: absolute;
+  inset: 0 -4px;
+  background: var(--accent);
+  opacity: 0.28;
+  z-index: -1;
+  transform-origin: left;
+}
+.motion-scene .metric {
+  font-size: 185px;
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -8px;
+  overflow-wrap: anywhere;
+}
+.motion-scene .pair {
+  display: flex;
+  gap: 24px;
+  flex-direction: column;
+}
+.motion-scene .pair > div {
+  padding: 32px;
+  border-left: 12px solid var(--accent);
+  background: #ffffff12;
+}
+.motion-scene .pair b {
+  display: block;
+  font-size: 88px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.motion-scene .pair span {
+  font-size: 44px;
+}
+.motion-scene .grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff0d 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.motion-scene .wipe {
+  position: absolute;
+  inset: -400px;
+  transform: rotate(-22deg);
+  background: var(--accent);
+  transform-origin: left;
+}
+.motion-scene .words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+.motion-scene .caption {
+  font-size: 90px;
+  font-weight: 800;
+  line-height: 1;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+.motion-scene .caption span {
+  padding: 6px 14px;
+}
+.motion-scene .caption span:nth-child(2n) {
+  background: var(--accent);
+  color: white;
+}
+.motion-scene .footage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+.motion-scene .bar {
+  height: 54px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.motion-scene .chart-row {
+  display: grid;
+  gap: 12px;
+  font-size: 44px;
+}
+.motion-scene .cursor {
+  width: 12px;
+  height: 90px;
+  background: var(--accent);
+  display: inline-block;
+  vertical-align: baseline;
+}
+.motion-scene .theme-plate {
+  background: var(--accent);
+  height: 260px;
+  padding: 45px;
+  font-size: 80px;
+  font-weight: 900;
+  display: flex;
+  align-items: end;
+}
+.motion-scene .theme-plate + .theme-plate {
+  background: #fffdf8;
+  color: #171717;
+  height: 220px;
+}
+@font-face {
+  font-family: Rajdhani;
+  src: url("brand/Rajdhani-Bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("brand/IBMPlexSans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.motion-scene.motion-scene {
+  font-family: var(--scene-font, Rajdhani), Arial, sans-serif;
+}
+.motion-scene .content {
+  right: 178px;
+}
+.motion-scene .demo {
+  top: 215px;
+}
+.motion-scene .sub {
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-weight: 500;
+}
+.motion-scene .paper p {
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+}
+.motion-scene .grid {
+  background-image:
+    linear-gradient(#ffffff16 2px, transparent 2px),
+    linear-gradient(90deg, #ffffff16 2px, transparent 2px);
+}

@@ -1,0 +1,37 @@
+{
+  "id": "theme-style-teal-dusk",
+  "group": "styles",
+  "slug": "teal-dusk",
+  "title": "Teal Dusk",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Listicle and advice talking heads of 45 to 90 seconds where every point needs its own explainer graphic",
+  "desc": "Footage stays in its own colours while deep teal and amber-to-coral vector graphics explain each line from a different part of the frame: side panels, the top edge, behind the head, full-screen scenes and speaker windows. Geist type, cream cards, smooth eased motion.",
+  "palette": [
+    "#0D3F45",
+    "#17646A",
+    "#FFD06E",
+    "#FF8A5C",
+    "#FBF3E6",
+    "#0B2E33"
+  ],
+  "how": "Link themes/styles/teal-dusk/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/teal-dusk/THEME.md",
+  "preview": "themes/styles/teal-dusk/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "teal",
+    "amber",
+    "talking-head",
+    "explainer",
+    "listicle",
+    "illustrated",
+    "behind-subject",
+    "windows",
+    "premium"
+  ]
+}

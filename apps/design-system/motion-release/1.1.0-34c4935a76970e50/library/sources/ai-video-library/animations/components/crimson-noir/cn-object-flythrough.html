@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — 3D Object Fly-Through</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+.ob{position:absolute;left:540px;top:1130px;width:0;height:0}
+.ob img{position:absolute;height:1000px;transform:translate(-50%,-50%)}
+.sm{position:absolute;height:220px;filter:blur(5px)}
+.gs{position:absolute;left:240px;top:1600px;width:600px;height:56px;border-radius:50%;background:rgba(0,0,0,.26);filter:blur(22px)}
+.m{top:400px;font-size:120px}.k{top:330px;font-size:230px}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-object-flythrough" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+<div class="cn-white"></div><div class="gs" id="gs"></div>
+  <div id="bgs" class="cn-layer"></div><div id="obs" class="cn-layer"></div><div id="wd" class="cn-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    prefix: "the",
+    items: [["BONUS", "../../../themes/styles/crimson-noir/assets/obj-money.webp", 0.05], ["WATCH", "../../../themes/styles/crimson-noir/assets/obj-watch.webp", 1.1], ["CROWN", "../../../themes/styles/crimson-noir/assets/obj-king.webp", 2.15]],
+  };
+  const DUR = 3.4, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  const pos = [[60, 420, 1], [930, 700, -1], [40, 1450, -1], [960, 1500, 1]];
+  CONFIG.items.forEach(([w, src, t], i) => {
+    const end = i + 1 < CONFIG.items.length ? CONFIG.items[i + 1][2] : 3.25, dir = i % 2 ? 1 : -1;
+    $("#obs").insertAdjacentHTML("beforeend", `<div class="ob" id="o${i}" style="z-index:${9 - i}"><img src="${src}"></div>`);
+    pos.forEach(([x, y, d], j) => { $("#bgs").insertAdjacentHTML("beforeend", `<img class="sm b${i}" src="${src}" style="left:${x}px;top:${y}px">`); });
+    $("#wd").insertAdjacentHTML("beforeend", `<div class="cn-line cn-ink m"><span id="m${i}">${CONFIG.prefix}</span></div><div class="cn-line cn-ink k"><span id="k${i}">${w}</span></div>`);
+    CN.letters(tl, "#m" + i, t, { flash: false, dur: 0.16, stagger: 0.006 }); CN.out(tl, "#m" + i, t + 0.24); CN.letters(tl, "#k" + i, t + 0.34, { flash: false, dur: 0.22, stagger: 0.01 }); CN.out(tl, "#k" + i, end - 0.08);
+    tl.fromTo("#o" + i, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t);
+    tl.fromTo("#o" + i, { scale: 0.25, x: dir * 420, rotation: dir * 28, filter: "blur(12px)" }, { scale: 1, x: 0, rotation: dir * 2, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, t);
+    tl.to("#o" + i, { scale: 1.04, duration: Math.max(0.1, end - t - 0.6), ease: "none" }, t + 0.46);
+    tl.to("#o" + i, { scale: 3.2, filter: "blur(18px)", duration: 0.28, ease: "power3.in" }, end - 0.1); tl.to("#o" + i, { opacity: 0, duration: 0.1 }, end + 0.08);
+    tl.fromTo(".b" + i, { opacity: 0, scale: 0.4, rotation: (j) => j * 40 }, { opacity: 0.9, scale: 1, rotation: (j) => j * 40 + 30, duration: 0.4, ease: "power3.out" }, t);
+    tl.to(".b" + i, { y: (j) => pos[j][2] * 260, duration: end - t, ease: "none" }, t); tl.to(".b" + i, { opacity: 0, duration: 0.1 }, end);
+  });
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-object-flythrough"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

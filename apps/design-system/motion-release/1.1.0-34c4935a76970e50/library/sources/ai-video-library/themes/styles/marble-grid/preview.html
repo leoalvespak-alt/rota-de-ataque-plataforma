@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Marble Grid — theme preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{background:#000;overflow:hidden}img{position:absolute;display:block}.sc{position:absolute;inset:0;opacity:0}.slope{position:absolute;inset:0;transform-origin:540px 1458px}.line{position:absolute;left:-900px;top:1512px;width:3000px;height:7px;background:#f6f5f1}</style></head>
+<body>
+<div class="mg-stage" id="stage" data-composition-id="marble-grid" data-start="0" data-duration="9" data-fps="30" data-width="1080" data-height="1920">
+  <div class="mg-grid" id="grid"></div>
+  <div class="sc" id="a"><img id="s1" src="assets/sink-a.webp" style="left:96px;top:848px;width:900px"><img id="s2" src="assets/sink-b.webp" style="left:96px;top:848px;width:900px">
+    <div class="mg-h"><span class="ln">Some jobs</span><span class="ln">just never</span><span class="ln"><span class="mg-sel" data-at=".7" data-d=".45"><span class="t">really end</span></span></span></div></div>
+  <div class="sc" id="b"><div class="slope" id="slope"><div class="line"></div><img id="pu" src="assets/push.webp" style="left:-60px;top:930px;width:760px"><div id="rg" style="position:absolute;left:612px;top:1006px;width:508px;height:508px"><img id="rock" src="assets/boulder.webp" style="width:508px"><img id="ball" src="assets/dishball.webp" style="width:508px"></div></div>
+    <div class="mg-h"><span class="ln">the rock</span><span class="ln">is now</span><span class="ln"><span class="mg-sel" data-at="4.5" data-d=".32"><span class="t">dishes</span></span></span></div></div>
+  <div class="sc" id="c"><img id="sh" src="assets/shrug.webp" style="left:60px;top:846px;width:960px">
+    <div class="mg-h"><span class="ln">Success rate</span><span class="ln"><span class="mg-sel" data-at="6.7" data-d=".45"><span class="t" style="width:560px">&nbsp;</span></span></span><div class="mg-sub">not published yet</div></div></div>
+  <div class="mg-fade"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s);
+  document.querySelectorAll('.mg-sel').forEach(s=>{const b=document.createElement('span');b.className='box';b.innerHTML='<span class="bg"></span><span class="mg-bar l"></span><span class="mg-bar r"></span>';s.insertBefore(b,s.firstChild);
+    tl.fromTo(b,{opacity:0},{opacity:1,duration:.04},+s.dataset.at-.04);tl.fromTo(s,{'--p':.04},{'--p':1,duration:+s.dataset.d,ease:'power2.inOut'},+s.dataset.at)});
+  tl.set('#a',{opacity:1},0).set('#a',{opacity:0},3).set('#b',{opacity:1},2.7).set('#b',{opacity:0},6.1).set('#c',{opacity:1},5.8);
+  for(let i=0;i<18;i++){tl.set('#s1',{opacity:i%2?0:1},i/6);tl.set('#s2',{opacity:i%2?1:0},i/6)}
+  tl.to('#a',{x:-1080,duration:.5,ease:'expo.inOut'},2.6).fromTo('#b',{x:1080},{x:0,duration:.5,ease:'expo.inOut'},2.6);
+  tl.fromTo('#grid',{rotation:0},{rotation:-14,duration:.5,ease:'expo.inOut'},2.6).fromTo('#slope',{rotation:0},{rotation:-14,duration:.5,ease:'expo.inOut'},2.6);
+  [[3.15,-60],[3.85,-10]].forEach(([t,d])=>{tl.to('#pu,#rg',{x:d,duration:.42,ease:'power2.inOut'},t);tl.to('#rock,#ball',{rotation:d/254*57.3,duration:.42,ease:'power2.inOut'},t)});
+  tl.set('#ball',{opacity:0},0).set('#ball',{opacity:1},4.62).set('#rock',{opacity:0},4.62).fromTo('#rg',{scale:.86},{scale:1,duration:.55,ease:'elastic.out(1.1,.45)',immediateRender:false},4.62);
+  tl.to('#b',{y:-1920,duration:.5,ease:'expo.inOut'},5.6).to('#grid',{rotation:0,duration:.5,ease:'expo.inOut'},5.6).to('#slope',{rotation:0,duration:.5,ease:'expo.inOut'},5.6).fromTo('#c',{y:1920},{y:0,duration:.5,ease:'expo.inOut'},5.6);
+  tl.fromTo('#sh',{y:1100},{y:0,duration:.6,ease:'back.out(1.1)'},5.8).to('#sh',{y:-34,duration:.13,ease:'power2.out'},7.2).to('#sh',{y:0,duration:.3,ease:'power2.inOut'},7.36);
+  tl.set({},{},9); window.__timelines['marble-grid']=tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body></html>

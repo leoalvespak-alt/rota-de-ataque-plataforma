@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Red Eye — Bottom-Left Bone & Warm Gold Heavy Captions</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #160d0e; font-family: "InterV", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(ellipse 95% 65% at 50% 34%, #2c1415 0%, #190d0e 58%, #0f0809 100%); }
+.re-grid { position: absolute; inset: 0; opacity: 0.14; background-image: linear-gradient(rgba(255,244,221,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,244,221,.16) 1px, transparent 1px); background-size: 72px 72px; }
+.re-card { position: absolute; left: 96px; top: 380px; width: 888px; border-radius: 18px; background: #fff4dd; color: #1c1213; padding: 52px 54px; box-shadow: 0 42px 90px rgba(0,0,0,.62); transform: rotate(-1.5deg); }
+.re-card .meta { font-family: "JBM", monospace; font-size: 26px; letter-spacing: 0.08em; color: #7a5c54; margin-bottom: 18px; display: flex; justify-content: space-between; }
+.re-card .head { font-size: 62px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; margin-bottom: 22px; }
+.re-card .stamp { display: inline-block; border: 6px solid #ff3921; color: #ff3921; font-size: 40px; font-weight: 900; letter-spacing: 0.06em; padding: 8px 24px; border-radius: 8px; transform: rotate(-5deg); }
+.re-soot { position: absolute; left: 0; right: 0; bottom: 0; height: 820px; background: linear-gradient(180deg, rgba(15,8,9,0) 0%, rgba(15,8,9,.86) 44%, #0d0708 100%); pointer-events: none; }
+.re-cap { position: absolute; left: 84px; top: 1326px; width: 720px; opacity: 0; }
+.re-line { font-size: 74px; font-weight: 900; line-height: 1.06; letter-spacing: -0.045em; }
+.re-line.l1 { color: #fff4dd; }
+.re-line.l2 { color: #ffd08a; margin-top: 4px; }
+.re-w { display: inline-block; margin-right: 16px; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="red-eye-bone-gold" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="re-grid"></div>
+  <div class="re-card" id="card">
+    <div class="meta"><span>CASE FILE 042</span><span>17 NOV 2022</span></div>
+    <div class="head">Fare refund request rejected by support bot</div>
+    <div class="stamp">DENIED</div>
+  </div>
+  <div class="re-soot"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    groups: [
+      {
+        start: 0.08, end: 1.58,
+        line1: [["The", 0.12], ["chatbot", 0.30], ["made", 0.56]],
+        line2: [["up", 0.78], ["a", 0.94], ["fake", 1.06], ["policy.", 1.24]]
+      },
+      {
+        start: 1.66, end: 3.16,
+        line1: [["And", 1.72], ["the", 1.88], ["court", 2.04]],
+        line2: [["held", 2.28], ["them", 2.48], ["liable.", 2.68]]
+      }
+    ]
+  };
+
+  const capsEl = document.getElementById("caps");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#card", { y: 18, scale: 0.97 }, { y: -8, scale: 1.02, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+
+  CONFIG.groups.forEach((g, gi) => {
+    const wrap = document.createElement("div");
+    wrap.className = "re-cap";
+    wrap.id = "rg" + gi;
+    wrap.innerHTML =
+      `<div class="re-line l1">${g.line1.map(([w], wi) => `<span id="rw_${gi}_1_${wi}" class="re-w">${w}</span>`).join("")}</div>` +
+      `<div class="re-line l2">${g.line2.map(([w], wi) => `<span id="rw_${gi}_2_${wi}" class="re-w">${w}</span>`).join("")}</div>`;
+    capsEl.appendChild(wrap);
+
+    tl.set("#rg" + gi, { opacity: 1 }, g.start);
+    [g.line1, g.line2].forEach((line, li) => {
+      line.forEach(([, at], wi) => {
+        tl.fromTo(`#rw_${gi}_${li + 1}_${wi}`, { opacity: 0, y: 26, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.2)" }, at);
+      });
+    });
+    if (gi < CONFIG.groups.length - 1) {
+      tl.set("#rg" + gi, { opacity: 0 }, g.end);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["red-eye-bone-gold"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

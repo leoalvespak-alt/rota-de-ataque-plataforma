@@ -66,6 +66,8 @@ docker build --label "org.opencontainers.image.revision=$HEAD_SHA" --label "org.
 
 echo "--- Building Design web ---"
 docker build --label "org.opencontainers.image.revision=$HEAD_SHA" --label "org.opencontainers.image.version=$TAG" -f apps/design-system/Dockerfile.web -t "$IMAGE_PREFIX/rota-design-web:$TAG" .
+echo "--- Building Motion worker ---"
+docker build --label "org.opencontainers.image.revision=$HEAD_SHA" --label "org.opencontainers.image.version=$TAG" -f apps/design-system/Dockerfile.motion -t "$IMAGE_PREFIX/rota-design-motion:$TAG" .
 
 echo "--- Building editorial executor ---"
 docker build --label "org.opencontainers.image.revision=$HEAD_SHA" --label "org.opencontainers.image.version=$TAG" -f workers/editorial-executor/Dockerfile -t "$IMAGE_PREFIX/rota-editorial-executor:$TAG" .
@@ -75,6 +77,7 @@ for image in \
   "$IMAGE_PREFIX/prospector-platform-web:$TAG" \
   "$IMAGE_PREFIX/rota-design-api:$TAG" \
   "$IMAGE_PREFIX/rota-design-web:$TAG" \
+  "$IMAGE_PREFIX/rota-design-motion:$TAG" \
   "$IMAGE_PREFIX/rota-editorial-executor:$TAG"; do
   docker image inspect "$image" >/dev/null 2>&1 || fail "local build did not produce $image"
 done

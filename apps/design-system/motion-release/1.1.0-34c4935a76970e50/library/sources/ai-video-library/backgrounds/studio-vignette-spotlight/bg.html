@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio Vignette Spotlight — Background</title>
+<style>
+  :root {
+    --spot-x: 49%;
+    --spot-y: 47.6%;
+    --spot-core: #f1f1f1;
+    --spot-mid: #a5a5a5;
+    --spot-edge: #222222;
+    --grain-opacity: 0.035;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--spot-edge);
+  }
+
+  .studio-spot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      var(--spot-core) 0%,
+      #ededed 5.5%,
+      #e0e0e0 11%,
+      #c8c8c8 17%,
+      var(--spot-mid) 24%,
+      #818181 32%,
+      #5e5e5e 41%,
+      #424242 51%,
+      #2b2b2b 62%,
+      var(--spot-edge) 74%
+    );
+  }
+
+  .studio-spot__grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="studio-spot" role="img" aria-label="Neutral off-white radial studio spotlight fading into deep charcoal vignette corners">
+    <svg class="studio-spot__grain" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+      <filter id="svs-noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="11" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#svs-noise)" />
+    </svg>
+  </div>
+</body>
+</html>

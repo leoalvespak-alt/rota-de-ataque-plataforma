@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Gaze — Laser Eye Beam</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-gaze/theme.css" />
+<style>
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  #beam-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  #eye-wrap { position: absolute; left: 540px; top: 960px; width: 1020px; height: 450px; margin-left: -510px; margin-top: -225px; filter: url(#eye-blur-f); pointer-events: none; }
+  #card-wrap { position: absolute; left: 172px; top: 0; width: 735px; height: 315px; filter: url(#card-blur-f) drop-shadow(0 27px 33px rgba(0,0,0,.86)); pointer-events: none; }
+  #card-img { position: absolute; inset: 0; width: 735px; height: 315px; object-fit: cover; display: none; }
+</style>
+</head>
+<body>
+<div id="stage" class="crg-stage" data-composition-id="crg-laser-eye-beam" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <filter id="eye-blur-f" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur id="eye-blur-n" stdDeviation="0 0"/></filter>
+      <filter id="card-blur-f" x="-15%" y="-50%" width="130%" height="200%"><feGaussianBlur id="card-blur-n" stdDeviation="0 0"/></filter>
+    </defs>
+  </svg>
+
+  <div class="crg-leather"></div>
+
+  <svg id="beam-svg" viewBox="0 0 1080 1920">
+    <defs>
+      <linearGradient id="b-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop id="b-stop-0" offset="0%" stop-color="#f20d0a" stop-opacity=".96"/>
+        <stop offset="48%" stop-color="#e50b08" stop-opacity=".95"/>
+        <stop offset="78%" stop-color="#9e0503" stop-opacity=".72"/>
+        <stop offset="100%" stop-color="#380000" stop-opacity=".08"/>
+      </linearGradient>
+      <linearGradient id="h-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff100c" stop-opacity=".52"/>
+        <stop offset="65%" stop-color="#cc0604" stop-opacity=".28"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="b-glow" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="36"/></filter>
+      <filter id="b-soft" x="-15%" y="-5%" width="130%" height="110%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    </defs>
+    <polygon id="beam-aura" points="408,498 680,498 918,1920 210,1920" fill="url(#h-grad)" filter="url(#b-glow)"/>
+    <polygon id="beam-core" points="543,498 543,498 543,1920 543,1920" fill="url(#b-grad)" filter="url(#b-soft)"/>
+  </svg>
+
+  <div id="eye-wrap">
+    <svg viewBox="-510 -225 1020 450" width="1020" height="450" style="overflow:visible;">
+      <defs>
+        <clipPath id="lid-clip"><path id="lid-path" d="M -489 0 C -285 -234 285 -234 489 0 C 285 234 -285 234 -489 0 Z"/></clipPath>
+        <radialGradient id="scl-grad" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#f2f2f2"/><stop offset="72%" stop-color="#d8d8d8"/><stop offset="100%" stop-color="#b4b4b4"/></radialGradient>
+        <radialGradient id="ir-grad" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#f60c0c"/><stop offset="78%" stop-color="#e30606"/><stop offset="100%" stop-color="#b80404"/></radialGradient>
+        <filter id="ir-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g clip-path="url(#lid-clip)">
+        <rect x="-510" y="-240" width="1020" height="480" fill="url(#scl-grad)"/>
+        <rect id="scl-dim" x="-510" y="-240" width="1020" height="480" fill="#000" opacity="0"/>
+        <g id="iris-g">
+          <circle cx="0" cy="0" r="189" fill="url(#ir-grad)" filter="url(#ir-glow)"/>
+          <circle id="pupil" cx="0" cy="0" r="84" fill="#2c0202"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Stylized drawn banknote card (override by setting CONFIG.cardSrc to your own image) -->
+  <div id="card-wrap">
+    <svg id="card-svg" viewBox="0 0 735 315" width="735" height="315">
+      <defs>
+        <linearGradient id="bn-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ece8e1"/><stop offset="48%" stop-color="#d9d1c7"/><stop offset="100%" stop-color="#c6bdb2"/></linearGradient>
+        <radialGradient id="bn-r" cx="50%" cy="50%" r="58%"><stop offset="0%" stop-color="#ef3a33" stop-opacity=".42"/><stop offset="100%" stop-color="#9e0e0b" stop-opacity=".08"/></radialGradient>
+      </defs>
+      <rect width="735" height="315" fill="url(#bn-p)"/>
+      <rect x="16" y="16" width="703" height="283" fill="none" stroke="#3c3734" stroke-width="5"/>
+      <rect x="28" y="28" width="679" height="259" fill="none" stroke="#5d534d" stroke-width="1.8" stroke-dasharray="10 5"/>
+      <rect width="735" height="315" fill="url(#bn-r)"/>
+      <text class="bn-val" x="50" y="88" font-family="PlayfairV, Georgia, serif" font-weight="800" font-size="60" fill="#2a2322">100</text>
+      <text class="bn-val" x="685" y="88" text-anchor="end" font-family="PlayfairV, Georgia, serif" font-weight="800" font-size="60" fill="#2a2322">100</text>
+      <text class="bn-val" x="50" y="264" font-family="PlayfairV, Georgia, serif" font-weight="800" font-size="60" fill="#2a2322">100</text>
+      <text class="bn-val" x="685" y="264" text-anchor="end" font-family="PlayfairV, Georgia, serif" font-weight="800" font-size="60" fill="#2a2322">100</text>
+      <ellipse cx="367.5" cy="157.5" rx="92" ry="116" fill="#e6ddd2" stroke="#3c3330" stroke-width="4.5"/>
+      <ellipse cx="367.5" cy="157.5" rx="81" ry="104" fill="none" stroke="#8a2c29" stroke-width="2"/>
+      <path d="M367 78 C338 78 320 100 320 128 C320 156 338 176 367 176 C396 176 414 156 414 128 C414 100 396 78 367 78 Z M297 238 C306 196 332 184 367 184 C402 184 428 196 437 238 C418 258 394 268 367 268 C340 268 316 258 297 238 Z" fill="#4f2f2e" opacity=".88"/>
+      <circle cx="176" cy="158" r="40" fill="none" stroke="#2d2625" stroke-width="3"/>
+      <circle cx="176" cy="158" r="30" fill="none" stroke="#962020" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="176" y="168" text-anchor="middle" font-family="InterV, sans-serif" font-weight="800" font-size="24" fill="#2d2625">ATTN</text>
+      <text x="559" y="150" text-anchor="middle" font-family="PlayfairV, Georgia, serif" font-weight="700" font-size="21" letter-spacing="2" fill="#3a2f2e">VALUE</text>
+      <text id="bn-label" x="559" y="182" text-anchor="middle" font-family="InterV, sans-serif" font-weight="700" font-size="26" letter-spacing="2" fill="#a81d1d">$100</text>
+      <text x="367.5" y="294" text-anchor="middle" font-family="InterV, sans-serif" font-weight="700" font-size="14" letter-spacing="4" fill="#332c2a">ATTENTION CURRENCY</text>
+    </svg>
+    <img id="card-img" alt="" />
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    cardLabel: "$100",
+    cardNumeral: "100",
+    cardSrc: null,       // optional: path to your own product/currency PNG
+    accent: "#f20d0a",
+  };
+
+  document.getElementById("bn-label").textContent = CONFIG.cardLabel;
+  document.querySelectorAll(".bn-val").forEach(el => { el.textContent = CONFIG.cardNumeral; });
+  document.getElementById("b-stop-0").setAttribute("stop-color", CONFIG.accent);
+  if (CONFIG.cardSrc) {
+    document.getElementById("card-svg").style.display = "none";
+    const img = document.getElementById("card-img");
+    img.src = CONFIG.cardSrc;
+    img.style.display = "block";
+  }
+
+  const lidPath = document.getElementById("lid-path");
+  const beamCore = document.getElementById("beam-core");
+  const eyeBlurN = document.getElementById("eye-blur-n");
+  const cardBlurN = document.getElementById("card-blur-n");
+
+  const setLid = (k) => {
+    const hy = 234 * k;
+    lidPath.setAttribute("d", `M -489 0 C -285 ${-hy.toFixed(1)} 285 ${-hy.toFixed(1)} 489 0 C 285 ${hy.toFixed(1)} -285 ${hy.toFixed(1)} -489 0 Z`);
+  };
+  const setBeam = (th, bh, ty) => {
+    beamCore.setAttribute("points", `${(543 - th).toFixed(1)},${ty} ${(543 + th).toFixed(1)},${ty} ${(561 + bh).toFixed(1)},1920 ${(561 - bh).toFixed(1)},1920`);
+  };
+
+  const lid = { k: 0.05 }, beam = { th: 9, bh: 21, ty: 498 }, eyeB = { v: 0 }, cardB = { v: 0 };
+  setLid(0.05); setBeam(9, 21, 498);
+  gsap.set(["#beam-aura", "#beam-core"], { opacity: 0 });
+  gsap.set("#card-wrap", { y: 1960, opacity: 0 });
+
+  const tl = gsap.timeline({ paused: true });
+
+  // Eyelid opens slit -> wide almond
+  tl.to(lid, { k: 0.28, duration: 0.16, ease: "power1.in", onUpdate: () => setLid(lid.k) }, 0.05);
+  tl.to(lid, { k: 1.0, duration: 0.18, ease: "power3.out", onUpdate: () => setLid(lid.k) }, 0.21);
+
+  // Shrink, darken sclera, pupil tracks down, eye rises with directional vertical blur
+  tl.set("#eye-wrap", { scale: 1, y: 0, transformOrigin: "50% 50%" }, 0);
+  tl.to("#eye-wrap", { scale: 0.9, duration: 0.28, ease: "power1.inOut" }, 0.42);
+  tl.to("#eye-wrap", { scale: 0.395, duration: 0.28, ease: "power2.inOut" }, 0.7);
+  tl.to("#scl-dim", { opacity: 0.28, duration: 0.42, ease: "power1.inOut" }, 0.7);
+  tl.to("#iris-g", { y: 18, duration: 0.4, ease: "power2.inOut" }, 0.7);
+  tl.to("#pupil", { cy: 69, duration: 0.44, ease: "power2.inOut" }, 0.7);
+  tl.to("#eye-wrap", { y: -486, duration: 0.5, ease: "power2.inOut" }, 0.95);
+  tl.to(eyeB, { v: 12, duration: 0.18, ease: "power2.out", onUpdate: () => eyeBlurN.setAttribute("stdDeviation", "0 " + eyeB.v.toFixed(1)) }, 0.95);
+  tl.to(eyeB, { v: 0, duration: 0.22, ease: "power2.in", onUpdate: () => eyeBlurN.setAttribute("stdDeviation", "0 " + eyeB.v.toFixed(1)) }, 1.13);
+
+  // Laser cone expands behind eye
+  tl.to("#beam-aura", { opacity: 0.36, duration: 0.18 }, 1.25);
+  tl.to("#beam-core", { opacity: 0.96, duration: 0.12 }, 1.38);
+  tl.to("#beam-aura", { opacity: 0.95, duration: 0.65, ease: "power2.out" }, 1.44);
+  tl.to(beam, { th: 135, bh: 336, ty: 501, duration: 0.72, ease: "power3.out", onUpdate: () => setBeam(beam.th, beam.bh, beam.ty) }, 1.44);
+
+  // Card rockets upward with vertical directional blur into beam center
+  tl.set("#card-wrap", { opacity: 1 }, 1.72);
+  tl.to("#card-wrap", { y: 906, duration: 0.46, ease: "power3.out" }, 1.72);
+  tl.set(cardB, { v: 42, onUpdate: () => cardBlurN.setAttribute("stdDeviation", "0 " + cardB.v.toFixed(1)) }, 1.72);
+  tl.to(cardB, { v: 30, duration: 0.16, ease: "none", onUpdate: () => cardBlurN.setAttribute("stdDeviation", "0 " + cardB.v.toFixed(1)) }, 1.72);
+  tl.to(cardB, { v: 0, duration: 0.24, ease: "power2.out", onUpdate: () => cardBlurN.setAttribute("stdDeviation", "0 " + cardB.v.toFixed(1)) }, 1.88);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["crg-laser-eye-beam"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

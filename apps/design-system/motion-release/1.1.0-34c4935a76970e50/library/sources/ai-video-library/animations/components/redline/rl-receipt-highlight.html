@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: Document highlight and circled date</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/redline/theme.css" />
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="rl-receipt-highlight" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="rl-persp">
+    <div id="rig" class="rl-rig">
+      <div id="world" class="rl-world">
+        <div class="rl-desk" data-rl-desk></div>
+        <div id="under" class="rl-doc rl-doc-body" style="left:110px;top:980px;width:900px;height:680px;opacity:0.45;background:#EDE9E1">
+          <div class="rl-doc-copy" style="margin-top:0">Appendix: Earlier releases remain accessible through standard API fallback settings.</div>
+        </div>
+        <div id="sheet" class="rl-doc rl-doc-body" style="left:70px;top:310px;width:940px;height:960px">
+          <div class="rl-eyebrow"><span>MERIDIAN LABS</span><span>RESEARCH</span></div>
+          <div class="rl-doc-title">Expanding safeguards on <span class="rl-mark-wrap">model research<i id="h1" class="rl-hl"></i></span></div>
+          <div class="rl-doc-meta">
+            <span>Published</span>
+            <span id="date" style="position:relative;color:#141210;font-weight:600">Oct 14, 2026
+              <svg id="ring" class="rl-ring" style="left:-36px;top:-22px" width="276" height="88" viewBox="0 0 250 88" preserveAspectRatio="none"><path pathLength="1" d="M196 12 C150 1 58 2 24 20 C-6 38 10 72 74 80 C140 88 226 80 240 52 C250 28 206 8 150 7"/></svg>
+            </span>
+          </div>
+          <div class="rl-doc-copy">Starting with our next flagship model, <span class="rl-mark-wrap">we will block research<i id="h2" class="rl-hl"></i></span> on <span class="rl-mark-wrap">pretraining pipelines<i id="h3" class="rl-hl"></i></span> across every account tier by default.</div>
+          <div class="rl-doc-meta" style="margin-top:52px"><span>Author: Editorial Policy Team</span><span>Notice 04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="dof" class="rl-dof"></div>
+  <img id="light" class="rl-light" data-rl-light alt="" />
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/redline/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    dateText: "Oct 14, 2026"
+  };
+  RL.fill();
+  const tl = gsap.timeline({ paused: true });
+  gsap.set(".rl-hl", { scaleX: 0 });
+  gsap.set("#under", { rotation: -4.2 });
+  gsap.set("#sheet", { rotation: -0.6 });
+  tl.set("#rig", { scale: 0.92, rotationX: 20, rotationY: -6, rotation: -3 }, 0);
+  tl.set("#world", { x: 0, y: 80 }, 0);
+  tl.to("#rig", { scale: 1.02, rotationX: 9, rotationY: 2, rotation: 0.6, duration: 1.1, ease: "power3.out" }, 0);
+  tl.to("#world", { x: 0, y: 20, duration: 1.1, ease: "power3.out" }, 0);
+  tl.to("#dof", { opacity: 1, duration: 0.35 }, 0.45);
+  RL.stroke(tl, "#h1", 0.55, 0.36);
+  RL.stroke(tl, "#h2", 0.98, 0.32);
+  RL.stroke(tl, "#h3", 1.28, 0.28);
+  tl.to("#rig", { scale: 1.08, rotationX: 3, rotationY: -2, rotation: 0, duration: 1.5, ease: "sine.inOut" }, 1.1);
+  tl.to("#world", { x: -18, y: 120, duration: 1.5, ease: "sine.inOut" }, 1.1);
+  RL.draw(tl, "#ring path", 1.78, 0.48, "power2.inOut");
+  tl.to("#light", { x: 64, y: 48, rotation: 2.2, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+  tl.to("#dof", { opacity: 0, duration: 0.2 }, 2.7);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["rl-receipt-highlight"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

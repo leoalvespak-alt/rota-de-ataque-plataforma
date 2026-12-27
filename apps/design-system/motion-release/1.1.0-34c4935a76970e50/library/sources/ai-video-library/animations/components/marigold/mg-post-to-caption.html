@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Words on screen become the caption</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+#stage { perspective: 1700px; }
+#p { position: absolute; left: 110px; top: 190px; width: 860px; height: 1530px; border-radius: 56px; overflow: hidden; box-shadow: 0 44px 110px rgba(0,0,0,.36); } #sh { position: absolute; inset: 0; background: #000; }
+#bx { position: absolute; left: 110px; top: 1440px; width: 860px; height: 300px; border-radius: 44px; background: #fff; border: 3px solid #d8d8dc; }
+#bx i { position: absolute; left: 56px; bottom: 84px; width: 748px; height: 15px; border-radius: 8px; background: #cfcfd4; transform-origin: 0 50%; } #bx i + i { bottom: 46px; width: 470px; }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-post-to-caption" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+<div class="mg-white"></div><div id="p"><div class="mg-layer" data-room></div><div class="fg" data-subject></div><div id="sh"></div><div id="on" class="mg-layer"></div></div><div id="bx"><div id="tx"></div><i></i><i></i></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.4, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { small: "what you", big: "SHOW", caption: ["what you", "write"], move: 1.45 };
+  MG.lockup(tl, "#on", [[[CONFIG.small, "g", 0.25]], [[CONFIG.big, "c", 0.42]]], { top: 520, end: CONFIG.move }).style.width = "860px";
+  tl.fromTo("#p", { rotationY: 26, scale: 1.12, y: 60 }, { rotationY: 0, scale: 1, y: 0, duration: 0.6, ease: "power4.out" }, 0); tl.fromTo("#sh", { opacity: 0 }, { opacity: 0.5, duration: 0.25 }, 0.1); tl.to("#sh", { opacity: 0.1, duration: 0.4 }, CONFIG.move);
+  tl.to("#p", { scale: 0.76, y: -190, duration: 0.6, ease: "power3.inOut" }, CONFIG.move); tl.fromTo("#bx", { y: 320, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.inOut" }, CONFIG.move);
+  MG.lockup(tl, "#tx", [[[CONFIG.caption[0], "g", CONFIG.move + 0.45], [CONFIG.caption[1], "sy", CONFIG.move + 0.6]]], { top: 16, onWhite: true, size: 0.72 }).style.width = "860px";
+  $$("#bx i").forEach((e, k) => tl.fromTo(e, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, CONFIG.move + 0.85 + k * 0.12));
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-post-to-caption"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

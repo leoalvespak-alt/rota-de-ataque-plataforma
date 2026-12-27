@@ -1,4 +1,5 @@
 FROM node:24-alpine AS runtime
+RUN apk add --no-cache ffmpeg
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate

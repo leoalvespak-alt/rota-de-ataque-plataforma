@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio: full 27 second preview</title>
+<style>
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+:root { --or: #FF8A1F; --or2: #FFB25C; --cream: #FFF3E6; --ink: #0D0906; --oglow: 0 0 22px rgba(255,138,31,.45), 0 4px 18px rgba(0,0,0,.55); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); font-family: "InterV", sans-serif; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--cream);
+  background: radial-gradient(ellipse 70% 45% at 50% 42%, rgba(255,138,31,.16), rgba(255,138,31,0) 70%), var(--ink); }
+#spk { position: absolute; inset: 0; z-index: 2; clip-path: inset(0px 0px 0px 0px round 0px); }
+.vw { will-change: transform; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.ps { position: absolute; inset: 0; width: 1080px; height: 1920px; visibility: hidden; }
+.grain { position: absolute; inset: -260px; z-index: 9; opacity: .09; mix-blend-mode: overlay; pointer-events: none; background: url(assets/grain.webp); }
+#cutwrap { opacity: 0; }
+#behind { position: absolute; inset: 0; opacity: 0; }
+#tint { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 42%, rgba(0,0,0,0) 50%, rgba(45,16,0,.55) 100%); }
+#shade { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(20,8,0,.5)); }
+#ring { position: absolute; z-index: 3; border: 5px solid var(--or); box-shadow: 0 0 40px rgba(255,138,31,.5); pointer-events: none; opacity: 0; border-radius: 50%; }
+#wash { position: absolute; inset: 0; z-index: 8; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(115deg, rgba(255,138,31,0) 30%, rgba(255,160,60,.9) 48%, rgba(255,120,20,.55) 55%, rgba(255,138,31,0) 72%); background-size: 320% 100%; background-position: 100% 0; }
+
+.grp { position: absolute; inset: 0; z-index: 4; visibility: hidden; }
+.cap { position: absolute; left: 0; width: 1080px; text-align: center; z-index: 6; visibility: hidden; }
+.sm { font-weight: 650; font-size: 48px; letter-spacing: -0.015em; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.big { font-weight: 900; font-size: 116px; letter-spacing: -0.04em; line-height: .92; text-transform: uppercase; color: var(--or); text-shadow: var(--oglow); transform: skewX(-9deg); }
+.w { display: inline-block; }
+.sm .w, .big .w { margin: 0 .07em; }
+
+.pill { position: absolute; display: flex; align-items: center; gap: 18px; padding: 16px 28px 16px 16px; border-radius: 999px; white-space: nowrap;
+  background: rgba(22,14,9,.74); border: 1.5px solid rgba(255,170,90,.38); box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,180,.12);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-weight: 700; font-size: 34px; letter-spacing: -0.02em; color: var(--cream); }
+.pill .b { width: 58px; height: 58px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 26px; color: var(--ink);
+  background: linear-gradient(135deg, var(--or2), var(--or)); }
+.pill .b.av { color: #fff; font-size: 24px; }
+.pill small { display: block; font-size: 22px; font-weight: 600; color: rgba(255,243,230,.6); letter-spacing: 0; }
+.pill .ck { margin-left: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--or); display: flex; align-items: center; justify-content: center; }
+.mono { font-family: "JBM"; }
+.card { position: absolute; border-radius: 30px; overflow: hidden; border: 3px solid rgba(255,170,90,.55); box-shadow: 0 0 50px rgba(255,138,31,.35), 0 30px 60px rgba(0,0,0,.5); }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.12) saturate(1.05); }
+.glass { position: absolute; border-radius: 34px; background: rgba(22,14,9,.72); border: 1.5px solid rgba(255,170,90,.35); box-shadow: 0 24px 50px rgba(0,0,0,.5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.lbl { font-family: "JBM"; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,243,230,.55); }
+.orow { position: absolute; left: 90px; width: 900px; height: 220px; border-radius: 40px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,170,90,.25); }
+.orow img { position: absolute; left: 24px; top: 15px; height: 190px; }
+.orow .n { position: absolute; left: 250px; top: 48px; font-family: "JBM"; font-size: 28px; color: var(--or); }
+.orow .t { position: absolute; left: 250px; top: 96px; font-weight: 900; font-size: 52px; letter-spacing: -0.04em; text-transform: uppercase; transform: skewX(-8deg); white-space: nowrap; }
+/* blur behind glass shows nothing on the plain dark scenes and is slow to draw */
+#orbit .pill, #week .glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="amber-studio-preview" data-start="0" data-duration="27" data-fps="30" data-width="1080" data-height="1920">
+  <div id="spk">
+    <div class="vw" id="basewrap"><img class="ps ps-a" src="assets/presenter-a-room.webp" alt=""><img class="ps ps-b" src="assets/presenter-b-room.webp" alt=""><img class="ps ps-c" src="assets/presenter-c-room.webp" alt=""><img class="ps ps-d" src="assets/presenter-d-room.webp" alt=""><img class="ps ps-a" src="assets/presenter-a.webp" alt=""><img class="ps ps-b" src="assets/presenter-b.webp" alt=""><img class="ps ps-c" src="assets/presenter-c.webp" alt=""><img class="ps ps-d" src="assets/presenter-d.webp" alt=""></div>
+    <div id="behind"><div class="big" style="position:absolute;left:0;width:1080px;text-align:center;top:250px;font-size:236px"><span class="w" data-t="24.12">enough</span></div></div>
+    <div class="vw" id="cutwrap"><img class="ps ps-a" src="assets/presenter-a.webp" alt=""><img class="ps ps-b" src="assets/presenter-b.webp" alt=""><img class="ps ps-c" src="assets/presenter-c.webp" alt=""><img class="ps ps-d" src="assets/presenter-d.webp" alt=""></div>
+    <div id="shade"></div><div id="tint"></div>
+  </div>
+  <div id="ring"></div>
+
+  <!-- ===== data scene 1: orbit of requests around her ===== -->
+  <div class="grp" id="orbit">
+    <svg style="position:absolute;left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <circle cx="540" cy="760" r="290" fill="none" stroke="rgba(255,138,31,.35)" stroke-width="2" stroke-dasharray="6 10"/>
+      <circle cx="540" cy="760" r="450" fill="none" stroke="rgba(255,138,31,.2)" stroke-width="2" stroke-dasharray="4 12"/>
+    </svg>
+    <div id="orb" style="position:absolute;left:540px;top:760px;width:0;height:0"></div>
+  </div>
+  <!-- ===== data scene 2: the week ===== -->
+  <div class="grp" id="week">
+    <div class="lbl" style="position:absolute;left:330px;top:175px">This week</div>
+    <div style="position:absolute;left:330px;top:212px;font-weight:900;font-size:60px;letter-spacing:-0.04em;transform:skewX(-8deg)">THE FULL WEEK</div>
+    <div id="days" style="position:absolute;left:70px;top:420px;width:940px;height:760px"></div>
+  </div>
+  <!-- ===== overlays ===== -->
+  <div class="grp" id="g3"></div>
+  <div class="grp" id="gAv"></div>
+  <div class="grp" id="gChat">
+    <div class="pill" style="left:655px;top:430px;font-size:26px"><span class="b av" style="background:linear-gradient(135deg,#8C7BFF,#5A47E0)">JR</span>Where is that file?</div>
+    <div class="pill" style="left:675px;top:560px;font-size:26px;opacity:.8"><span class="b av" style="background:linear-gradient(135deg,#55D6B4,#219C7E)">AL</span>Can you show me?</div>
+    <div class="pill mono" id="asked" style="left:735px;top:700px;font-size:28px;padding:14px 26px;color:var(--or)">SHOWN 2×</div>
+  </div>
+  <div class="grp" id="gCard"><div class="card" style="left:680px;top:330px;width:350px;height:464px;transform:rotate(4deg)"><img src="assets/card-checklist.webp"></div>
+    <div class="pill" style="left:665px;top:826px;font-size:25px"><span class="b">✓</span>Template · New client</div></div>
+  <div class="grp" id="gTimer"><div class="glass" style="left:650px;top:420px;width:400px;height:240px;padding:30px 34px">
+    <div class="lbl">Focus block</div><div class="mono" id="tc" style="font-size:70px;color:var(--or);text-shadow:0 0 24px rgba(255,138,31,.5);margin-top:16px">00:00:00</div></div></div>
+  <div class="grp" id="gChart"><div class="glass" style="left:648px;top:360px;width:402px;height:500px;padding:32px 34px;overflow:hidden">
+    <div class="lbl">Time on ideas</div>
+    <svg style="position:absolute;left:0;top:90px" width="470" height="420" viewBox="0 0 470 420"><defs><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A1F" stop-opacity=".4"/><stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/></linearGradient></defs>
+      <path d="M30 360 C 120 350, 160 300, 220 260 S 330 170, 370 110 S 420 50, 440 40 L440 420 L30 420 Z" fill="url(#af)"/>
+      <path id="cl" d="M30 360 C 120 350, 160 300, 220 260 S 330 170, 370 110 S 420 50, 440 40" fill="none" stroke="#FF8A1F" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="pill" style="left:30px;top:250px;font-size:24px;padding:10px 20px">Ideas</div><div class="pill" style="left:150px;top:180px;font-size:24px;padding:10px 20px">Plans</div><div class="pill" style="left:200px;top:100px;font-size:24px;padding:10px 20px;color:var(--or)">Big bets</div></div></div>
+  <div class="grp" id="gPile"><div class="card" style="left:70px;top:340px;width:410px;height:540px;transform:rotate(-4deg)"><img src="assets/card-pile.webp"></div></div>
+  <div class="grp" id="gOut">
+    <div class="cap" style="top:240px;visibility:inherit"><div class="sm"><span class="w" data-t="25.1">3 habits for</span></div><div class="big" style="font-size:96px"><span class="w" data-t="25.25">calmer weeks</span></div></div>
+    <div class="orow" id="o0" style="top:620px"><img src="assets/team.png"><span class="n">01</span><span class="t">One rulebook</span></div>
+    <div class="orow" id="o1" style="top:870px"><img src="assets/clipboard.png"><span class="n">02</span><span class="t">Record the job</span></div>
+    <div class="orow" id="o2" style="top:1120px"><img src="assets/calendar.png" style="height:150px;top:36px;left:10px"><span class="n">03</span><span class="t">Protect Fridays</span></div>
+    <div class="pill" style="left:330px;top:1450px;font-size:32px;padding:18px 40px;background:var(--or);color:var(--ink);border:none">SAVE THIS FOR LATER</div>
+  </div>
+  <div id="caps"></div>
+  <div id="wash"></div>
+  <div class="grain"></div>
+  
+
+  <script src="../../../assets/vendor/gsap.min.js"></script>
+  <script>
+  (function () {
+    const DUR = 27, FPS = 30, FX = 556, FY = 760;
+    const q = (t) => Math.round(t * FPS) / FPS;
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    const CHECK = '<svg width="22" height="22" viewBox="0 0 20 20"><path d="M4 10.5 L8.5 15 L16.5 5.5" fill="none" stroke="#0D0906" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    // ---------- captions: [t0, t1, y, sm, big, sm2] ----------
+    const CAPS = [
+      [0.04, 1.12, 1230, [["If you want your", .04]], [["weekends", .76]]],
+      [1.17, 2.58, 1230, [["back", 1.17], ["without", 1.59]], [["losing", 2.01], ["clients", 2.28]]],
+      [2.62, 3.86, 1230, [["change", 2.66], ["these", 2.82]], [["three", 3.09], ["habits", 3.36]]],
+      [3.95, 6.18, 1420, [["Stop being the answer to", 4.16]], [["every", 5.26], ["question", 5.55]]],
+      [6.29, 7.56, 1230, [["Write your team", 6.29]], [["one", 6.81], ["rulebook", 7.05]]],
+      [7.60, 9.02, 1230, [["so the work moves", 7.60]], [["without", 8.46], ["you", 8.75]]],
+      [9.09, 11.31, 1230, [["Two,", 9.09], ["record", 9.36]], [["recurring", 9.93]], [["jobs.", 10.55]]],
+      [11.40, 13.36, 1230, [["If you have shown it", 11.40]], [["more than", 12.56], ["once", 13.04]]],
+      [13.45, 15.06, 1230, [["turn it into a", 13.45]], [["template", 13.87]], [["or a", 14.47], ["video.", 14.70]]],
+      [15.17, 16.78, 1330, [["Three,", 15.17], ["protect", 15.66]], [["deep", 16.28], ["time", 16.51]]],
+      [16.80, 18.06, 1330, [], [["every", 16.82], ["friday", 17.21]]],
+      [18.12, 19.12, 1230, [["guard", 18.12]], [["three", 18.25], ["hours", 18.38]]],
+      [19.16, 20.30, 1230, [["to work on", 19.16]], [["ideas", 19.16]], [["and direction", 19.78]]],
+      [20.33, 21.53, 1230, [["and the next", 20.33]], [["big thing", 20.77]]],
+      [21.57, 22.66, 1230, [["instead of spending", 21.57]], [["all day", 22.43]]],
+      [22.68, 23.46, 1230, [["on tiny", 22.68]], [["chores", 23.17]]],
+      [23.56, 24.98, 150, [["That's", 23.56], ["really", 23.74]], null],
+      [24.80, 24.98, 1430, [["nothing", 24.80], ["more.", 24.90]], null],
+    ];
+    const words = (arr) => arr.map(([w, t]) => `<span class="w" data-t="${t}">${w}</span>`).join(" ");
+    CAPS.forEach((c, i) => {
+      const d = document.createElement("div");
+      d.className = "cap"; d.id = "cap" + i; d.style.top = c[2] + "px";
+      d.innerHTML = (c[3] && c[3].length ? `<div class="sm">${words(c[3])}</div>` : "") + (c[4] ? `<div class="big"${c[4][0][0].length > 11 ? ' style="font-size:92px"' : ""}>${words(c[4])}</div>` : "") + (c[5] ? `<div class="sm" style="margin-top:10px">${words(c[5])}</div>` : "");
+      $("#caps").appendChild(d);
+    });
+    // three-fixes pills
+    [["01", "One rulebook"], ["02", "Record the job"], ["03", "Protect Fridays"]].forEach(([n, t], i) => {
+      $("#g3").insertAdjacentHTML("beforeend", `<div class="pill p3" style="left:660px;top:${470 + i * 130}px;font-size:28px"><span class="b">${n}</span>${t}</div>`);
+    });
+    // avatars
+    [["PR", "Priya", "approves refunds", "#FF7A59,#E0472B"], ["MK", "Marcus", "owns pricing", "#8C7BFF,#5A47E0"], ["LN", "Lena", "ships every order", "#55D6B4,#219C7E"]].forEach(([i, n, r, g], k) => {
+      $("#gAv").insertAdjacentHTML("beforeend", `<div class="pill av" style="left:650px;top:${430 + k * 150}px;font-size:29px"><span class="b av" style="background:linear-gradient(135deg,${g})">${i}</span><div>${n}<small>${r}</small></div><span class="ck">${CHECK}</span></div>`);
+    });
+    // orbit request pills
+    const REQ = ["Approve invoice?", "Which logo?", "Refund client?", "Pricing OK?", "Who ships this?", "Can I hire her?"];
+    REQ.forEach((t, k) => {
+      const r = k % 2 ? 450 : 290, a = (k / REQ.length) * Math.PI * 2 - Math.PI / 2 + (k % 2 ? 0.3 : 0);
+      const x = Math.cos(a) * r, y = Math.sin(a) * r;
+      $("#orb").insertAdjacentHTML("beforeend", `<svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1"><line class="cn" x1="0" y1="0" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="rgba(255,138,31,.55)" stroke-width="2"/></svg>
+        <div class="pill rq" style="left:${(x - 150).toFixed(0)}px;top:${(y - 40).toFixed(0)}px;font-size:28px;padding:12px 24px 12px 12px"><span class="b" style="width:46px;height:46px;font-size:22px">!</span>${t}</div>`);
+    });
+    // week columns
+    const days = $("#days");
+    ["MON", "TUE", "WED", "THU", "FRI"].forEach((d, k) => {
+      days.insertAdjacentHTML("beforeend", `<div class="glass dcol" style="left:${k * 190}px;top:0;width:170px;height:760px;border-radius:26px"><div class="lbl" style="position:absolute;left:0;width:170px;text-align:center;top:22px">${d}</div></div>`);
+      const n = k === 4 ? 2 : 5;
+      for (let j = 0; j < n; j++) days.insertAdjacentHTML("beforeend", `<div class="tk" style="position:absolute;left:${k * 190 + 18}px;top:${(k === 4 ? 420 : 90) + j * 120}px;width:134px;height:96px;border-radius:16px;background:rgba(255,243,230,.10)"></div>`);
+    });
+    days.insertAdjacentHTML("beforeend", `<div id="ceo" style="position:absolute;left:778px;top:90px;width:134px;height:300px;border-radius:18px;background:linear-gradient(160deg,#FFB25C,#FF7A10);box-shadow:0 0 50px rgba(255,138,31,.6);padding:20px 16px;color:#0D0906;font-weight:900;font-size:36px;line-height:1;letter-spacing:-0.03em;transform:skewX(0)">DEEP<br>TIME<div class="mono" style="font-size:22px;font-weight:500;margin-top:16px">3H</div></div>`);
+
+    // ---------- initial states ----------
+    gsap.set(".w", { opacity: 0 });
+    gsap.set(["#basewrap", "#cutwrap"], { x: 0, y: 0, scale: 1 });
+    gsap.set(".orow", { opacity: 0 });
+    gsap.set("#cl", { strokeDasharray: 700, strokeDashoffset: 700 });
+    const tl = gsap.timeline({ paused: true });
+    const V = ["#basewrap", "#cutwrap"];
+    const cam = (s, tx, ty) => ({ scale: s, x: +(tx - s * FX).toFixed(1), y: +(ty - s * FY).toFixed(1) });
+    const k = (c, f) => ({ scale: c.scale * f, x: 540 - (540 - c.x) * f, y: 960 - (960 - c.y) * f });
+    const R = (l, t, w, h, r) => `inset(${t}px ${1080 - l - w}px ${1920 - t - h}px ${l}px round ${r}px)`;
+    const FULLR = R(0, 0, 1080, 1920, 0);
+    const W0 = cam(1.0, FX, FY), P = cam(1.22, 540, 800), SR = cam(1.42, 336, 719), SL = cam(1.42, 787, 719), CL = cam(1.18, 540, 800);
+    const shot = (t, c, hold, settle = 1.05) => {
+      tl.set(V, k(c, settle), q(t));
+      tl.to(V, Object.assign({ duration: 0.6, ease: "expo.out" }, c), q(t));
+      if (hold > 0.7) tl.to(V, Object.assign({ duration: hold - 0.6, ease: "none" }, k(c, 1.03)), q(t + 0.6));
+    };
+    const smoothTo = (t, c, d = 0.6) => tl.to(V, Object.assign({ duration: d, ease: "power3.inOut" }, c), q(t));
+    const morph = (t, rect, c, ringBox) => {
+      tl.to("#spk", { clipPath: rect, duration: 0.7, ease: "power3.inOut" }, q(t));
+      tl.to(V, Object.assign({ duration: 0.7, ease: "power3.inOut" }, c), q(t));
+      tl.to(["#shade", "#tint"], { opacity: rect === FULLR ? 1 : 0, duration: 0.7 }, q(t));
+      if (ringBox) { tl.set("#ring", ringBox, q(t)); tl.to("#ring", { opacity: 1, duration: 0.3 }, q(t + 0.5)); }
+      else tl.to("#ring", { opacity: 0, duration: 0.2 }, q(t));
+    };
+    const wash = (t) => { tl.fromTo("#wash", { opacity: 1, backgroundPosition: "100% 0" }, { backgroundPosition: "-40% 0", duration: 0.75, ease: "power2.inOut", immediateRender: false }, q(t - 0.35)); tl.set("#wash", { opacity: 0 }, q(t + 0.42)); };
+    const grp = (id, t0, t1, child) => {
+      tl.set(id, { visibility: "visible" }, q(t0));
+      tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.3 }, q(t0));
+      if (child) tl.fromTo(child.split(",").map((c) => `${id} ${c.trim()}`).join(","), { opacity: 0, x: 80, y: 20, scale: 0.92, filter: "blur(10px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.65, ease: "expo.out", stagger: 0.12, immediateRender: false }, q(t0 + 0.05));
+      tl.to(id, { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, q(t1 - 0.3));
+      tl.set(id, { visibility: "hidden" }, q(t1)); // plain visibility: autoAlpha would restore a faded group as hidden when jumping back
+    };
+
+    // words + caption lifecycle
+    $$(".w[data-t]").forEach((e) => {
+      if (e.closest(".big")) tl.fromTo(e, { opacity: 0, y: 30, scale: 1.2, filter: "blur(14px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, q(+e.dataset.t));
+      else tl.fromTo(e, { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, q(+e.dataset.t));
+    });
+    CAPS.forEach((c, i) => { tl.set("#cap" + i, { autoAlpha: 1 }, q(c[0] - 0.02)); tl.to("#cap" + i, { autoAlpha: 0, duration: 0.12 }, q(c[1] - 0.1)); });
+
+    // ---------- story ----------
+    tl.set(V, W0, 0); tl.to(V, Object.assign({ duration: 2.62, ease: "none" }, k(W0, 1.06)), 0);
+    // three fixes: she slides left, three pills stack on the right
+    smoothTo(2.55, SR); grp("#g3", 2.75, 3.9, ".p3");
+    // ORBIT: she shrinks into the centre circle; requests orbit around her
+    wash(3.9);
+    morph(3.85, R(380, 600, 320, 320, 160), cam(0.54, 540, 766), { left: 375, top: 595, width: 330, height: 330 });
+    grp("#orbit", 3.95, 6.22, ".rq");
+    tl.fromTo("#orb", { rotation: -8 }, { rotation: 10, duration: 2.3, ease: "none" }, q(3.95));
+    tl.fromTo(".rq", { rotation: 8 }, { rotation: -10, duration: 2.3, ease: "none", immediateRender: false }, q(3.95));
+    tl.fromTo(".cn", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.12 }, q(4.6));
+    // back to her
+    wash(6.25);
+    morph(6.15, FULLR, W0, null);
+    shot(6.85, W0, 0.75, 1.0);
+    shot(7.60, SR, 1.45);
+    grp("#gAv", 7.7, 9.05, ".pill");
+    wash(9.05);
+    shot(9.05, W0, 0.88);
+    smoothTo(9.93, P, 0.55);
+    shot(11.35, SR, 2.0);
+    grp("#gChat", 11.75, 13.38, ".pill");
+    tl.fromTo("#asked", { scale: 1.3 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, q(13.04));
+    smoothTo(13.38, k(SR, 1.04), 1.6);
+    grp("#gCard", 13.45, 15.06, ".card, .pill");
+    // WEEK: she shrinks into a small circle top-left, the calendar takes the frame
+    wash(15.1);
+    morph(15.02, R(90, 140, 210, 210, 105), cam(0.35, 195, 248), { left: 85, top: 135, width: 220, height: 220 });
+    grp("#week", 15.1, 18.08, ".dcol");
+    tl.fromTo(".tk", { opacity: 0, scaleY: 0.4, transformOrigin: "50% 0" }, { opacity: 1, scaleY: 1, duration: 0.4, stagger: 0.03, ease: "power2.out", immediateRender: false }, q(15.4));
+    tl.fromTo("#ceo", { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, q(16.28));
+    gsap.set("#ceo", { opacity: 0 });
+    // back to her for two hours + growth
+    wash(18.1);
+    morph(18.0, FULLR, SR, null);
+    grp("#gTimer", 18.15, 19.12, ".glass");
+    const tc = { v: 0 };
+    tl.to(tc, { v: 180, duration: 0.7, ease: "power2.inOut", onUpdate: () => { const m = Math.round(tc.v); $("#tc").textContent = `0${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:00`; } }, q(18.3));
+    grp("#gChart", 19.16, 21.5, ".glass");
+    tl.to("#cl", { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, q(19.4));
+    tl.to(V, Object.assign({ duration: 2.3, ease: "none" }, k(SR, 1.03)), q(19.16));
+    shot(21.55, SL, 1.9);
+    grp("#gPile", 21.62, 23.46, ".card");
+    // payoff
+    wash(23.5);
+    shot(23.50, CL, 1.4);
+    tl.set("#cutwrap", { opacity: 1 }, q(23.5)); tl.set("#behind", { opacity: 1 }, q(23.5));
+    tl.to("#behind", { opacity: 0, duration: 0.25 }, q(24.95));
+    // outro
+    tl.to("#spk", { opacity: 0, duration: 0.35 }, q(24.98));
+    grp("#gOut", 25.0, 27.3, null);
+    [25.5, 25.72, 25.94].forEach((t, i) => tl.fromTo("#o" + i, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, q(t)));
+
+    // still photos stand in for the footage: a new pose on each phrase
+    const POSE = [[0, "a"], [1.17, "b"], [2.55, "a"], [3.85, "c"], [6.2, "a"], [7.6, "b"], [9.05, "a"], [9.93, "b"], [11.35, "c"], [13.4, "a"], [15.02, "d"], [18.05, "a"], [19.16, "c"], [20.33, "a"], [21.55, "c"], [22.68, "a"], [23.5, "d"]];
+    gsap.set(".ps-a", { visibility: "visible" }); POSE.forEach(([t, p], n) => { if (!n) return; tl.set(".ps-" + POSE[n - 1][1], { visibility: "hidden" }, q(t)); tl.set(".ps-" + p, { visibility: "visible" }, q(t)); });
+    { const g = { n: 0 }; let last = -1; tl.to(g, { n: DUR * 24, duration: DUR, ease: "none", onUpdate() { const n = Math.floor(g.n); if (n !== last) { last = n; $(".grain").style.transform = `translate(${(n * 73) % 240}px, ${(n * 131) % 240}px)`; } } }, 0); }
+    tl.set({}, {}, DUR);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["amber-studio-preview"] = tl;
+  })();
+  </script>
+</div>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

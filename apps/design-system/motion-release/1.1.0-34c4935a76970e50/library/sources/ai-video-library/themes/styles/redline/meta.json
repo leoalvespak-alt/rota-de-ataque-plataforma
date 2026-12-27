@@ -1,0 +1,42 @@
+{
+  "id": "theme-style-redline",
+  "group": "styles",
+  "slug": "redline",
+  "title": "Redline",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Editorial news, product, and tech-policy explainers of 30 to 90 seconds pairing a natural-colour talking head with real documents, charts, and one continuous sunlit desk",
+  "desc": "Natural-colour talking head opening cleanly with one behind-head struck headline, flying across a sunlit warm-stone desk with dappled leaf shadows to real documents and charts. One vermilion editor's stroke does all the explaining: highlights, date rings, match cuts, line charts, blocked walls, split paths, pull-up ladders, and diagonal splice wipes.",
+  "palette": [
+    "#CDC7BD",
+    "#FAF9F5",
+    "#FFFFFF",
+    "#141210",
+    "#FF3B1F",
+    "#0B6B42"
+  ],
+  "how": "Link themes/styles/redline/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/redline/THEME.md",
+  "preview": "themes/styles/redline/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "editorial",
+    "desk",
+    "document",
+    "redline",
+    "vermilion",
+    "talking-head",
+    "behind-subject",
+    "sunlit",
+    "camera-flight",
+    "receipt",
+    "chart",
+    "clean",
+    "minimal",
+    "approved"
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+<meta charset="utf-8" />
+<title>Teal Dusk — Deep Ink & Amber Gradient Pills</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/teal-dusk/theme.css" />
+<style>
+.td-photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.td-shade { position: absolute; inset: 0; background: linear-gradient(rgba(8,38,43,.22), transparent 36%, transparent 64%, rgba(8,38,43,.45)); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="teal-cream-amber-pills" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <img id="bg" class="td-photo" src="../../themes/styles/teal-dusk/assets/presenter-a-full.webp" alt="" />
+  <div class="td-shade"></div>
+  <div id="caps"></div>
+  <div class="td-grain"></div>
+</div>
+<script src="../../../../native-runtime/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    pills: [
+      { text: "It looks like a win today", y: 1320, start: 0.10, end: 1.25, hot: false },
+      { text: "TRUST", y: 1290, start: 1.32, end: 2.25, hot: true },
+      { text: "is what keeps them coming back", y: 1295, start: 2.32, end: 3.35, hot: false }
+    ]
+  };
+window.ROTA_NATIVE_DEFAULTS=JSON.parse(JSON.stringify(CONFIG)); Object.assign(CONFIG,window.ROTA_NATIVE_PARAMS);
+
+  const capsEl = document.getElementById("caps");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.06, duration: CONFIG.duration, ease: "none" }, 0);
+
+  CONFIG.pills.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "td-cap" + (p.hot ? " hot" : "");
+    d.id = "cp" + i;
+    d.style.top = p.y + "px";
+    d.innerHTML = `<span>${p.text}</span>`;
+    capsEl.appendChild(d);
+
+    if (p.hot) {
+      tl.fromTo("#cp" + i, { opacity: 0, y: 42, scale: 0.84 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, p.start);
+    } else {
+      tl.fromTo("#cp" + i, { opacity: 0, y: 34, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }, p.start);
+    }
+    if (i < CONFIG.pills.length - 1) {
+      tl.to("#cp" + i, { opacity: 0, y: -14, duration: 0.12, ease: "power2.in" }, p.end - 0.08);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["teal-cream-amber-pills"] = tl;
+})();
+</script>
+
+
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

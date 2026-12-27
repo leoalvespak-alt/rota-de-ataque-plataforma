@@ -1,0 +1,18 @@
+/* Teal Dusk: deep teal grounds, one amber-to-coral glow, cream cards, Geist. 1080x1920 stage. */
+@font-face { font-family: "GeistV"; src: url("../../../assets/fonts/geist-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root { --td-ink: #0B2E33; --td-teal: #0D3F45; --td-teal-hi: #17646A; --td-cream: #FBF3E6; --td-amber: #FFD06E; --td-coral: #FF8A5C; --td-warm: linear-gradient(115deg, #FFD06E, #FF8A5C); --td-page: radial-gradient(ellipse 110% 90% at 25% 20%, #17646A 0%, #0D3F45 55%, #08262B 100%); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--td-teal); font-family: "GeistV", "Helvetica Neue", Arial, sans-serif; }
+svg text { font-family: "GeistV", "Helvetica Neue", Arial, sans-serif; }
+.td-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--td-page); }
+.td-layer, .td-layer > svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.td-cam { transform-origin: 0 0; }
+/* photographic stand-in: the real footage keeps its own colour, never regrade it. The blurred copy fills the edges when the camera moves off centre. */
+.td-room { position: absolute; inset: 0; background-size: 100% 100%; } .td-room::before { content: ""; position: absolute; inset: -420px; z-index: -1; background: inherit; background-size: 100% 100%; filter: blur(24px); }
+.td-subject { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.td-title { position: absolute; font-weight: 600; letter-spacing: -.045em; line-height: 1.02; white-space: nowrap; color: #fff; } .td-over { text-shadow: 0 2px 26px rgba(50,28,8,.4); }
+.td-w { display: inline-block; }
+.td-cap { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; opacity: 0; }
+.td-cap span { max-width: 860px; text-align: center; text-wrap: balance; background: rgba(11,46,51,.95); color: var(--td-cream); font-weight: 600; font-size: 50px; line-height: 1.14; letter-spacing: -.035em; padding: 20px 40px 23px; border-radius: 46px; box-shadow: 0 16px 44px rgba(26,15,4,.34); }
+.td-cap.hot span { background: var(--td-warm); color: var(--td-ink); font-size: 104px; line-height: 1; padding: 24px 62px 34px; border-radius: 90px; }
+.td-win { position: absolute; overflow: hidden; border-radius: 48px; background: #C6A47E; }

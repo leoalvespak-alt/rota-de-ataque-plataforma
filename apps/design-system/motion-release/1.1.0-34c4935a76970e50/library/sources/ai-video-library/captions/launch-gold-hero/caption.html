@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Launch Editorial — Small-Big-Small Gold Hero Captions</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/launch-editorial/theme.css" />
+</head>
+<body>
+<div id="stage" class="le-stage" data-composition-id="launch-gold-hero" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/launch-editorial/le-kit.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    scenes: [
+      {
+        hold: 1.7,
+        cfg: {
+          bg: "speaker-full.jpg",
+          zoom: [1, 1.04], zoomDur: 1.7,
+          front: [
+            { t: "goes", x: 370, y: 1102, s: 90, at: 0.14 },
+            { t: "live", x: 376, y: 1273, s: 194, k: "gold", hl: 18, dim: 0.92, at: 0.34 },
+            { t: "on", x: 310, y: 1356, s: 86, at: 0.82 },
+            { t: "day", x: 446, y: 1356, s: 86, at: 1.02 },
+            { t: "one.", x: 616, y: 1356, s: 86, at: 1.22 }
+          ]
+        }
+      },
+      {
+        hold: 1.7,
+        cfg: {
+          bg: "speaker-cta.jpg",
+          zoom: [1, 1.14], zoomDur: 1.2, zoomEase: "expo.out", grow: [0.96, 1],
+          front: [
+            { t: "Click", x: 228, y: 1136, s: 271, k: "gold", hl: 42, at: 0.16 },
+            { t: "the", x: 180, y: 1236, s: 112, at: 0.42 },
+            { t: "link", x: 374, y: 1236, s: 112, at: 0.62 },
+            { t: "below", x: 584, y: 1236, s: 112, at: 0.84 }
+          ]
+        }
+      }
+    ]
+  };
+
+  const stage = document.getElementById("stage");
+  const tl = gsap.timeline({ paused: true });
+  let t = 0;
+  CONFIG.scenes.forEach((s, i, all) => {
+    const d = document.createElement("div");
+    d.className = "le-scene";
+    stage.appendChild(d);
+    tl.set(d, { autoAlpha: i ? 0 : 1 }, 0);
+    if (i) tl.set(d, { autoAlpha: 1 }, t);
+    LE.captions(d, tl, t, s.cfg);
+    t += s.hold;
+    if (i < all.length - 1) tl.set(d, { autoAlpha: 0 }, t);
+  });
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["launch-gold-hero"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

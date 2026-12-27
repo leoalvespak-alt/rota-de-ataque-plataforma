@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Crimson Noir — Mirrored Word That Flips Right</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/crimson-noir/theme.css" />
+<style>
+#fl{display:inline-block}
+</style>
+</head>
+<body>
+<div id="stage" class="cn-stage" data-composition-id="cn-mirror-flip-word" data-start="0" data-duration="2.6" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="cn-layer" style="transform-origin:50% 45%"><div class="cn-layer" data-room="c"></div><div id="back" class="cn-layer"></div><div class="cn-layer" data-subject="c"></div></div>
+  <div class="cn-vig"></div><div class="cn-fall"></div>
+  <div class="cn-line cn-l" style="top:1262px"><span id="a"></span></div>
+  <div class="cn-line cn-x" style="top:1346px;font-size:148px"><span id="fl"><span id="b"></span></span></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/crimson-noir/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { setup: "and never", word: "BACKWARDS" };
+  const DUR = 2.6, $ = (s) => document.querySelector(s);
+  CN.fill(); // stand-in photos: swap for your footage and its matte
+  const tl = gsap.timeline({ paused: true });
+  $("#a").textContent = CONFIG.setup; $("#b").textContent = CONFIG.word;
+  tl.fromTo("#cam", { scale: 1.08 }, { scale: 1.12, duration: DUR, ease: "none" }, 0);
+  CN.letters(tl, "#a", 0.15); CN.letters(tl, "#b", 0.5);
+  tl.fromTo("#fl", { scaleX: -1 }, { scaleX: 1, duration: 0.34, ease: "power3.inOut" }, 0.82);
+  CN.out(tl, "#a", 2.3); CN.out(tl, "#b", 2.3);
+  tl.set({}, {}, DUR);
+  window.__timelines["cn-mirror-flip-word"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

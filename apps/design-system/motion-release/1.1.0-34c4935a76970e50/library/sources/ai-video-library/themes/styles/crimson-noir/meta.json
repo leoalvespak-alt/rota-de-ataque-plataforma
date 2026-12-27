@@ -1,0 +1,36 @@
+{
+  "id": "theme-style-crimson-noir",
+  "group": "styles",
+  "slug": "crimson-noir",
+  "title": "Crimson Noir",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Premium founder and personal-brand talking heads, client demos, story-led reels of 30 to 90 seconds",
+  "desc": "Dark, defocused room with the speaker in full colour, glowing white Inter Tight that flashes in from crimson, giant stretched words behind the head, and hard cuts into pure white rooms with curved 3D screens and chrome-and-crimson objects. Fast reframes, zoom-throughs and whip pans with real motion blur.",
+  "palette": [
+    "#0b0e13",
+    "#e8152e",
+    "#ffffff",
+    "#fbfaf8",
+    "#f07a24",
+    "#40d678"
+  ],
+  "how": "Link themes/styles/crimson-noir/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/crimson-noir/THEME.md",
+  "preview": "themes/styles/crimson-noir/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "dark",
+    "crimson",
+    "talking-head",
+    "behind-subject",
+    "white-room",
+    "3d",
+    "motion-blur",
+    "premium"
+  ]
+}

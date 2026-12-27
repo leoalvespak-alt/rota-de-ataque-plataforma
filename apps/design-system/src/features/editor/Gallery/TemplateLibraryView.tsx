@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, LayoutGrid, Layers3, RotateCcw, SearchX, X } from 'lucide-react'
 import {
   Select,
@@ -79,6 +80,9 @@ export function TemplateLibraryView() {
                   : 'Use um modelo como ponto de partida. A biblioteca nunca é alterada.'}
               </p>
             </div>
+            <Link to="/biblioteca/motion" className="rounded-lg border border-ui-border px-3 py-2 text-xs text-ui-text hover:border-brand-red">
+              Biblioteca Motion
+            </Link>
             <div className="ml-auto flex items-center gap-2">
               {library.carouselSelectionMode ? (
                 <>

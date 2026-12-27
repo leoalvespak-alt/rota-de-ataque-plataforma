@@ -1,0 +1,40 @@
+{
+  "id": "theme-style-warm-documentary",
+  "group": "styles",
+  "slug": "warm-documentary",
+  "title": "Warm Documentary",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Faceless news and story reels of 40 to 90 seconds that have real footage to show: launches, robots, factories, places, people at work. Not for topics with no footage, and not for a talking head",
+  "desc": "A short documentary made of real footage in one warm film grade. Cuts land on a 110 BPM beat with speed ramps, a rewind and motion blur. Captions stay small, in two fonts, and the biggest lines get a solid orange card. Quotes and numbers sit on warm paper.",
+  "palette": [
+    "#FF6B1A",
+    "#EFEBE2",
+    "#111111",
+    "#FFB27A",
+    "#5C574D",
+    "#FFFFFF"
+  ],
+  "how": "Link themes/styles/warm-documentary/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/warm-documentary/THEME.md",
+  "preview": "themes/styles/warm-documentary/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "documentary",
+    "footage",
+    "warm",
+    "film",
+    "orange",
+    "paper",
+    "speed-ramp",
+    "beat-cut",
+    "two-font",
+    "faceless",
+    "news",
+    "story"
+  ]
+}

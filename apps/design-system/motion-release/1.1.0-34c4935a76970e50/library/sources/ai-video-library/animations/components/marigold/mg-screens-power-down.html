@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Two screens power off like old TVs</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+#v { position: absolute; inset: 0; perspective: 1500px; }
+.scr { position: absolute; left: 80px; width: 920px; height: 640px; border-radius: 48px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 0 120px rgba(255,255,255,.12); }
+#s1 { top: 360px; } #s2 { top: 1060px; }
+.in { position: absolute; inset: 0; } .in::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.20) 0 2px, transparent 2px 5px); } .in.g { filter: grayscale(.85) brightness(1.05); }
+.fig { position: absolute; inset: 0; } .fig .mg-subject, .in .mg-room { object-position: 50% 27%; background-position: 50% 27%; }
+.scr b { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.scr u { position: absolute; left: 40px; top: 34px; font: 800 40px/44px "MgInter"; text-decoration: none; display: flex; gap: 12px; align-items: center; } .scr u i { width: 26px; height: 26px; border-radius: 50%; background: var(--mg-red); }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-screens-power-down" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+<div class="mg-black"></div><div id="v"><div class="scr" id="s1"><div class="in"><div class="mg-layer" data-room></div><div class="fig" data-subject></div></div><b></b></div><div class="scr" id="s2"><div class="in g"><div class="mg-layer" data-room></div><div class="fig" data-subject></div></div><u><i></i>LIVE</u><b></b></div></div><div id="cap" class="mg-layer"></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.2, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { small: "before", script: "all of this", after: "GONE", off: [1.75, 1.95] };
+  MG.lockup(tl, "#cap", [[[CONFIG.small, "g", 0.1], [CONFIG.script, "sy", 0.2]]], { top: 130, size: 0.8, end: CONFIG.off[0] });
+  tl.fromTo("#s1", { x: -1200, rotationY: 45 }, { x: 0, rotationY: -9, duration: 0.6, ease: "power4.out" }, 0.1); tl.fromTo("#s2", { x: 1200, rotationY: -45 }, { x: 0, rotationY: 9, duration: 0.6, ease: "power4.out" }, 0.55);
+  ["#s1", "#s2"].forEach((s, k) => { const t = CONFIG.off[k]; tl.to(s + " b", { opacity: 1, duration: 0.08 }, t); tl.to(s, { scaleY: 0.012, duration: 0.13, ease: "power2.in" }, t); tl.to(s, { scaleX: 0, duration: 0.14, ease: "power2.in" }, t + 0.13); });
+  MG.lockup(tl, "#cap", [[[CONFIG.after, "c", CONFIG.off[1] + 0.3]]], { top: 820 });
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-screens-power-down"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

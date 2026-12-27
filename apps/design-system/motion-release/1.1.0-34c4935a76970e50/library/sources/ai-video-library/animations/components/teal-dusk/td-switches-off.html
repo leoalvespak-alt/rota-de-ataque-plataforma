@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk: Switch Card, One Off Per Word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/teal-dusk/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-switches-off" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="td-layer td-cam" style="transform:translate(0px,-380px) scale(1.34)"><div class="td-layer" data-room="c"></div></div>
+  <div class="td-layer"><svg viewBox="0 0 1080 1920"><g id="sw"></g></svg></div>
+  <div class="td-layer td-cam" style="transform:translate(0px,-380px) scale(1.34)"><div class="td-layer" data-subject="c"></div></div> <!-- swap for your matte -->
+  <div class="td-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/teal-dusk/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = { rows: ["Want it", "Need it", "Budget"], off: [.95, 1.45, 1.95] };
+  const DUR = 3.2, tl = gsap.timeline({ paused: true }); TD.init(); const { cl, lerp, sm, out, io, back, q } = TD;
+  const R = CONFIG.rows; q("#sw").innerHTML = `<rect x="22" y="520" width="364" height="${56 + R.length * 132}" rx="48" fill="#FBF3E6" filter="url(#td-sh)"/>` + R.map((l, k) => `<g transform="translate(54 ${584 + k * 132})">${TD.tx(l, 0, 44, 42, TD.K, "start")}<g transform="translate(202 0) scale(.84)"><rect width="122" height="68" rx="34" fill="#CFDAD8"/><rect id="sw-o${k}" width="122" height="68" rx="34" fill="url(#td-ag)"/><circle id="sw-c${k}" cx="88" cy="34" r="27" fill="#fff"/></g></g>`).join("");
+  tl.fromTo("#sw", { x: -560 }, { x: 0, duration: .75, ease: "power3.out" }, 0); CONFIG.off.forEach((t, k) => { tl.to("#sw-c" + k, { attr: { cx: 34 }, duration: .3, ease: "power2.inOut" }, t); tl.to("#sw-o" + k, { opacity: 0, duration: .3, ease: "power2.inOut" }, t); }); tl.to("#sw", { x: -560, duration: .45, ease: "power3.in" }, DUR - .47);
+  tl.set({}, {}, DUR);
+  window.__timelines["td-switches-off"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

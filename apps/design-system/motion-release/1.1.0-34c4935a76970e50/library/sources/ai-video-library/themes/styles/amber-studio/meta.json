@@ -1,0 +1,35 @@
+{
+  "id": "theme-style-amber-studio",
+  "group": "styles",
+  "slug": "amber-studio",
+  "title": "Amber Studio",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "High-retention talking-head reels, 3-step frameworks, founder advice & dark luxury explainers",
+  "desc": "Warm obsidian studio canvas (#0D0906) lit by a soft amber spotlight (#FF8A1F), frosted dark-glass UI pills and cards, dual-weight skewed glowing kinetic captions, circular PiP speaker morphs, and diagonal amber light-leak washes.",
+  "palette": [
+    "#0d0906",
+    "#ff8a1f",
+    "#ffb25c",
+    "#fff3e6",
+    "#160e09",
+    "#2d1000"
+  ],
+  "how": "Link themes/styles/amber-studio/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/amber-studio/THEME.md",
+  "preview": "themes/styles/amber-studio/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "amber",
+    "studio",
+    "talking-head",
+    "glass",
+    "dark",
+    "glow",
+    "reusable"
+  ]
+}

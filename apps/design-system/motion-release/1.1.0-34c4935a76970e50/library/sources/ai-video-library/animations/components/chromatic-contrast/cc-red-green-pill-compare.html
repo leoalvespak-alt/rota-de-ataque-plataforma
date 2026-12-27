@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Red vs Green Neon Pill Comparison Over Prop</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+<style>
+  .gln {
+    font-size: 70px; font-weight: 600; letter-spacing: -0.048em; line-height: 1.12;
+    white-space: nowrap; text-align: center; color: #FFFFFF;
+    text-shadow: -2px 0 1px rgba(0,175,255,0.50), 2px 0 1px rgba(255,115,0,0.50), 0 0 22px rgba(255,255,255,0.36);
+  }
+  .gw { display: inline-block; margin: 0 7px; }
+</style>
+</head>
+<body>
+<div id="stage" class="cc-stage cc-dark" data-composition-id="cc-red-green-pill-compare" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="rgp-mb" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="rgp-mb-blur" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      <filter id="rgp-mb2" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="rgp-mb2-blur" in="SourceGraphic" stdDeviation="0 0" /></filter>
+    </defs>
+  </svg>
+
+  <div id="part-red" class="cc-abs" style="inset:0;">
+    <img id="sock-r" class="cc-abs" style="left:344px;top:582px;width:436px;filter:drop-shadow(0 0 34px rgba(255,255,255,0.24));" alt="" />
+    <div class="cc-pill-red cc-abs" style="left:42px;top:852px;width:996px;height:224px;">
+      <span id="bad-txt" class="cc-txt-w" style="font-size:94px;font-weight:600;letter-spacing:-0.052em;"></span>
+    </div>
+  </div>
+
+  <div id="part-green" class="cc-abs" style="inset:0;transform-origin:50% 51%;">
+    <img id="sock-g" class="cc-abs" style="left:325px;top:678px;width:415px;filter:drop-shadow(0 0 30px rgba(255,255,255,0.22));" alt="" />
+    <div id="green-box" class="cc-pill-green cc-abs" style="left:144px;top:812px;width:784px;height:312px;padding:18px 36px;"></div>
+  </div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.6,
+    prop: "../../../themes/styles/chromatic-contrast/assets/red-sock.png",
+    badText: '"buy these socks"',
+    goodLines: [
+      '"ever wonder why',
+      'your feet hurt after',
+      'a long day?"'
+    ]
+  };
+
+  document.getElementById("sock-r").src = CONFIG.prop;
+  document.getElementById("sock-g").src = CONFIG.prop;
+  document.getElementById("bad-txt").textContent = CONFIG.badText;
+
+  const box = document.getElementById("green-box");
+  const wordEls = [];
+  CONFIG.goodLines.forEach((ln) => {
+    const row = document.createElement("div");
+    row.className = "gln";
+    ln.split(/\s+/).filter(Boolean).forEach((w) => {
+      const s = document.createElement("span");
+      s.className = "gw";
+      s.textContent = w;
+      row.appendChild(s);
+      wordEls.push(s);
+    });
+    box.appendChild(row);
+  });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#part-red", { x: 1140, filter: "none" }, 0);
+  tl.set("#part-green", { x: 1140, scale: 1.28, filter: "none" }, 0);
+
+  // Red pill whips in & holds
+  tl.set("#part-red", { filter: "url(#rgp-mb)" }, 0);
+  tl.fromTo("#rgp-mb-blur", { attr: { stdDeviation: "38 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.28, ease: "power3.out" }, 0.04);
+  tl.fromTo("#part-red", { x: 1140 }, { x: 0, duration: 0.30, ease: "power3.out" }, 0);
+  tl.set("#part-red", { filter: "none" }, 0.34);
+
+  // Whip red out LEFT
+  tl.set("#part-red", { filter: "url(#rgp-mb)" }, 0.98);
+  tl.fromTo("#rgp-mb-blur", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: 0.16 }, 0.98);
+  tl.to("#part-red", { x: -1190, duration: 0.32, ease: "power3.inOut" }, 0.98);
+  tl.to("#rgp-mb-blur", { attr: { stdDeviation: "0 0" }, duration: 0.10 }, 1.20);
+  tl.set("#part-red", { filter: "none", opacity: 0 }, 1.32);
+
+  // Green rounded box whips in RIGHT at 1.28x, smoothly zooms down to 1.00x
+  tl.set("#part-green", { filter: "url(#rgp-mb2)" }, 1.18);
+  tl.fromTo("#rgp-mb2-blur", { attr: { stdDeviation: "38 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.28, ease: "power3.out" }, 1.20);
+  tl.fromTo("#part-green", { x: 1140, scale: 1.28 }, { x: 0, scale: 1.28, duration: 0.30, ease: "power3.out" }, 1.18);
+  tl.set("#part-green", { filter: "none" }, 1.50);
+  tl.to("#part-green", { scale: 1.0, duration: 1.45, ease: "power1.inOut" }, 1.50);
+
+  wordEls.forEach((el, i) => {
+    tl.fromTo(el, { opacity: 0, filter: "blur(5px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 1.26 + i * 0.125);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-red-green-pill-compare"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

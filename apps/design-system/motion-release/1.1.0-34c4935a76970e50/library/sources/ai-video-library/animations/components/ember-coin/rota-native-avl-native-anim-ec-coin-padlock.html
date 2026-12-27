@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+
+<meta charset="utf-8" />
+<title>Ember Coin — Chains whip in, the coin is the padlock</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/ember-coin/theme.css" />
+</head>
+<body>
+<div id="stage" class="ec-stage" data-composition-id="ec-coin-padlock" data-start="0" data-duration="2.8" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../../../native-runtime/gsap.min.js"></script>
+<script src="../../../themes/styles/ember-coin/ec-kit.js"></script>
+<script src="../../../themes/styles/ember-coin/ec-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 2.8,
+    face: null,                    // stamped on the coin: null = the bolt, "logo.svg" or "logo.png" = your logo, "AI" = short text
+    small: "the code change", big: "MERGE", caption: { text: "it left the", key: "BLOCK ON", at: .9 },
+  };
+window.ROTA_NATIVE_DEFAULTS=JSON.parse(JSON.stringify(CONFIG)); Object.assign(CONFIG,window.ROTA_NATIVE_PARAMS);
+  const tl = gsap.timeline({ paused: true });
+  EC.scene.padlock(document.getElementById("stage"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["ec-coin-padlock"] = tl;
+})();
+</script>
+
+
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body>
+</html>

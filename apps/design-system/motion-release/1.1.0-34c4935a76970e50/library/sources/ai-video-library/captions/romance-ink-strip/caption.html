@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Romance Comic: Captions on one ink strip, word by word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/romance-comic/theme.css" />
+</head>
+<body>
+<div id="stage" class="rc-stage" data-composition-id="romance-ink-strip" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+<div id="pages" class="rc-fill"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/romance-comic/theme.js"></script>
+<script>
+(function () {
+  // [word, second it is said, 1 = key word]
+  const CONFIG = { y: 1580, groups: [[["Nobody", 0.15], ["told", 0.45], ["them", 0.65], ["to", 0.8], ["stop", 0.95, 1]], [["so", 1.75], ["they", 1.9], ["wrote", 2.1], ["poetry", 2.4, 1]]] };
+  const DUR = 3.4, tl = gsap.timeline({ paused: true }), S = document.querySelector("#pages");
+  const p = RC.page(S), f = RC.panel(p, 26, 26, 1028, 1868); RC.presenter(f.in, "a", 1100, -36, -40); RC.push(tl, f.in, 0, DUR, 1, 1.05, "50% 42%");
+  CONFIG.groups.forEach((g, i) => RC.cap(tl, p, g, CONFIG.y, CONFIG.groups[i + 1] ? CONFIG.groups[i + 1][0][1] - 0.04 : DUR));
+  RC.grain(S); tl.set({}, {}, DUR);
+  window.__timelines["romance-ink-strip"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

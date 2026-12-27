@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Acid-Lime Roller Shutter Transition</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#room { z-index: 0; }
+#bg { z-index: 1; }
+#shutter { z-index: 2; overflow: hidden; }
+#shI { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(180deg, #e2ff45 0 10px, #cdf222 10px 60px, #a7cc0d 60px 84px, #6f8a06 84px 90px); }
+#shI .lip { position: absolute; left: 0; bottom: 0; width: 1080px; height: 84px; background: linear-gradient(#2a331a, #0c0f07); }
+#shI .hn { position: absolute; left: 440px; bottom: 24px; width: 200px; height: 34px; border-radius: 17px; background: var(--lt-lime); }
+#shI p { position: absolute; left: 0; top: 270px; width: 1080px; text-align: center; font-family: var(--lt-font-pix); font-size: 350px; line-height: 250px; letter-spacing: 2px; color: var(--lt-ink); }
+#pres { z-index: 3; }
+#vig { z-index: 4; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-roller-shutter-reveal" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <img id="room" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-b-full.webp" alt="" />
+  <canvas id="bg" class="lt-layer" width="1080" height="1920"></canvas>
+  <div id="shutter" class="lt-layer">
+    <div id="shI"><p id="shTxt"></p><div class="lip"></div><div class="hn"></div></div>
+  </div>
+  <img id="pres" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-b.webp" alt="" />
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/lime-tv/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    word: "CLOSED"
+  };
+
+  document.getElementById("shTxt").textContent = CONFIG.word;
+
+  const { drawDark } = window.LT;
+  const B = document.getElementById("bg").getContext("2d");
+
+  const tl = gsap.timeline({ paused: true }), S = { t: 0 };
+  tl.to(S, { t: CONFIG.duration, duration: CONFIG.duration, ease: "none", onUpdate: () => { if (S.t < 1.35) drawDark(B, S.t); else B.clearRect(0, 0, 1080, 1920); } }, 0);
+  tl.fromTo("#pres", { y: 190 }, { y: 0, duration: 0.56, ease: "power3.inOut" }, 1.45);
+  tl.fromTo("#shI", { y: -1940 }, { y: 0, duration: 0.44, ease: "power3.in" }, 0.14);
+  tl.to("#shI", { y: -22, duration: 0.09, ease: "power2.out" }, 0.58);
+  tl.to("#shI", { y: 0, duration: 0.12, ease: "power2.in" }, 0.67);
+  tl.to("#shI", { y: -150, duration: 0.28, ease: "power2.inOut" }, 1.18);
+  tl.to("#shI", { y: -1822, duration: 0.84, ease: "power3.inOut" }, 1.46);
+  tl.to("#shI", { y: -1798, duration: 0.16, ease: "sine.inOut" }, 2.30);
+  tl.to("#shI", { y: -1960, duration: 0.42, ease: "power2.in" }, 2.52);
+  tl.set({}, {}, CONFIG.duration);
+
+  drawDark(B, 0);
+  window.__timelines["lt-roller-shutter-reveal"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

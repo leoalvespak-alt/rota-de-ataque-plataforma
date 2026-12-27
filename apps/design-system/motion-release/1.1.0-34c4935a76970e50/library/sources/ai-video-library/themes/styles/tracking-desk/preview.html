@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tracking Desk — Live Theme Preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  .sc { position: absolute; inset: 0; overflow: hidden; }
+  .room, .fg, .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background-size: cover; background-position: center; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgba(6,8,14,.52), rgba(6,8,14,.08) 44%, rgba(6,8,14,.06) 62%, rgba(6,8,14,.55)); }
+  .iris-wrap { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; }
+  .iris-ring {
+    width: 1900px; height: 1900px; border-radius: 50%;
+    background: url("assets/iris.jpg") center/cover no-repeat;
+    -webkit-mask: radial-gradient(circle, transparent 27%, #000 29% 56%, transparent 72%);
+    mask: radial-gradient(circle, transparent 27%, #000 29% 56%, transparent 72%);
+    filter: brightness(1.45) saturate(1.15);
+    opacity: 0;
+  }
+  .hook-clip { left: 60px; top: 248px; width: 960px; height: 550px; z-index: 6; }
+  .hook-clip .td-crop { left: 12px; top: 12px; width: 936px; height: 526px; }
+  .hook-clip img { width: 100%; height: 100%; object-fit: cover; }
+  .desk-world { position: absolute; left: 0; top: 0; width: 3240px; height: 1920px; transform-origin: 0 0; }
+  .panel { position: absolute; top: 0; width: 1080px; height: 1920px; }
+  .photo-card {
+    position: absolute; left: 72px; top: 256px; width: 936px; height: 790px;
+    border-radius: 44px; overflow: hidden; border: 12px solid var(--td-card);
+    box-shadow: 0 44px 80px rgba(1,6,20,.55), 0 10px 22px rgba(1,6,20,.38);
+    background: #2b2420;
+  }
+  .photo-card img { position: absolute; left: 0; top: -180px; width: 936px; height: 1664px; object-fit: cover; }
+  .tg-win { left: 70px; top: 1088px; width: 817px; height: 262px; }
+  .tg-track { position: absolute; right: 44px; top: 66px; width: 232px; height: 130px; border-radius: 65px; background: #c3cad6; }
+  .tg-on { position: absolute; inset: 0; border-radius: 65px; background: var(--td-amber); opacity: 0; }
+  .tg-knob { position: absolute; left: 12px; top: 12px; width: 106px; height: 106px; border-radius: 50%; background: #fff; box-shadow: 0 8px 18px rgba(0,0,0,.32); }
+  .strike { position: absolute; left: -6px; top: 24px; height: 7px; width: 106%; border-radius: 4px; background: var(--td-ink); transform-origin: 0 50%; transform: scaleX(0); }
+  .code-win { left: 70px; top: 540px; width: 860px; height: 670px; background: var(--td-code-bg); }
+  .cmp-win { left: 72px; top: 260px; width: 936px; height: 780px; }
+  .cmp-crop { left: 12px; top: 12px; width: 912px; height: 756px; border-radius: 24px; overflow: hidden; position: absolute; }
+  .cmp-crop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cmp-px { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 800px); }
+  .cmp-px img { image-rendering: pixelated; }
+  .div-line { position: absolute; top: 0; width: 12px; height: 780px; background: #fff; box-shadow: 0 0 24px rgba(0,0,0,.45); }
+  .handle { position: absolute; top: 334px; width: 112px; height: 112px; border-radius: 50%; background: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.4); font: 800 50px/108px var(--td-font); text-align: center; }
+  .macro-bg { position: absolute; inset: 0; overflow: hidden; transform-origin: 540px 880px; }
+  .macro-bg img { position: absolute; left: -891px; top: -1682px; width: 3240px; height: 5760px; filter: contrast(1.1) saturate(.92) brightness(.88); }
+  .follow-btn {
+    position: absolute; left: 310px; top: 432px; width: 460px; height: 126px;
+    border-radius: 63px; background: var(--td-ink); color: #fff;
+    font: 800 76px/118px var(--td-font); letter-spacing: -.03em;
+    text-align: center; white-space: nowrap; box-shadow: 0 30px 60px rgba(2,6,16,.5);
+  }
+  .follow-extra { display: inline-block; overflow: hidden; width: 0; vertical-align: top; white-space: pre; text-align: left; }
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="tracking-desk-preview" data-start="0" data-duration="13.6" data-fps="30" data-width="1080" data-height="1920">
+
+  <!-- SCENE 1: HOOK (Floating Clip Window + Behind-Head Titles) -->
+  <div class="sc" id="s1">
+    <div id="s1Shift" style="position:absolute;inset:0">
+      <div class="room" style="top:-1919px;transform:scaleY(-1);background-image:url('assets/presenter-a-room.webp')"></div>
+      <div class="room" style="background-image:url('assets/presenter-a-room.webp')"></div>
+      <div class="shade" style="top:-220px"></div>
+      <div class="td-title-card" id="hkT1" style="top:282px;height:150px;font-size:96px;opacity:0">Tracking Desk</div>
+      <div class="td-title-card amber" id="hkT2" style="top:428px;height:176px;font-size:108px;opacity:0">moves like this</div>
+      <div class="fg" style="background-image:url('assets/presenter-a.webp')"></div>
+    </div>
+    <div class="td-win hook-clip" id="hkClip">
+      <div class="td-crop">
+        <img src="assets/scene.webp" alt="" />
+        <svg viewBox="0 0 936 526" width="936" height="526" style="position:absolute;inset:0">
+          <defs><filter id="cgl"><feGaussianBlur stdDeviation="6"/></filter></defs>
+          <line id="hkRayG" x1="252" y1="135" x2="688" y2="154" stroke="#53e3ff" stroke-width="14" opacity=".6" filter="url(#cgl)"/>
+          <line id="hkRay" x1="252" y1="135" x2="688" y2="154" stroke="#e4fbff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="252" cy="135" r="14" fill="none" stroke="#53e3ff" stroke-width="4"/>
+          <rect x="665" y="458" width="248" height="44" rx="22" fill="rgba(8,10,16,.76)"/>
+          <text x="789" y="488" text-anchor="middle" fill="#fff" font-family="TdPop,sans-serif" font-weight="600" font-size="22" letter-spacing="1.4">SIMULATED GAZE</text>
+        </svg>
+      </div>
+    </div>
+    <div class="td-cap" id="s1Cap" style="display:inline-flex;align-items:center;gap:14px;padding:0 28px;width:auto">
+      <span style="position:relative">where someone is</span>
+      <span style="position:relative;background:var(--td-amber);border-radius:12px;padding:6px 14px;line-height:1.08">looking</span>
+    </div>
+  </div>
+
+  <!-- SCENE 2: NAVY CUTTING MAT DESK (Toggle Reject + Code Window + Slider) -->
+  <div class="sc" id="s2" style="opacity:0;visibility:hidden">
+    <div class="td-mat" id="deskMat"></div>
+    <div class="td-light"></div>
+    <div class="desk-world" id="world">
+
+      <!-- Board A: Toggle Switch Reject -->
+      <div class="panel" style="left:0">
+        <div class="photo-card"><img src="assets/presenter-b-full.webp" alt="" /></div>
+        <div class="td-win tg-win" id="tgWin">
+          <div style="position:absolute;left:40px;top:56px;font:800 62px/1 var(--td-font);letter-spacing:-.03em">Eye tracking</div>
+          <div style="position:absolute;left:40px;top:146px;font:600 44px/1 var(--td-font);color:var(--td-sub)">Built-in feature<i class="strike" id="tgStrike"></i></div>
+          <div class="tg-track" id="tgTrack"><i class="tg-on" id="tgOn"></i><i class="tg-knob" id="tgKnob"></i></div>
+        </div>
+      </div>
+
+      <!-- Board B: Code Window -->
+      <div class="panel" style="left:1080px">
+        <div class="td-win" style="left:70px;top:256px;width:860px;height:240px">
+          <div style="position:absolute;left:36px;top:36px;font:600 40px/1.35 var(--td-font)">Track where each person looks<br>and plot a <span style="background:var(--td-amber);border-radius:10px;padding:0 12px">live graph</span>.</div>
+          <div style="position:absolute;left:36px;bottom:28px;font:600 32px/1 var(--td-font);color:var(--td-sub)">One prompt</div>
+        </div>
+        <div class="td-win code-win" id="codeWin">
+          <div style="position:absolute;left:0;right:0;top:0;height:82px;background:var(--td-code-bar)"></div>
+          <div style="position:absolute;left:34px;top:24px;font:600 34px/1 var(--td-font);color:#fff">track_gaze.py</div>
+          <div style="position:absolute;right:26px;top:16px;font:800 30px/50px var(--td-font);background:var(--td-amber);border-radius:25px;padding:0 24px">OpenCV</div>
+          <div class="td-code" style="position:absolute;left:36px;top:112px"><i>import</i> cv2
+video = cv2.<b>VideoCapture</b>("clip.mp4")
+<i>while</i> True:
+    ok, frame = video.<b>read</b>()
+    head = cv2.<b>solvePnP</b>(f3, f2, K, D)
+    gaze = aim(head, pupil(frame))
+    cv2.<b>arrowedLine</b>(frame, eye, gaze)</div>
+        </div>
+      </div>
+
+      <!-- Board C: Before/After Pixel Compare -->
+      <div class="panel" style="left:2160px">
+        <div class="td-win cmp-win">
+          <div class="cmp-crop">
+            <img src="assets/scene.webp" alt="" />
+            <div class="cmp-px" id="pxMask"><img src="assets/scene-px.webp" alt="" /></div>
+          </div>
+          <div class="div-line" id="divLine" style="left:812px"></div>
+          <div class="handle" id="handle" style="left:762px">↔</div>
+        </div>
+        <div class="td-chip" style="left:100px;top:926px">Real tracking</div>
+        <div class="td-chip amber" style="left:676px;top:926px">Best guess</div>
+        <div class="td-win" style="left:70px;top:1120px;width:817px;height:244px">
+          <div style="position:absolute;left:40px;top:48px;font:800 52px/1.35 var(--td-font);letter-spacing:-.03em">Not enough pixels<br>for exact tracking</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="td-cursor" id="deskCursor">
+      <svg viewBox="-6 -6 62 88" width="93" height="132" style="position:absolute;left:-9px;top:-9px;filter:drop-shadow(0 10px 9px rgba(0,0,0,.45))">
+        <path d="M0 0L0 62L15 48L25 72L37 67L27 44L48 44Z" fill="#0b0f18" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- SCENE 3: THE ONE MACRO PUPIL RETICLE BEAT -->
+  <div class="sc" id="s3" style="opacity:0;visibility:hidden">
+    <div class="macro-bg" id="mbg"><img src="assets/presenter-a-full.webp" alt="" /></div>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;overflow:visible">
+      <defs><filter id="mgl" x="-400" y="-400" width="1900" height="2800" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="11"/></filter></defs>
+      <g id="mRet" opacity="0">
+        <g transform="translate(540 880)" fill="none" stroke-linecap="round">
+          <g stroke="#ffbe2e" stroke-width="24" opacity=".5" filter="url(#mgl)">
+            <circle cx="0" cy="0" r="88"/><line x1="67" y1="0" x2="127" y2="0"/><line x1="-67" y1="0" x2="-127" y2="0"/><line x1="0" y1="67" x2="0" y2="127"/><line x1="0" y1="-67" x2="0" y2="-127"/>
+          </g>
+          <g stroke="#ffd274" stroke-width="7">
+            <circle cx="0" cy="0" r="88"/><line x1="67" y1="0" x2="127" y2="0"/><line x1="-67" y1="0" x2="-127" y2="0"/><line x1="0" y1="67" x2="0" y2="127"/><line x1="0" y1="-67" x2="0" y2="-127"/>
+          </g>
+          <circle id="mScan" cx="0" cy="0" r="168" stroke="#fff6e6" stroke-width="5" stroke-dasharray="4 16"/>
+          <circle cx="0" cy="0" r="7" fill="#ffe7b5" stroke="none"/>
+        </g>
+        <path id="mTether" d="M540 1020 V1144 L540 1188" fill="none" stroke="#ffbe2e" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"/>
+        <g id="mTicks" stroke="#fff6e6" stroke-width="5" stroke-linecap="round"></g>
+        <polygon id="mNeedle" points="540,1230 516,1184 564,1184" fill="#ffbe2e" stroke="#10151f" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="td-chip" id="mLabel" style="left:70px;top:1270px;font-size:52px">Pupil position</div>
+  </div>
+
+  <!-- SCENE 4: OUTRO FOLLOW PILL -->
+  <div class="sc" id="s4" style="opacity:0;visibility:hidden">
+    <div class="room" style="background-image:url('assets/presenter-b-room.webp')"></div>
+    <div class="shade"></div>
+    <div class="td-title-card" id="endHead" style="top:284px;height:134px;font-size:80px">Stay updated on AI</div>
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;overflow:visible">
+      <rect id="endRip" x="310" y="432" width="460" height="126" rx="63" fill="none" stroke="#ffbe2e" stroke-width="10" opacity="0"/>
+    </svg>
+    <div class="follow-btn" id="endBtn">Follow<span class="follow-extra" id="endExtra"> for next one</span></div>
+    <div class="fg" style="background-image:url('assets/presenter-b.webp')"></div>
+    <div class="td-cursor" id="endCursor">
+      <svg viewBox="-6 -6 62 88" width="93" height="132" style="position:absolute;left:-9px;top:-9px;filter:drop-shadow(0 10px 9px rgba(0,0,0,.45))">
+        <path d="M0 0L0 62L15 48L25 72L37 67L27 44L48 44Z" fill="#0b0f18" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- IRIS TRANSITION OVERLAY -->
+  <div class="iris-wrap"><div class="iris-ring" id="irisRing"></div></div>
+
+  <div class="td-vig"></div>
+  <div class="td-grain"></div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  // Build ruler ticks
+  const ticks = document.getElementById("mTicks");
+  let th = '<path d="M110 1236 H846"/>';
+  for (let j = 0; j < 25; j++) th += `<path d="M${118 + j * 30} 1236 v${j % 6 ? -18 : -38}"/>`;
+  ticks.innerHTML = th;
+
+  const mTether = document.getElementById("mTether");
+  const mNeedle = document.getElementById("mNeedle");
+  const mst = { nx: 540 };
+  const syncMacro = () => {
+    const x = mst.nx;
+    mTether.setAttribute("d", `M540 1020 V1144 L${x.toFixed(1)} 1188`);
+    mNeedle.setAttribute("points", `${x.toFixed(1)},1230 ${(x - 24).toFixed(1)},1184 ${(x + 24).toFixed(1)},1184`);
+  };
+
+  const pxMask = document.getElementById("pxMask");
+  const divLine = document.getElementById("divLine");
+  const handle = document.getElementById("handle");
+  const deskCursor = document.getElementById("deskCursor");
+  const cst = { f: 0.85 };
+  const syncCmp = () => {
+    const W = 912, x = 12 + W * cst.f;
+    pxMask.style.clipPath = `inset(0 0 0 ${(W * cst.f).toFixed(1)}px)`;
+    divLine.style.left = (x - 6).toFixed(1) + "px";
+    handle.style.left = (x - 56).toFixed(1) + "px";
+    if (tl.time() >= 9.65 && tl.time() <= 11.15) gsap.set(deskCursor, { x: 72 + x + 10, y: 650 });
+  };
+
+  const tl = gsap.timeline({ paused: true });
+
+  // --- SCENE 1: Hook (0.0 -> 3.3s)
+  tl.set("#s1Shift", { y: 190 }, 0);
+  tl.fromTo("#hkClip", { y: 18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+  tl.to(["#hkRay", "#hkRayG"], { attr: { y2: 265 }, duration: 0.7, ease: "power2.inOut" }, 0.75);
+  tl.to(["#hkRay", "#hkRayG"], { attr: { y2: 154 }, duration: 0.5, ease: "power2.out" }, 1.45);
+
+  // Hook clip exits, presenter glides up, behind-head titles pop in
+  tl.to("#hkClip", { y: -680, scale: 0.9, rotation: -2.5, opacity: 0, duration: 0.5, ease: "power3.in" }, 1.85);
+  tl.to("#s1Shift", { y: 0, duration: 0.52, ease: "power3.inOut" }, 1.85);
+  tl.fromTo("#hkT1", { y: 190, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.5)" }, 2.02);
+  tl.fromTo("#hkT2", { y: 210, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: "back.out(1.5)" }, 2.14);
+
+  // Iris transition into Navy Cutting Mat Desk
+  tl.to("#s1", { scale: 2.2, opacity: 0, duration: 0.55, ease: "power3.in" }, 2.8);
+  tl.fromTo("#irisRing", { scale: 0.08, rotation: -25, opacity: 0 }, { scale: 0.9, rotation: 15, opacity: 1, duration: 0.35, ease: "power2.out" }, 2.8);
+  tl.to("#irisRing", { scale: 3.4, rotation: 40, opacity: 0, duration: 0.45, ease: "power3.in" }, 3.12);
+
+  // --- SCENE 2A: Toggle Reject (3.25 -> 5.3s)
+  tl.set("#s2", { visibility: "visible", opacity: 1 }, 3.18);
+  tl.fromTo("#world", { scale: 0.85, x: 80, y: 140 }, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power3.out" }, 3.2);
+  tl.fromTo("#deskCursor", { x: 960, y: 1560, opacity: 0 }, { x: 704, y: 1236, opacity: 1, duration: 0.6, ease: "power3.inOut" }, 3.6);
+  tl.to("#deskCursor", { scale: 0.84, duration: 0.08 }, 4.25);
+  tl.to("#deskCursor", { scale: 1, x: 760, duration: 0.16 }, 4.33);
+  tl.to("#tgKnob", { x: 64, duration: 0.16, ease: "power2.out" }, 4.27);
+  tl.to("#tgOn", { opacity: 0.78, duration: 0.16 }, 4.27);
+  tl.to("#tgKnob", { x: 0, duration: 0.3, ease: "elastic.out(1.2,0.45)" }, 4.48);
+  tl.to("#tgOn", { opacity: 0, duration: 0.2 }, 4.48);
+  tl.to("#tgStrike", { scaleX: 1, duration: 0.34, ease: "power3.inOut" }, 4.65);
+
+  // --- SCENE 2B: Flight right to Code Window (5.25 -> 6.85s)
+  tl.to("#world", { x: -1080, duration: 0.65, ease: "power3.inOut" }, 5.25);
+  tl.to("#deskCursor", { opacity: 0, duration: 0.25 }, 5.2);
+  tl.fromTo("#codeWin", { y: 80, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.3)" }, 5.55);
+
+  // --- SCENE 3: Macro Pupil Reticle (6.85 -> 9.35s)
+  tl.set("#s3", { visibility: "visible" }, 6.85);
+  tl.to("#s2", { opacity: 0, duration: 0.22 }, 6.85);
+  tl.fromTo("#s3", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 6.85);
+  tl.fromTo("#mbg", { scale: 0.94 }, { scale: 1.06, duration: 2.5, ease: "none" }, 6.85);
+  tl.fromTo("#mRet", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 7.0);
+  tl.to("#mScan", { rotation: 95, svgOrigin: "0 0", duration: 2.4, ease: "none" }, 6.9);
+  tl.to(mst, { nx: 630, duration: 0.85, ease: "sine.inOut", onUpdate: syncMacro }, 7.2);
+  tl.to(mst, { nx: 340, duration: 0.95, ease: "sine.inOut", onUpdate: syncMacro }, 8.1);
+
+  // --- SCENE 2C: Back to Desk -> Before/After Pixel Compare (9.35 -> 11.2s)
+  tl.set("#world", { x: -2160 }, 9.35);
+  tl.to("#s3", { opacity: 0, duration: 0.25 }, 9.3);
+  tl.to("#s2", { opacity: 1, duration: 0.3 }, 9.35);
+  tl.set("#deskCursor", { x: 870, y: 650, opacity: 1 }, 9.5);
+  tl.to(cst, { f: 0.42, duration: 0.8, ease: "power2.inOut", onUpdate: syncCmp }, 9.65);
+  tl.to(cst, { f: 0.68, duration: 0.55, ease: "power2.inOut", onUpdate: syncCmp }, 10.5);
+
+  // --- SCENE 4: Outro Follow Pill (11.2 -> 13.6s)
+  tl.set("#s4", { visibility: "visible" }, 11.2);
+  tl.to("#s2", { opacity: 0, duration: 0.25 }, 11.2);
+  tl.fromTo("#s4", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.38, ease: "power3.out" }, 11.2);
+  tl.fromTo("#endHead", { y: 180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 11.35);
+  tl.fromTo("#endBtn", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 11.5);
+  tl.fromTo("#endCursor", { x: 960, y: 920, opacity: 0 }, { x: 700, y: 500, opacity: 1, duration: 0.55, ease: "power3.inOut" }, 11.6);
+  tl.to("#endCursor", { scale: 0.84, duration: 0.08 }, 12.18);
+  tl.to("#endBtn", { scale: 0.91, duration: 0.08 }, 12.18);
+  tl.to("#endCursor", { scale: 1, duration: 0.14 }, 12.26);
+  tl.to("#endBtn", { scale: 1, backgroundColor: "#ffbe2e", color: "#10151f", duration: 0.16, ease: "back.out(2)" }, 12.26);
+  tl.fromTo("#endRip",
+    { opacity: 0.95, attr: { x: 310, y: 432, width: 460, height: 126, rx: 63, "stroke-width": 10 } },
+    { opacity: 0, attr: { x: 245, y: 382, width: 590, height: 226, rx: 113, "stroke-width": 1 }, duration: 0.5, ease: "power3.out" },
+    12.26
+  );
+  tl.to("#endBtn", { width: 824, left: 128, fontSize: 68, duration: 0.44, ease: "power3.inOut" }, 12.55);
+  tl.to("#endExtra", { width: "6.15em", duration: 0.44, ease: "power3.inOut" }, 12.55);
+  tl.to("#endCursor", { x: 930, y: 615, duration: 0.45, ease: "power2.out" }, 12.6);
+
+  syncMacro();
+  syncCmp();
+  tl.set({}, {}, 13.6);
+  window.__timelines["tracking-desk-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

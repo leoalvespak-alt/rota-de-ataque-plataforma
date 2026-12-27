@@ -36,6 +36,7 @@ const TABS: { id: AppTab; label: string }[] = [
   { id: 'renders', label: 'Renders' },
   { id: 'history', label: 'Histórico' },
   { id: 'editorial', label: 'Teses' },
+  { id: 'motion', label: 'Biblioteca Motion' },
 ]
 
 export function AppHeader({ onDownload, onSave }: { onDownload: () => void; onSave: () => void }) {

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Teal Dusk — Deep Ink & Amber Gradient Pills</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/teal-dusk/theme.css" />
+<style>
+.td-photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.td-shade { position: absolute; inset: 0; background: linear-gradient(rgba(8,38,43,.22), transparent 36%, transparent 64%, rgba(8,38,43,.45)); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="teal-cream-amber-pills" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <img id="bg" class="td-photo" src="../../themes/styles/teal-dusk/assets/presenter-a-full.webp" alt="" />
+  <div class="td-shade"></div>
+  <div id="caps"></div>
+  <div class="td-grain"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    pills: [
+      { text: "It looks like a win today", y: 1320, start: 0.10, end: 1.25, hot: false },
+      { text: "TRUST", y: 1290, start: 1.32, end: 2.25, hot: true },
+      { text: "is what keeps them coming back", y: 1295, start: 2.32, end: 3.35, hot: false }
+    ]
+  };
+
+  const capsEl = document.getElementById("caps");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.06, duration: CONFIG.duration, ease: "none" }, 0);
+
+  CONFIG.pills.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "td-cap" + (p.hot ? " hot" : "");
+    d.id = "cp" + i;
+    d.style.top = p.y + "px";
+    d.innerHTML = `<span>${p.text}</span>`;
+    capsEl.appendChild(d);
+
+    if (p.hot) {
+      tl.fromTo("#cp" + i, { opacity: 0, y: 42, scale: 0.84 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, p.start);
+    } else {
+      tl.fromTo("#cp" + i, { opacity: 0, y: 34, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }, p.start);
+    }
+    if (i < CONFIG.pills.length - 1) {
+      tl.to("#cp" + i, { opacity: 0, y: -14, duration: 0.12, ease: "power2.in" }, p.end - 0.08);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["teal-cream-amber-pills"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

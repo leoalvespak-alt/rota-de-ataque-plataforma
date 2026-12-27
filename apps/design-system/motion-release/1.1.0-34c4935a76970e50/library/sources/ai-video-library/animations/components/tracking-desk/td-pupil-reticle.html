@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tracking Desk — Macro pupil reticle with measurement ruler</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/tracking-desk/theme.css" />
+<style>
+  .macro-bg { position: absolute; inset: 0; overflow: hidden; transform-origin: 540px 880px; }
+  .macro-bg img { position: absolute; left: -891px; top: -1682px; width: 3240px; height: 5760px; filter: contrast(1.1) saturate(.92) brightness(.88); }
+  svg.hud { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="td-pupil-reticle" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <div class="macro-bg" id="mbg"><img src="../../../themes/styles/tracking-desk/assets/presenter-a-full.webp" alt="" /></div>
+  <svg class="hud" viewBox="0 0 1080 1920">
+    <defs>
+      <filter id="gl" x="-400" y="-400" width="1900" height="2800" filterUnits="userSpaceOnUse">
+        <feGaussianBlur stdDeviation="11"/>
+      </filter>
+    </defs>
+    <g id="reticle" opacity="0">
+      <g id="retCore" transform="translate(540 880)">
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#ffbe2e" stroke-width="24" opacity=".5" filter="url(#gl)">
+            <circle cx="0" cy="0" r="88"/>
+            <line x1="67" y1="0" x2="127" y2="0"/><line x1="-67" y1="0" x2="-127" y2="0"/>
+            <line x1="0" y1="67" x2="0" y2="127"/><line x1="0" y1="-67" x2="0" y2="-127"/>
+          </g>
+          <g stroke="#ffd274" stroke-width="7">
+            <circle cx="0" cy="0" r="88"/>
+            <line x1="67" y1="0" x2="127" y2="0"/><line x1="-67" y1="0" x2="-127" y2="0"/>
+            <line x1="0" y1="67" x2="0" y2="127"/><line x1="0" y1="-67" x2="0" y2="-127"/>
+          </g>
+        </g>
+        <circle id="scanRing" cx="0" cy="0" r="168" fill="none" stroke="#fff6e6" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="7" fill="#ffe7b5"/>
+      </g>
+      <path id="tether" d="M540 1020 V1144 L540 1188" fill="none" stroke="#ffbe2e" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"/>
+      <g id="ticks" stroke="#fff6e6" stroke-width="5" stroke-linecap="round">
+        <path d="M110 1236 H846"/>
+      </g>
+      <polygon id="needle" points="540,1230 516,1184 564,1184" fill="#ffbe2e" stroke="#10151f" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <div class="td-chip" id="label" style="left:70px;top:1270px;font-size:52px">Pupil position</div>
+  <div class="td-vig"></div>
+  <div class="td-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    label: "Pupil position",
+    eyeX: 540,
+    eyeY: 880
+  };
+  document.getElementById("label").textContent = CONFIG.label;
+
+  const ticks = document.getElementById("ticks");
+  let tickHtml = '<path d="M110 1236 H846"/>';
+  for (let j = 0; j < 25; j++) {
+    tickHtml += `<path d="M${118 + j * 30} 1236 v${j % 6 ? -18 : -38}"/>`;
+  }
+  ticks.innerHTML = tickHtml;
+
+  const tether = document.getElementById("tether");
+  const needle = document.getElementById("needle");
+  const st = { nx: 540 };
+  const updateNeedle = () => {
+    const x = st.nx;
+    tether.setAttribute("d", `M${CONFIG.eyeX} ${CONFIG.eyeY + 140} V1144 L${x.toFixed(1)} 1188`);
+    needle.setAttribute("points", `${x.toFixed(1)},1230 ${(x - 24).toFixed(1)},1184 ${(x + 24).toFixed(1)},1184`);
+  };
+  updateNeedle();
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#mbg", { scale: 0.92 }, { scale: 1.06, duration: CONFIG.duration, ease: "none" }, 0);
+  tl.fromTo("#reticle", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.25);
+  tl.fromTo("#retCore", { scale: 1.35, svgOrigin: `${CONFIG.eyeX} ${CONFIG.eyeY}` }, { scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.25);
+  tl.to("#scanRing", { rotation: 110, svgOrigin: "0 0", duration: CONFIG.duration, ease: "none" }, 0);
+  tl.fromTo("#label", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.55);
+
+  tl.to(st, { nx: 635, duration: 0.9, ease: "sine.inOut", onUpdate: updateNeedle }, 0.7);
+  tl.to(st, { nx: 320, duration: 1.0, ease: "sine.inOut", onUpdate: updateNeedle }, 1.6);
+  tl.to(st, { nx: 490, duration: 0.65, ease: "sine.inOut", onUpdate: updateNeedle }, 2.6);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["td-pupil-reticle"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio — Diagonal Light-Leak Transition Wash</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/amber-studio/theme.css" />
+<style>
+@font-face { font-family: "InterV"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+.demo-scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+</style>
+</head>
+<body>
+<div id="stage" class="amber-stage" data-composition-id="amber-light-wash" data-start="0" data-duration="2.6" data-fps="30" data-width="1080" data-height="1920">
+  <div class="demo-scene" id="sceneA"><div data-speaker="a" data-shot="wide"></div></div>
+  <div class="demo-scene" id="sceneB" style="opacity:0"><div data-speaker="b" data-shot="close"></div></div>
+  <div class="amber-shade"></div><div class="amber-tint"></div>
+  <div id="wash" class="amber-wash"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/amber-studio/theme.js"></script>
+<script>
+(function () {
+  const DUR = 2.6;
+  AS.fill(); // stand-in photos: swap for your two shots
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#sceneA", { scale: 1 }, { scale: 1.04, duration: 1.15, ease: "none" }, 0);
+  AS.cap(tl, "#stage", "one shot", "before", 0.1, { end: 1.05 }); AS.cap(tl, "#stage", "next shot", "after", 1.35);
+  const wash = (t) => {
+    tl.fromTo("#wash",
+      { opacity: 1, backgroundPosition: "100% 0" },
+      { backgroundPosition: "-40% 0", duration: 0.75, ease: "power2.inOut", immediateRender: false },
+      t - 0.35);
+    tl.set("#wash", { opacity: 0 }, t + 0.42);
+  };
+
+  // Sweep A -> B at t = 1.15s
+  wash(1.15);
+  tl.set("#sceneA", { opacity: 0 }, 1.15);
+  tl.set("#sceneB", { opacity: 1 }, 1.15);
+  tl.fromTo("#sceneB", { scale: 1.05 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 1.15);
+  tl.set({}, {}, DUR);
+  window.__timelines["amber-light-wash"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

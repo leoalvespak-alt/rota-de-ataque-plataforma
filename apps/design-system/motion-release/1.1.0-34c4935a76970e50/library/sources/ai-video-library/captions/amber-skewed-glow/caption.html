@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Amber Studio — Dual-Weight Skewed Glow Captions</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/amber-studio/theme.css" />
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JBM"; src: url("../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+.cap { position: absolute; left: 40px; width: 1000px; text-align: center; visibility: hidden; }
+.badge-top { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div id="stage" class="amber-stage" data-composition-id="amber-skewed-glow" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920">
+  <div class="as-push" style="position:absolute;inset:0;transform-origin:50% 40%"><div data-speaker="a" data-shot="wide"></div></div>
+  <div class="amber-shade"></div><div class="amber-tint"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/amber-studio/theme.js"></script>
+<script>
+(function () {
+  // Reusable config: [tStart, tEnd, yPx, smallSetupWords, bigAmberWords, smallTailWords]
+  const CONFIG = {
+    duration: 3.6,
+    lines: [
+      [0.10, 1.75, 1230, [["If you want your", 0.12]], [["weekends", 0.62]], [["back again,", 1.05]]],
+      [1.82, 3.50, 1230, [["change", 1.85], ["these", 2.02]], [["three", 2.24], ["habits", 2.52]], null],
+    ],
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const words = (arr) => arr.map(([w, t]) => `<span class="w" data-t="${t}">${w}</span>`).join(" ");
+
+  CONFIG.lines.forEach((c, i) => {
+    const d = document.createElement("div");
+    d.className = "cap"; d.id = "cap" + i; d.style.top = c[2] + "px";
+    d.innerHTML =
+      (c[3]?.length ? `<div class="sm">${words(c[3])}</div>` : "") +
+      (c[4]?.length ? `<div class="big">${words(c[4])}</div>` : "") +
+      (c[5]?.length ? `<div class="sm" style="margin-top:14px">${words(c[5])}</div>` : "");
+    $("#caps").appendChild(d);
+  });
+
+  gsap.set(".w", { opacity: 0 });
+  AS.fill(); // stand-in photos: swap for your footage and its cutout
+  const tl = gsap.timeline({ paused: true });
+  AS.push(tl, 3.6);
+  document.querySelectorAll(".w[data-t]").forEach((el) => {
+    if (el.closest(".big")) {
+      tl.fromTo(el, { opacity: 0, y: 30, scale: 1.22, filter: "blur(14px)" },
+        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, +el.dataset.t);
+    } else {
+      tl.fromTo(el, { opacity: 0, y: 16, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, +el.dataset.t);
+    }
+  });
+  CONFIG.lines.forEach((c, i) => {
+    tl.set("#cap" + i, { autoAlpha: 1 }, Math.max(0, c[0] - 0.02));
+    tl.to("#cap" + i, { autoAlpha: 0, duration: 0.14 }, c[1] - 0.12);
+  });
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["amber-skewed-glow"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

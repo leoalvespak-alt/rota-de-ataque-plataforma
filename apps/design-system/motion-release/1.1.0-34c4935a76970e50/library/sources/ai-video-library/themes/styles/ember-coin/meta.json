@@ -1,0 +1,39 @@
+{
+  "id": "theme-style-ember-coin",
+  "group": "styles",
+  "slug": "ember-coin",
+  "title": "Ember Coin",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Launches and fact-heavy news stories of 30 to 80 seconds where no frame may be empty",
+  "desc": "Ember Grid, filled: glossy cream, orange and graphite slabs, thin-plus-black type and one marker word, with a real picture in every shot. One coin rolls through the whole video and causes every change: it pulls the highlighter, becomes the lock, the clock and the magnifying glass, multiplies to nineteen and hits as a stop sign.",
+  "palette": [
+    "#111213",
+    "#24170d",
+    "#fffaf1",
+    "#ff7a1a",
+    "#e65f08",
+    "#35373b"
+  ],
+  "how": "Link themes/styles/ember-coin/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/ember-coin/THEME.md",
+  "preview": "themes/styles/ember-coin/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "dark",
+    "ember",
+    "coin",
+    "slabs",
+    "marker",
+    "fast",
+    "launch",
+    "news",
+    "one-object",
+    "manav",
+    "reusable"
+  ]
+}

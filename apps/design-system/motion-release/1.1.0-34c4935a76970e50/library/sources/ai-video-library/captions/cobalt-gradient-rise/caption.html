@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Gradient Rise Caption</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cobalt-gradient-rise" data-start="0" data-duration="2.6" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene" class="cg-layer"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 2.6,
+    speaker: "a",                                    // a pose letter (a talking, b hand up, c listening, d smiling) or "your-frame.jpg"
+    start: 1.35, moves: [{ at: .03, to: 1, dur: .65, ease: CG.E.open }],   // first-frame pull-out under the caption
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    lines: [
+      { base: 1108, cx: 540, words: [{ t: "SOLO CREATORS", k: "h", f: "flip", at: 0, d: .23 }] },
+      { base: 1225, cx: 540, words: [{ t: "SMALL", k: "h", size: 112, at: .85, d: .14 }, { t: "AGENCIES", k: "h", size: 112, at: .97, d: .14 }] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  CG.scene.talk(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cobalt-gradient-rise"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

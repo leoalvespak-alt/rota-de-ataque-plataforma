@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lime TV — Multi-Track Editor Timeline (One Track Flattens)</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/lime-tv/theme.css" />
+<style>
+#bg { z-index: 0; }
+#nle { position: absolute; left: 60px; top: 260px; width: 960px; height: 300px; z-index: 2; transform-origin: 480px 300px; }
+.lane { position: absolute; left: 0; width: 960px; height: 66px; border-radius: 14px; background: #1b2112; overflow: hidden; }
+.lane > span { position: absolute; left: 0; top: 0; width: 290px; height: 66px; background: #2a331a; display: flex; align-items: center; padding-left: 24px; font-size: 36px; letter-spacing: -0.4px; color: #f3ffe0; }
+.rg { position: absolute; left: 298px; top: 5px; width: 662px; height: 56px; overflow: hidden; }
+.st { position: absolute; left: 0; top: 0; height: 56px; width: 2400px; }
+#n0 { top: 0; } #n1 { top: 72px; } #n2 { top: 144px; } #n3 { top: 216px; }
+.blocks { background: repeating-linear-gradient(90deg, #d3f528 0 110px, #a9cf0d 110px 118px, #2b3518 118px 132px); }
+.blocks2 { background: repeating-linear-gradient(90deg, #e2fae6 0 78px, #b8dec0 78px 84px, #2b3518 84px 98px); }
+#ph { position: absolute; left: 876px; top: -12px; width: 8px; height: 306px; background: #fff; border-radius: 4px; }
+#noai { position: absolute; right: 14px; top: 6px; height: 54px; line-height: 54px; padding: 0 22px; border-radius: 12px; background: #fff; color: var(--lt-ink); font-size: 34px; letter-spacing: -0.4px; }
+#pres { z-index: 3; transform: translateY(190px); }
+#vig { z-index: 4; }
+</style>
+</head>
+<body>
+<div id="stage" class="lt-stage" data-composition-id="lt-nle-timeline-mute" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="bg" class="lt-layer" width="1080" height="1920"></canvas>
+  <div id="nle">
+    <div class="lane" id="n0"><span id="l0"></span><div class="rg"><div class="st blocks" id="s0"></div></div></div>
+    <div class="lane" id="n1"><span id="l1"></span><div class="rg"><div class="st blocks2" id="s1"></div></div></div>
+    <div class="lane" id="n2"><span id="l2"></span><div class="rg"><div class="st" id="s2"><svg id="curveSvg" viewBox="0 0 2400 56" preserveAspectRatio="none"></svg></div></div></div>
+    <div class="lane" id="n3"><span id="l3"></span><div class="rg"><div class="st" id="s3"><svg id="waveSvg" viewBox="0 0 2400 56" preserveAspectRatio="none"></svg></div></div><div id="noai"></div></div>
+    <div id="ph"></div>
+  </div>
+  <img id="pres" class="lt-photo" src="../../../themes/styles/lime-tv/assets/presenter-b.webp" alt="" />
+  <div id="vig" class="lt-vig"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/lime-tv/theme.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    lanes: ["World", "Characters", "Animation", "Music"],
+    exceptionBadge: "Not by AI"
+  };
+
+  CONFIG.lanes.forEach((lbl, i) => { document.getElementById("l" + i).textContent = lbl; });
+  document.getElementById("noai").textContent = CONFIG.exceptionBadge;
+
+  // Build deterministic keyframe curve & waveform SVGs
+  let curve = '<rect width="2400" height="56" fill="#d3f528"/><path d="M0 40';
+  for (let k = 0, x = 0; x < 2400; x += 120, k++) {
+    const y1 = k % 2 ? 40 : 14, y2 = k % 2 ? 14 : 40;
+    curve += ` C${x + 60} ${y1},${x + 60} ${y2},${x + 120} ${y2}`;
+  }
+  curve += '" fill="none" stroke="#5e7600" stroke-width="5"/>';
+  for (let k = 1, x = 120; x <= 2400; x += 120, k++) {
+    const y = k % 2 ? 14 : 40;
+    curve += `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" transform="rotate(45 ${x} ${y})" fill="#0c0f07"/>`;
+  }
+  document.getElementById("curveSvg").innerHTML = curve;
+
+  let wave = "";
+  for (let x = 0; x < 2400; x += 14) {
+    const r = 0.35 + 0.65 * Math.abs(Math.sin(x * 0.17 + 1.3));
+    const h = 8 + 40 * Math.abs(Math.sin(x * 0.013)) * r;
+    wave += `<rect x="${x}" y="${(28 - h / 2).toFixed(1)}" width="8" height="${h.toFixed(1)}" rx="4" fill="#f3ffe0"/>`;
+  }
+  document.getElementById("waveSvg").innerHTML = wave;
+
+  const { drawDark } = window.LT;
+  const B = document.getElementById("bg").getContext("2d");
+
+  const tl = gsap.timeline({ paused: true }), S = { t: 0 };
+  tl.to(S, { t: CONFIG.duration, duration: CONFIG.duration, ease: "none", onUpdate: () => drawDark(B, S.t) }, 0);
+  tl.fromTo("#nle", { y: -560, rotation: -3 }, { y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.2)" }, 0.05);
+  tl.set(["#s0", "#s1", "#s2", "#s3"], { x: 680 }, 0);
+  [[0, 0.30], [1, 0.54], [2, 0.78]].forEach(([i, a]) => {
+    tl.fromTo("#s" + i, { x: 578 }, { x: 578 - (CONFIG.duration - a) * 420, duration: CONFIG.duration - a, ease: "none" }, a);
+  });
+  tl.fromTo("#s3", { x: 578 }, { x: 578 - 2.3 * 420, duration: 2.3, ease: "none" }, 0.78);
+  tl.to("#s3", { scaleY: 0.06, transformOrigin: "0 28px", duration: 0.34, ease: "power3.inOut" }, 1.66);
+  tl.fromTo("#ph", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.26);
+  tl.to(["#n0", "#n1", "#n2"], { opacity: 0.45, duration: 0.25 }, 1.98);
+  tl.to("#n3", { scale: 1.05, duration: 0.3, ease: "back.out(2)" }, 2.0);
+  tl.fromTo("#noai", { x: 420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "expo.out" }, 1.88);
+  tl.to("#ph", { opacity: 0, duration: 0.12 }, 1.82);
+  tl.to("#nle", { y: -640, duration: 0.34, ease: "power3.in" }, 2.86);
+  tl.set({}, {}, CONFIG.duration);
+
+  drawDark(B, 0);
+  window.__timelines["lt-nle-timeline-mute"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

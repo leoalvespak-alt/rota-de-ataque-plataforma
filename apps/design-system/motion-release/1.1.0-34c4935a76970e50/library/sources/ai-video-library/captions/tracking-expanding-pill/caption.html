@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tracking Desk — Word-by-word expanding caption pill</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/tracking-desk/theme.css" />
+<style>
+  .bg-frame { position: absolute; inset: 0; background: url("../../themes/styles/tracking-desk/assets/presenter-a-full.webp") center/cover no-repeat; filter: contrast(1.04) saturate(.94) brightness(.92); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgba(6,8,14,.5), rgba(6,8,14,.08) 45%, rgba(6,8,14,.08) 62%, rgba(6,8,14,.62)); }
+</style>
+</head>
+<body>
+<div id="stage" class="td-stage" data-composition-id="tracking-expanding-pill" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920">
+  <div class="bg-frame"></div>
+  <div class="shade"></div>
+  <div class="td-tag" style="left:70px;top:1310px">SIMULATED GAZE</div>
+  <div class="td-cap" id="cap"></div>
+  <div class="td-vig"></div>
+  <div class="td-grain"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    words: [
+      { t: 0.15, text: "where", hi: false },
+      { t: 0.60, text: "someone", hi: false },
+      { t: 1.10, text: "is", hi: false },
+      { t: 1.48, text: "looking", hi: true }
+    ]
+  };
+
+  const cap = document.getElementById("cap");
+  const meas = document.createElement("canvas").getContext("2d");
+  meas.font = "800 52px TdPop, Poppins, sans-serif";
+  meas.letterSpacing = "-1.04px";
+
+  let x = 28;
+  const items = CONFIG.words.map((w, j) => {
+    const W = Math.ceil(meas.measureText(w.text).width);
+    const prevHi = j > 0 && CONFIG.words[j - 1].hi;
+    const nextHi = j + 1 < CONFIG.words.length && CONFIG.words[j + 1].hi;
+    if (w.hi && !prevHi && j > 0) x += 8;
+    const pad = w.hi ? 12 : 0;
+    const item = { ...w, x, W, pad };
+    x += W + (w.hi && !nextHi ? 11 : 0) + 14;
+    return item;
+  });
+
+  const hiItems = items.filter(i => i.hi);
+  cap.innerHTML =
+    hiItems.map((i, idx) => `<em id="em${idx}" style="left:${i.x - 12}px;width:0px"></em>`).join("") +
+    items.map((i, idx) => `<span id="sp${idx}" style="left:${i.x}px;opacity:0">${i.text}</span>`).join("");
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(cap, { opacity: 0, y: 12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power4.out" }, 0.12);
+
+  items.forEach((w, idx) => {
+    const endW = w.x + w.W + 28 + w.pad;
+    if (idx === 0) {
+      tl.set(cap, { width: endW }, 0);
+      tl.set(`#sp${idx}`, { opacity: 1, y: 0 }, 0.12);
+    } else {
+      tl.to(cap, { width: endW, duration: 0.22, ease: "power4.out" }, w.t - 0.04);
+      tl.fromTo(`#sp${idx}`, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, w.t - 0.04);
+    }
+  });
+
+  hiItems.forEach((w, idx) => {
+    tl.to(`#em${idx}`, { width: w.W + 23, duration: 0.24, ease: "power4.out" }, w.t);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["tracking-expanding-pill"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

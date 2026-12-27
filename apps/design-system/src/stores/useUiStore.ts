@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type AppTab = 'dashboard' | 'brand' | 'ai-config' | 'renders' | 'history' | 'editorial' | 'create' | 'wizard'
+export type AppTab = 'dashboard' | 'brand' | 'ai-config' | 'renders' | 'history' | 'editorial' | 'create' | 'wizard' | 'motion'
 export type UiTheme = 'light' | 'dark'
 
 const getInitialTheme = (): UiTheme => {

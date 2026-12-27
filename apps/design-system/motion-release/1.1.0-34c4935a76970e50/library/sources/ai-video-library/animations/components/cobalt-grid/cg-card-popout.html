@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Pop-Out Card with Ring Sweep</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cg-card-popout" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene" class="cg-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 3,
+    deco: "ring",                                    // "ring" | "arcs"
+    card: {},                                        // e.g. { top: 865, bottom: 1482, top0: 972, bottom0: 1242, x: 114, w: 852, rise: 145 } to put the caption above
+    people: [                                        // src: transparent PNG about 5:8, or a name from CG.CAST
+      { cast: "reader", x: 112, y: 312, s: 1.3, src: null },
+      { cast: "partner", x: 486, y: 258, s: 1.34, src: null },
+    ],
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    lines: [
+      { base: 1126, left: 234, words: [{ t: "does", in: "slide", at: 0, d: .09 }, { t: "your", in: "slide", at: .09, d: .13 }, { t: "team", in: "slide", at: .22, d: .13 }] },
+      { base: 1234, left: 227, words: [{ t: "NEED", k: "h", f: "blue", at: .51, d: .14 }, { t: "MORE", k: "h", f: "blue", at: .65, d: .14, gap: 16 }] },
+      { base: 1312, right: 848, words: [{ t: "focused", in: "slide", at: .84, d: .13 }, { t: "hours?", k: "b", in: "slide", at: .98, d: .14, gap: 8 }] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  CG.scene.popout(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cg-card-popout"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

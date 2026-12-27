@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Lens aperture cut</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-aperture-cut" data-start="0" data-duration="2.8" data-fps="60" data-width="1080" data-height="1920">
+<div id="a" class="mg-layer"><div id="cam" class="mg-layer" style="transform-origin:50% 40%"><div class="mg-layer" data-room></div><div id="back" class="mg-layer"></div><div class="mg-layer" data-subject></div></div><div class="mg-fall"></div></div><div id="b" class="mg-layer"><div class="mg-white"></div><div id="cap2" class="mg-layer"></div></div><div id="cap" class="mg-layer"></div>
+  <svg id="iris" class="mg-layer" viewBox="0 0 1080 1920"></svg>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 2.8, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { cut: 1.35, blades: 9, cx: 540, cy: 790, from: "never again", to: "NEW CHAPTER" };
+  gsap.set("#b", { opacity: 0 });
+  MG.lockup(tl, "#cap", [[[CONFIG.from, "sy", 0.15]]], { top: 1180, end: CONFIG.cut - 0.12 });
+  MG.lockup(tl, "#cap2", [[[CONFIG.to, "k", CONFIG.cut + 0.3]]], { top: 860, onWhite: true, size: 1.04 });
+  // each blade is a plate tangent to the opening, with its own shade
+  const N = CONFIG.blades, L = 2600, q = [];
+  for (let k = 0; k < N; k++) {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"), c = 18 + Math.round(14 * Math.abs(Math.sin(k * 1.9)));
+    p.setAttribute("fill", `rgb(${c},${c},${c + 2})`); p.setAttribute("stroke", "#4a4a50"); p.setAttribute("stroke-width", 2.5); $("#iris").appendChild(p); q.push(p);
+  }
+  const s = { r: 1500, a: 0.2 };
+  const draw = () => q.forEach((p, k) => {
+    const t = s.a + (k * 2 * Math.PI) / N, w = Math.PI / N, r0 = s.r / Math.cos(w), P = (r, g) => (CONFIG.cx + r * Math.cos(g)).toFixed(1) + " " + (CONFIG.cy + r * Math.sin(g)).toFixed(1);
+    p.setAttribute("d", `M${P(r0, t - w)}L${P(r0, t + w)}L${P(L + r0, t + w + 0.32)}L${P(L + r0, t - w + 0.32)}Z`);
+  });
+  draw();
+  tl.to(s, { r: 0, a: 0.85, duration: 0.42, ease: "power3.inOut", onUpdate: draw }, CONFIG.cut - 0.42);
+  tl.set("#a", { opacity: 0 }, CONFIG.cut); tl.set("#b", { opacity: 1 }, CONFIG.cut);
+  tl.to(s, { r: 1500, a: 1.7, duration: 0.5, ease: "power2.in", onUpdate: draw }, CONFIG.cut + 0.05);
+  tl.fromTo("#cam", { scale: 1.05 }, { scale: 1.28, duration: CONFIG.cut, ease: "power1.in" }, 0);
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-aperture-cut"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

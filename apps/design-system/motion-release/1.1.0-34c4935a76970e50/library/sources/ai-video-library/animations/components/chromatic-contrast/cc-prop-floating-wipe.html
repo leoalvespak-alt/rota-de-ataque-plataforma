@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chromatic Contrast — Depth-Blurred Floating 3D Symbols + Diagonal Wipe</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/chromatic-contrast/theme.css" />
+<style>
+  #wipe {
+    position: absolute; width: 3600px; height: 3600px; left: -1260px; top: -840px;
+    background: linear-gradient(180deg, #000000 0%, #000000 48%, rgba(0,0,0,0) 50.5%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage" class="cc-stage cc-light" data-composition-id="cc-prop-floating-wipe" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <img id="ds-tl" class="cc-prop" style="width:446px;" alt="" />
+  <img id="ds-bl" class="cc-prop" style="width:506px;" alt="" />
+  <img id="ds-mr" class="cc-prop" style="width:88px;" alt="" />
+  <img id="ds-lr" class="cc-prop" style="width:214px;" alt="" />
+
+  <div id="like" class="cc-txt-d cc-italic" style="position:absolute;left:460px;top:830px;font-size:84px;font-weight:700;letter-spacing:-0.05em;"></div>
+  <div id="line2" class="cc-txt-d cc-italic" style="position:absolute;left:154px;top:905px;font-size:124px;font-weight:700;letter-spacing:-0.06em;">
+    <span id="w-a" style="display:inline-block;margin-right:16px;"></span><span id="w-b" style="display:inline-block;"></span>
+  </div>
+
+  <div id="wipe"></div>
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    symbol: "../../../themes/styles/chromatic-contrast/assets/dollar-sign-3d.png",
+    topLabel: "like",
+    wordA: "you're",
+    wordB: "selling"
+  };
+
+  document.getElementById("like").textContent = CONFIG.topLabel;
+  document.getElementById("w-a").textContent = CONFIG.wordA;
+  document.getElementById("w-b").textContent = CONFIG.wordB;
+  ["ds-tl", "ds-bl", "ds-mr", "ds-lr"].forEach((id) => { document.getElementById(id).src = CONFIG.symbol; });
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#ds-tl", { x: 260, y: -175, rotation: -16, opacity: 0, filter: "blur(4px)" }, { x: -16, y: -180, rotation: -11, opacity: 1, filter: "blur(3.6px)", duration: 1.6, ease: "power2.out" }, 0.05);
+  tl.fromTo("#ds-bl", { x: 85, y: 1710, rotation: 6, opacity: 0, filter: "blur(5.5px)" }, { x: -68, y: 1530, rotation: -2, opacity: 1, filter: "blur(5px)", duration: 1.6, ease: "power2.out" }, 0.05);
+  tl.fromTo("#ds-mr", { x: 965, y: 735, rotation: 12, opacity: 0 }, { x: 785, y: 712, rotation: 8, opacity: 1, duration: 1.35, ease: "power2.out" }, 0.12);
+  tl.fromTo("#ds-lr", { x: 1035, y: 1110, rotation: 4, opacity: 0 }, { x: 825, y: 1060, rotation: 0, opacity: 1, duration: 1.35, ease: "power2.out" }, 0.16);
+
+  tl.fromTo("#like", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.18);
+  tl.fromTo("#w-a", { opacity: 0, x: 20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power2.out" }, 0.18);
+  tl.fromTo("#w-b", { opacity: 0, x: 20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.24, ease: "power2.out" }, 0.56);
+
+  // Diagonal -48° black curtain wipe
+  tl.fromTo("#wipe", { rotation: -48, x: -1450, y: -1450 }, { rotation: -48, x: 540, y: 540, duration: 0.36, ease: "power1.inOut" }, 2.48);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["cc-prop-floating-wipe"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Editorial Grid: Raw Room to Grid, Headline Behind the Head</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/editorial-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="eg-stage" data-composition-id="raw-to-grid-hook" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/editorial-grid/theme.js"></script>
+<script>
+(function () {
+  // edit the words, numbers and times here. The presenter is a generated, fictional stand-in: see EG.PHOTO in theme.js to swap it
+  const CONFIG = { duration: 3.2, gradeAt: 0.5, line1: "CANCELLING", line1At: 0.68, line2: "NOVA", line2At: 1.3, presenter: "a" };
+  const tl = gsap.timeline({ paused: true }), S = EG.set("#stage"), A = EG.scene("#stage"); EG.live(tl, S, CONFIG.duration);
+  const cam = (w, o, d, e, at) => tl.to(w.el, { ...EG.shot(o), duration: d, ease: e }, at);
+  const a = EG.who(A.who, CONFIG.presenter, { raw: true, shot: { s: 1.2, top: 584, cx: 520 } });
+  EG.grade(tl, S, a, CONFIG.gradeAt);
+  cam(a, { s: 1.34, top: 444, cx: 488 }, 0.8, "power2.inOut", CONFIG.gradeAt - 0.15); cam(a, { s: 1.38, top: 432, cx: 484 }, 2.05, "none", CONFIG.gradeAt + 0.65);
+  EG.word(tl, A.back, CONFIG.line1, [72, 300, 936, 238], { at: CONFIG.line1At, st: 0.016 });
+  EG.word(tl, A.back, CONFIG.line2, [738, 566, 270, 150], { at: CONFIG.line2At, col: "lime" });
+  EG.ring(tl, S, 860, 640, CONFIG.line2At + 0.1, "lime", 0.8); tl.to(S.lime, { opacity: 0.6, duration: 0.5 }, CONFIG.line2At); EG.rim(tl, a, "Rlime", CONFIG.line2At + 0.05, 0.8, 0.4);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["raw-to-grid-hook"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

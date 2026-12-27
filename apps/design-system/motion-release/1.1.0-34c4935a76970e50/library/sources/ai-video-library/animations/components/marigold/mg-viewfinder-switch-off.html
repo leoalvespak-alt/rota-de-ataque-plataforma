@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Camera viewfinder that switches off</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+#rec { position: absolute; left: 112px; top: 150px; font: 800 42px/52px "MgInter"; display: flex; align-items: center; gap: 14px; }
+#rec i { width: 30px; height: 30px; border-radius: 50%; background: var(--mg-red); }
+#tc { position: absolute; right: 112px; top: 150px; font: 600 38px/52px "MgInter"; font-variant-numeric: tabular-nums; }
+#line { position: absolute; left: 70px; top: 896px; width: 940px; height: 8px; background: #fff; box-shadow: 0 0 40px 10px rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-viewfinder-switch-off" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+<div id="cam" class="mg-layer" style="transform-origin:50% 40%"><div class="mg-layer" data-room></div><div id="back" class="mg-layer"></div><div class="mg-layer" data-subject></div></div><div class="mg-fall"></div>
+  <div id="hud" class="mg-layer"><svg class="mg-layer" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-width="6"><g id="fr"><path d="M140 110H70V180M940 110H1010V180M140 1690H70V1620M940 1690H1010V1620"/></g></svg>
+  <div id="rec"><i></i>REC</div><div id="tc">00:00:00</div></div><div id="line"></div><div id="cap" class="mg-layer"></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 3.2, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { off: 1.45, small: "you think you", word: "NEED THIS", after: "you don't" };
+  MG.lockup(tl, "#cap", [[[CONFIG.small, "g", 0.05]], [[CONFIG.word, "c", 0.2]]], { top: 1130, size: 0.8, end: CONFIG.off - 0.1 });
+  const tc = { f: 0 };
+  tl.to(tc, { f: CONFIG.off * 30, duration: CONFIG.off, ease: "none", onUpdate() { const f = Math.floor(tc.f); $("#tc").textContent = "00:0" + Math.floor(f / 30) + ":" + String(f % 30).padStart(2, "0"); } }, 0);
+  tl.set("#rec i", { opacity: 0.15 }, 0.5); tl.set("#rec i", { opacity: 1 }, 0.95);
+  // off: the frame closes to a bright line, then the line shrinks to nothing
+  gsap.set("#line", { opacity: 0 });
+  tl.set(["#rec", "#tc"], { opacity: 0 }, CONFIG.off); tl.to("#fr", { scaleY: 0.012, svgOrigin: "540 900", duration: 0.2, ease: "power3.in" }, CONFIG.off); tl.set("#fr", { opacity: 0 }, CONFIG.off + 0.2);
+  tl.set("#line", { opacity: 1 }, CONFIG.off + 0.2); tl.to("#line", { scaleX: 0, duration: 0.2, ease: "power3.in" }, CONFIG.off + 0.2);
+  MG.lockup(tl, "#cap", [[[CONFIG.after, "sy", CONFIG.off + 0.32]]], { top: 1190, size: 1.15 });
+  tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.02, duration: 0.6, ease: "expo.out" }, 0); tl.to("#cam", { scale: 1.16, duration: 0.5, ease: "power4.out" }, CONFIG.off + 0.25);
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-viewfinder-switch-off"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

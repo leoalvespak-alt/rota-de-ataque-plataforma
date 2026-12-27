@@ -1,0 +1,35 @@
+/* Warm Documentary: real footage in a warm film grade, tiny two-font captions, solid orange and paper cards. 1080x1920 stage. */
+@font-face { font-family: "WdSerif"; src: url("../../../assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-display: block; }
+@font-face { font-family: "WdSans"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root {
+  --wd-orange: #ff6b1a;   /* solid cards, the one thing that went wrong, the mark on a document */
+  --wd-paper: #efebe2;    /* ground for documents and drawn numbers */
+  --wd-ink: #111111;
+  --wd-note: #5c574d;     /* small notes on paper */
+  --wd-dot: #b9b0a0;
+  --wd-mark: #ffb27a;     /* highlighter */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+.wd-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111; color: #fff; font-family: "WdSans", Arial, sans-serif; }
+.wd-scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+.wd-scene.orange { background: var(--wd-orange); } .wd-scene.paper { background: var(--wd-paper); color: var(--wd-ink); }
+.wd-photo { position: absolute; inset: 0; background-size: cover; background-position: 50% 50%; will-change: transform; }
+.wd-cap { position: absolute; left: 70px; width: 940px; height: 180px; display: flex; justify-content: center; align-items: center; gap: .2em; white-space: nowrap; font-size: 88px; line-height: 1; opacity: 0; isolation: isolate; text-shadow: 0 2px 26px rgba(0,0,0,.45); }
+.wd-cap::before { content: ""; position: absolute; left: 60px; right: 60px; top: -70px; bottom: -70px; background: radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,0)); z-index: -1; }
+.orange .wd-cap { font-size: 104px; } .orange .wd-cap, .paper .wd-cap { text-shadow: none; } .orange .wd-cap::before, .paper .wd-cap::before { display: none; }
+.wd-cap span { display: inline-block; opacity: 0; }
+.wd-b { font-family: "WdSans"; font-weight: 800; letter-spacing: -.035em; }
+.wd-i { font-family: "WdSerif"; font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: -.02em; }
+.wd-tag { position: absolute; left: 70px; width: 940px; text-align: center; font: 600 32px "WdSans"; color: #fff; text-shadow: 0 0 10px #000, 0 0 4px #000; }
+.paper .wd-tag { color: var(--wd-note); text-shadow: none; }
+.wd-quote { position: absolute; left: 100px; width: 880px; top: 560px; font: 400 88px/1.22 Georgia, serif; color: #222; }
+.wd-quote mark { color: inherit; background: linear-gradient(var(--wd-mark), var(--wd-mark)) no-repeat 0 50% / 0 100%; padding: 0 .15em; margin: 0 -.15em; }
+.wd-quote small { display: block; margin-top: 46px; font: 600 32px "WdSans"; color: var(--wd-note); }
+.wd-doc { position: absolute; left: 130px; top: 560px; width: 820px; height: 860px; padding: 64px 60px; border-radius: 28px; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.18); color: #16181b; font: 500 42px/1.42 "WdSans"; }
+.wd-doc b { display: block; font-size: 58px; line-height: 1.12; margin-bottom: 34px; letter-spacing: -.02em; } .wd-doc p + p { margin-top: 30px; }
+.wd-lens { position: absolute; left: 0; top: 0; width: 250px; height: 250px; border-radius: 50%; border: 14px solid var(--wd-orange); }
+.wd-card { position: absolute; left: 90px; top: 340px; width: 900px; height: 900px; border-radius: 30px; background-size: cover; background-position: 50% 30%; box-shadow: 0 26px 60px rgba(0,0,0,.24); }
+.wd-plates { position: absolute; left: 0; right: 0; top: 640px; padding: 0 90px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.wd-plates div { position: relative; width: 208px; height: 208px; background-size: cover; } .wd-plates i { position: absolute; inset: 5.5%; border-radius: 50%; background: var(--wd-orange); mix-blend-mode: multiply; }
+.wd-svg { position: absolute; overflow: visible; }

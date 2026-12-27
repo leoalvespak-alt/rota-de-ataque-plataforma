@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'">
+<script>
+window.__timelines=window.__timelines||{};
+window.ROTA_NATIVE_PARAMS=JSON.parse(new URLSearchParams(location.search).get("config")||"{}");
+window.__hyperframes=window.__hyperframes||{};
+window.__hyperframes.getVariables=()=>window.ROTA_NATIVE_PARAMS;
+window.__hfGetVariables=()=>window.ROTA_NATIVE_PARAMS;
+</script>
+<style>html,body{margin:0;overflow:hidden;}body{background:#181818}*{box-sizing:border-box}</style>
+<style>html,body{width:1920px;height:1080px;position:relative}</style><script src="../../../../../native-runtime/gsap.min.js"></script></head><body>
+      <div id="root" data-composition-id="text-shimmer" data-duration="3" data-fps="30">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root {
+            position: absolute;
+            inset: 0;
+            container-type: size;
+            isolation: isolate;
+            overflow: hidden;
+            background: var(--bg, transparent);
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .ts-clip {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: var(--space-3, 4cqmin);
+            background: var(--surface, transparent);
+          }
+
+          .ts-headline {
+            --ts-base: var(--fg, #f8fafc);
+            --ts-accent: var(--brand, #22c55e);
+            display: block;
+            max-width: 90cqw;
+            color: transparent;
+            font-size: clamp(28px, 16cqmin, 176px);
+            font-weight: 780;
+            line-height: 0.96;
+            letter-spacing: -0.055em;
+            overflow-wrap: anywhere;
+            text-align: center;
+            background-image: linear-gradient(
+              110deg,
+              var(--ts-base) 0%,
+              var(--ts-base) 40%,
+              color-mix(in srgb, var(--ts-accent) 58%, var(--fg, white)) 47%,
+              var(--fg, white) 50%,
+              color-mix(in srgb, var(--ts-accent) 72%, var(--fg, white)) 53%,
+              var(--ts-base) 60%,
+              var(--ts-base) 100%
+            );
+            background-position: 100% 50%;
+            background-repeat: no-repeat;
+            background-size: 300% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            will-change: background-position;
+          }
+        </style>
+
+        <div
+          id="text-shimmer-clip"
+          class="ts-clip clip"
+          data-start="0"
+          data-duration="3"
+          data-track-index="0"
+        >
+          <span class="ts-headline"></span>
+        </div>
+
+        <script src="../../../../../native-runtime/gsap.min.js"></script>
+        <script>
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root");
+            var headline = root.querySelector(".ts-headline");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var text = vars.text == null ? "Effortless" : String(vars.text);
+            var accent = vars.accent === "blue" || vars.accent === "violet" ? vars.accent : "green";
+            var accentTokens = {
+              green: "var(--brand, #22c55e)",
+              blue: "var(--accent, #38bdf8)",
+              violet: "var(--accent-2, #a78bfa)",
+            };
+            var accentColor = accentTokens[accent];
+            var sweepAtValue = vars.sweep_at;
+            var sweepAt =
+              typeof sweepAtValue === "number" && Number.isFinite(sweepAtValue)
+                ? Math.max(0.2, Math.min(2, sweepAtValue))
+                : 1.2;
+
+            headline.textContent = text;
+            headline.style.setProperty("--ts-accent", accentColor);
+
+            var SWEEP_BASE = 0.9;
+            var durationValue = parseFloat(root.dataset.duration || "3");
+            var duration = Number.isFinite(durationValue) ? Math.max(0.001, durationValue) : 3;
+            var SWEEP = Math.min(SWEEP_BASE, duration);
+            var SWEEP_START = Math.min(sweepAt, Math.max(0, duration - SWEEP));
+            var IN = SWEEP_START + SWEEP;
+            var HOLD = Math.max(0, duration - IN);
+
+            var tl = gsap.timeline({ paused: true });
+            tl.fromTo(
+              headline,
+              { backgroundPosition: "100% 50%" },
+              { backgroundPosition: "0% 50%", duration: SWEEP, ease: "sine.inOut" },
+              SWEEP_START,
+            );
+
+            if (HOLD > 0) {
+              tl.to(
+                headline,
+                { backgroundPosition: "4% 50%", duration: HOLD, ease: "sine.inOut" },
+                IN,
+              );
+            }
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["text-shimmer"] = tl;
+          })();
+        </script>
+      </div>
+    
+<script>
+window.ROTA_NATIVE_SEEK=(time)=>{
+  for(const tl of Object.values(window.__timelines||{})) if(tl && typeof tl.seek==="function") tl.pause().seek(Math.min(time,tl.duration()),false);
+  for(const a of document.getAnimations()) {a.pause();a.currentTime=time*1000;}
+  window.ROTA_NATIVE_TIME=time;
+};
+addEventListener("message",e=>{
+  if(e.source===parent&&e.origin===location.origin&&e.data?.id===new URLSearchParams(location.search).get("id")&&e.data?.session===new URLSearchParams(location.search).get("session") && e.data?.type==="rota-seek") window.ROTA_NATIVE_SEEK(Number(e.data.time)||0);
+});
+window.ROTA_NATIVE_SEEK(Number(new URLSearchParams(location.search).get("t")||0));
+</script>
+</body></html>

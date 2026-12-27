@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Slide Stack Caption</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cobalt-slide-stack" data-start="0" data-duration="2.8" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene" class="cg-layer"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 2.8,
+    speaker: "c", poses: [{ at: .93, src: "a" }],    // stand-in poses, or "your-frame.jpg"
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    stacks: [                                        // each stack leaves on a hard cut at "out"
+      { out: .93, lines: [
+        { base: 1061, left: 254, words: [{ t: "and", in: "slide", at: .02, d: .15 }, { t: "still", in: "slide", at: .17, d: .17 }] },
+        { base: 1170, left: 252, words: [{ t: "DIDN'T", k: "h", at: .17, d: .15 }, { t: "GET", k: "h", at: .29, d: .13, gap: 12 }] },
+        { base: 1251, right: 822, words: [{ t: "the", in: "slide", at: .42, d: .16 }, { t: "replies", k: "b", in: "slide", at: .59, d: .15, gap: 8 }] },
+      ] },
+      { lines: [
+        { base: 1053, left: 406, words: [{ t: "you were", in: "slide", at: .93, d: .24 }] },
+        { base: 1155, left: 198, words: [{ t: "HOPING", k: "h", at: 1.19, d: .13 }, { t: "FOR?", k: "l", at: 1.32, d: .13, gap: 14 }] },
+      ] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  CG.scene.talk(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cobalt-slide-stack"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

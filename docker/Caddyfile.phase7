@@ -1,6 +1,11 @@
 :80 {
   encode zstd gzip
 
+  @motionPreview host motion-preview.rotadeataque.com.br
+  handle @motionPreview {
+    reverse_proxy design-motion-preview:80
+  }
+
   @prospector path /prospector /prospector/*
   handle @prospector {
     reverse_proxy prospector-web:3000

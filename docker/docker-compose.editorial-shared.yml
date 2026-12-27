@@ -4,6 +4,12 @@ x-pgbouncer-ca-mount: &pgbouncer-ca-mount
   - /etc/pgbouncer/tls/server.crt:/run/pgbouncer/server.crt:ro
 
 services:
+  design-motion-worker:
+    volumes: *pgbouncer-ca-mount
+    environment:
+      DATABASE_URL: *shared-editorial-db-url
+      DESIGN_SCHEMA: design
+
   prospector-migrate:
     volumes: *pgbouncer-ca-mount
     environment:
@@ -63,7 +69,7 @@ services:
       EDITORIAL_THESIS_TABLE: theses
       EXPECTED_DB_NAME: prospector
       EXPECTED_DB_MIGRATION: "0061_editorial_workflow_safety"
-      EXPECTED_DESIGN_MIGRATION: "0033_thesis_mapping.sql"
+      EXPECTED_DESIGN_MIGRATION: "0034_motion_library.sql"
       PROSPECTOR_DATABASE_URL: ""
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       FAL_API_KEY: ${FAL_API_KEY:-}

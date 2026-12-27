@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Parchment Lime — Cash Stack on Lime Disc + Pop-Out Speaker</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/parchment-lime/theme.css" />
+</head>
+<body>
+<div id="stage" class="pl-stage" data-composition-id="pl-parchment-prop-card" data-start="0" data-duration="3.0" data-fps="25" data-width="1080" data-height="1920">
+  <div class="pl-scene pl-paper">
+    <div id="disc" class="pl-disc" style="left:539px;top:399px"></div>
+    <img id="prop" class="pl-abs" data-src="prop" alt="" />
+    <div id="win" class="pl-scene pl-window" style="--cy:1440px;--w:972px;--h:621px"><img class="pl-plate replace-subject" data-src="plate" alt="" /></div>
+    <img id="head" class="pl-abs replace-subject" data-src="head" style="left:0;top:750px;width:1080px" alt="" />
+  </div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  // ---- Edit this block. Image names resolve against the theme's assets/ folder unless they contain a slash. ----
+  const CONFIG = {
+    duration: 3.0,
+    prop:  { src: "cash-bundle.png", x: 135, y: 255, width: 810 },   // any transparent PNG
+    plate: "speaker-popout.jpg",                                     // full 1080x1920 frame of your speaker
+    head:  "speaker-popout-head.png"                                 // same frame, matted: the part that breaks the card edge
+  };
+
+  /* ---- Parchment Lime motion kit: curves sampled from the reference at 25fps ---- */
+  const F = 1 / 25, ASSETS = "../../../themes/styles/parchment-lime/assets/";
+  const track = (s) => (t) => { const x = Math.max(0, Math.min(1, t)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(x)); return s[i] + (s[i + 1] - s[i]) * (x - i); };
+  const CURVE = {
+    maskW: [0, .146, .589, .866, 1, 1.06, 1.074, 1.068, 1.023, 1.006, 1],     // window opens: width leads height, 7% overshoot
+    maskH: [0, .075, .283, .54, .795, .995, 1.074, 1.07, 1.023, 1.006, 1],
+    pop: [0, .09, .333, .63, .89, 1, 1.04, 1.053, 1.053, 1.045, 1.02, 1],     // tiles and props
+    disc: [0, .185, .643, .88, .97, 1],                                       // lime disc
+    pill: [0, .09, .35, .605, .91, .895, .84, .85, .907, .983, .985, 1],      // Step pill: lands, dips, settles
+    slide: [0, .053, .29, .59, .765, .87, .935, .972, .993, 1],               // card slides to the corner
+    punch: [0, .09, .33, .573, .74, .85, .92, .965, .987, 1],                 // camera punch-in
+    zoomIn: [.46, .70, .89, .954, .982, .993, 1],                             // incoming side of the zoom-blur cut
+    zoomOut: [1, 1.012, 1.06, 1.19, 1.42]                                     // outgoing side
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const make = (parent, cls, css, html) => { const e = document.createElement("div"); e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+  const BASE = { sans: .864, foil: .864, script: .761, figure: .952 };        // baseline offset per font, in em
+  // Text placed by left edge + baseline. `at` = seconds, or one time per word, or null for "already there".
+  function line(tl, parent, o) {
+    const el = make(parent, "pl-t pl-" + o.style + (o.cls ? " " + o.cls : ""), `left:${o.x}px;top:${o.y - BASE[o.style] * o.size}px;font-size:${o.size}px;` + (o.track != null ? `letter-spacing:${o.track}em;` : "") + (o.z ? `z-index:${o.z};` : ""));
+    const heavy = o.style !== "sans", parts = heavy ? [el] : [];
+    if (heavy) el.textContent = o.text;
+    else o.text.split(" ").forEach((w, i) => { if (i) el.appendChild(document.createTextNode(" ")); const s = document.createElement("span"); s.textContent = w; el.appendChild(s); parts.push(s); });
+    if (o.at == null) return el;
+    const times = Array.isArray(o.at) ? o.at : [o.at];
+    parts.forEach((p, i) => reveal(tl, p, times[Math.min(i, times.length - 1)] + (i >= times.length ? (i - times.length + 1) * .12 : 0), heavy));
+    return el;
+  }
+  // Blur-to-sharp: 7 frames for hero words, 4 for small words. No slide, no scale.
+  function reveal(tl, el, at, heavy) {
+    const d = (heavy ? 7 : 4) * F;
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: d, ease: track(heavy ? [0, .1, .24, .44, .68, .88, 1, 1] : [0, .38, .75, 1, 1]), immediateRender: true }, at);
+    tl.fromTo(el, { filter: heavy ? "blur(34px)" : "blur(12px)" }, { filter: "blur(0px)", duration: d, ease: track(heavy ? [0, .1, .3, .56, .77, .91, 1, 1] : [0, .35, .75, 1, 1]), immediateRender: true }, at);
+  }
+  function openWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 0 }, { "--mw": 1, duration: 10 * F, ease: track(CURVE.maskW), immediateRender: true }, at);
+    tl.fromTo(el, { "--mh": 0 }, { "--mh": 1, duration: 10 * F, ease: track(CURVE.maskH), immediateRender: true }, at);
+  }
+  // Swells 7% for 3 frames, then snaps shut on its centre.
+  function closeWindow(tl, el, at) {
+    tl.fromTo(el, { "--mw": 1 }, { "--mw": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.074, -.044, .068, .29, .605, .9, 1]), immediateRender: false }, at);
+    tl.fromTo(el, { "--mh": 1 }, { "--mh": 0, duration: 9 * F, ease: track([0, -.045, -.07, -.075, -.043, .07, .288, .5, .88, 1]), immediateRender: false }, at);
+    tl.set(el, { autoAlpha: 0 }, at + 9 * F);
+  }
+  const pop = (tl, el, at, curve) => tl.fromTo(el, { scale: 0 }, { scale: 1, duration: (curve.length - 1) * F, ease: track(curve), immediateRender: true }, at);
+
+  document.querySelectorAll("[data-src]").forEach((i) => { const v = CONFIG[i.dataset.src], s = v && v.src ? v.src : v; i.src = s.includes("/") ? s : ASSETS + s; });
+  const tl = gsap.timeline({ paused: true });
+  Object.assign($("#prop").style, { left: CONFIG.prop.x + "px", top: CONFIG.prop.y + "px", width: CONFIG.prop.width + "px" });
+  openWindow(tl, $("#win"), 0.04);
+  tl.fromTo("#head", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: true }, 0.04 + 4 * F);
+  pop(tl, $("#disc"), 0.10, CURVE.disc);
+  pop(tl, $("#prop"), 0.18, CURVE.pop);
+  // idle float, sampled: about 10px of vertical bob and a few px of drift
+  tl.to("#prop", { y: 11, x: 4, duration: 1.0, ease: "sine.inOut" }, 0.66).to("#prop", { y: -5, x: 6, duration: 1.1, ease: "sine.inOut" }, 1.66);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["pl-parchment-prop-card"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

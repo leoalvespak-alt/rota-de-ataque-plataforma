@@ -1,0 +1,39 @@
+{
+  "id": "theme-style-launch-editorial",
+  "group": "styles",
+  "slug": "launch-editorial",
+  "title": "Launch Editorial",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "SaaS & e-commerce talking-head reels, product launches, case-study proof reveals & 4-phase frameworks",
+  "desc": "Dual-mode editorial look: warm tungsten talking head where type and UI sit behind the speaker, then a cool near-white proof canvas. Upright mixed-case Ember-style sans, gold hero words with a diagonal sheen, soft focus-rack blur on every reveal, a white mist that lifts a full seller dashboard into frame, a cream checklist with analytics proof, and dark slate phase cards.",
+  "palette": [
+    "#120a07",
+    "#1e212e",
+    "#fc9502",
+    "#fecc38",
+    "#fcf9fd",
+    "#fdf8f5",
+    "#247c51",
+    "#f0151c"
+  ],
+  "how": "Link themes/styles/launch-editorial/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/launch-editorial/THEME.md",
+  "preview": "themes/styles/launch-editorial/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "editorial",
+    "saas",
+    "dual-mode",
+    "light-and-dark",
+    "gold",
+    "talking-head",
+    "dashboard",
+    "focus-rack",
+    "reusable"
+  ]
+}
