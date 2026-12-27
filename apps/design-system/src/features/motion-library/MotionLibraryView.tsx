@@ -117,7 +117,12 @@ export function MotionLibraryView() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [draft, setDraft] = useState<MotionDraft>(readDraft)
-  const [panel, setPanel] = useState(false)
+  const [panel, setPanel] = useState(() => Boolean((location.state as { openMotionPanel?: boolean } | null)?.openMotionPanel))
+  useEffect(() => {
+    if ((location.state as { openMotionPanel?: boolean } | null)?.openMotionPanel) {
+      navigate(location.pathname + location.search, { replace: true, state: null })
+    }
+  }, [location.state, location.pathname, location.search, navigate])
   const [limit, setLimit] = useState(48)
   const [details, setDetails] = useState<MotionCatalog>()
   const [fallback, setFallback] = useState('')
@@ -196,11 +201,15 @@ export function MotionLibraryView() {
     const test: MotionSelection = { catalogVersion: version, aspect, renderer, items: [{ id: item.id, order: 1, params }] }
     const problems = validateMotion(test, { ...catalog!, items: [item] }).filter(e => e !== 'Inclua ao menos um recurso visual.')
     if (problems.length) { setError(problems.join(' ')); return }
-    if (editing) setDraft(old => ({ ...old, items: old.items.map(entry => entry.instance === editing ? { ...entry, params } : entry) }))
-    else setDraft(old => ({ aspect, renderer: old.items.some(entry => catalog?.items.find(i => i.id === entry.id)?.renderer !== 'ffmpeg') ? old.renderer : renderer,
-      items: [...old.items, { id: item.id, order: old.items.length + 1, params, instance: crypto.randomUUID() }] }))
+    const nextDraft: MotionDraft = editing
+      ? { ...draft, items: draft.items.map(entry => entry.instance === editing ? { ...entry, params } : entry) }
+      : { aspect, renderer: draft.items.some(entry => catalog?.items.find(i => i.id === entry.id)?.renderer !== 'ffmpeg') ? draft.renderer : renderer,
+        items: [...draft.items, { id: item.id, order: draft.items.length + 1, params, instance: crypto.randomUUID() }] }
+    try { saveDraft(nextDraft) } catch { setError('O navegador bloqueou o salvamento do rascunho.'); return }
+    setDraft(nextDraft)
     setError(''); setNotice(editing ? 'Ajustes salvos.' : 'Recurso adicionado ao próximo vídeo.')
-    close(); setPanel(true)
+    navigate(`${base}?${query}`, { replace: true, state: { openMotionPanel: true } })
+    setPanel(true)
   }
   const move = (index: number, target: number) => setDraft(old => {
     if (target < 0 || target >= old.items.length) return old

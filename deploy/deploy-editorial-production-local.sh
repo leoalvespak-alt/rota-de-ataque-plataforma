@@ -150,6 +150,14 @@ echo "--- Promoting the production stack ---"
 PROMOTION_STARTED=true
 "${COMPOSE[@]}" up -d --no-build --no-deps prospector-web design-api design-web design-motion-preview design-motion-worker editorial-caddy
 
+# O Compose não recarrega automaticamente um Caddyfile montado por bind.
+expected_caddy_hash="$(sha256sum "$ROOT_DIR/docker/Caddyfile.phase7" | cut -d' ' -f1)"
+mounted_caddy_hash="$("${COMPOSE[@]}" exec -T editorial-caddy sha256sum /etc/caddy/Caddyfile | cut -d' ' -f1)"
+if [[ "$expected_caddy_hash" != "$mounted_caddy_hash" ]]; then
+  "${COMPOSE[@]}" up -d --no-build --no-deps --force-recreate editorial-caddy
+fi
+"${COMPOSE[@]}" exec -T editorial-caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+
 wait_for_health() {
   local url="$1"
   local code
