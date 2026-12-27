@@ -58,6 +58,10 @@ try {
   await page.goto(base + '/biblioteca/motion/rota-template-urgente-plantao')
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: 'Adicionar ao próximo vídeo' }).waitFor()
+  await dialog.getByRole('button', { name: 'Cena 1' }).waitFor({ timeout: 30000 })
+  await dialog.getByRole('button', { name: 'Reproduzir' }).click()
+  await dialog.getByRole('button', { name: 'Cena 2' }).click()
+  await dialog.getByRole('button', { name: 'Pausar' }).click()
   await page.screenshot({ path: join(out, 'editor-desktop.png') })
   await dialog.getByLabel('Identificação').fill('Teste piloto Motion')
   await dialog.getByLabel('Gravação principal ou imagem').setInputFiles(image)
@@ -70,7 +74,8 @@ try {
   const copied = []
   for (const provider of ['Codex', 'Claude']) {
     await page.getByRole('button', { name: `Copiar pedido para o ${provider}` }).click()
-    copied.push(JSON.parse((await page.evaluate(() => navigator.clipboard.readText())).split('\n\n').at(-1)))
+    const prompt = await page.evaluate(() => navigator.clipboard.readText())
+    copied.push(JSON.parse(prompt.slice(prompt.indexOf('{'))))
   }
   const jsonEvent = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Exportar seleção' }).click()

@@ -174,6 +174,8 @@ export function stageExpansionRuntime(app, out, baseId, baseAudit) {
   cli = cli.replace('function prepare(selection, output, mediaRoot) {',
     'function prepare(selection, output, mediaRoot) {\n  const dims = ({"9:16":[1080,1920],"16:9":[1920,1080],"4:5":[1080,1350],"1:1":[1080,1080]})[selection.aspect];')
   cli = cli.replace('"template-scene.css", "native-scene.js"]', '"template-scene.css", "native-scene.js", "expansion-scene.js", "expansion-scene.css"]')
+  cli = cli.replace('copyFileSync(join(library, name), join(output, name));',
+    `name === 'native-scene.js' ? writeFileSync(join(output, name), readFileSync(join(library, name), 'utf8').replace('crypto.randomUUID()', "'render-' + item.id")) : copyFileSync(join(library, name), join(output, name));`)
   cli = cli.replace('if (item.kind === "template" && params.screenMedia', 'if (!item.expansion && item.kind === "template" && params.screenMedia')
   cli = cli.replace('<style>body{margin:0}#main{position:relative;width:1080px;height:1920px;overflow:hidden}</style>',
     '<link rel="stylesheet" href="expansion-scene.css"><style>body{margin:0}#main{position:relative;width:${dims[0]}px;height:${dims[1]}px;overflow:hidden}</style>')
