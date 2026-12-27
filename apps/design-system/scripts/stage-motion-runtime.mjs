@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stageExpansionRuntime } from '../motion-expansion/build.mjs'
@@ -52,4 +52,19 @@ for (const record of audits) {
 }
 if (!audits.some(record => record.releaseId === current.releaseId)) throw Error('Auditoria atual ausente.')
 const expanded = stageExpansionRuntime(app, out, current.releaseId, reviewed)
+// A identidade do catálogo permanece estável quando apenas o preparador muda.
+const expandedRoot = join(out, expanded.releaseId)
+const cliPath = join(expandedRoot, 'scripts/library.mjs')
+const cli = readFileSync(cliPath, 'utf8')
+const copy = 'copyFileSync(join(library, name), join(output, name));'
+if (!cli.includes(copy)) throw Error('Preparador Motion incompatível.')
+const deterministic = `name === 'native-scene.js' ? writeFileSync(join(output, name), readFileSync(join(library, name), 'utf8').replace('crypto.randomUUID()', "'render-' + item.id")) : ${copy}`
+const fixedCli = cli.replace(copy, deterministic)
+writeFileSync(cliPath, fixedCli)
+const manifestPath = join(expandedRoot, 'manifest.json')
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+const cliRecord = manifest.files.find(file => file.path === 'scripts/library.mjs')
+if (!cliRecord) throw Error('Preparador ausente no manifesto.')
+cliRecord.sha256 = sha(Buffer.from(fixedCli))
+writeFileSync(manifestPath, JSON.stringify(manifest) + '\n')
 console.log(`Release expandida ${expanded.releaseId}: ${expanded.additions.length} recursos originais.`)
